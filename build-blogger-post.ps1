@@ -17,7 +17,10 @@ param (
     [string]$PostSlug = "",
 
     [Parameter(Mandatory = $false, Position = 2)]
-    [string]$TopicName = ""
+    [string]$TopicName = "",
+
+    [Parameter(Mandatory = $false)]
+    [switch]$CheckLinks
 )
 
 $ErrorActionPreference = "Stop"
@@ -349,7 +352,7 @@ foreach ($lnk in $linkMatches) {
     if ($href -match $medicalDomains) {
         $citationCount++
     }
-    if ($href -match 'aginghealth\.website/p/glossary\.html' -or $href -match '^#term-') {
+    if ($href -match 'aginghealth\.website/p/glossary_36.html' -or $href -match '^#term-') {
         $hasGlossaryHubLink = $true
     }
 }
@@ -498,7 +501,131 @@ if ($auditErrors -gt 0) {
     Write-Host "`nABORTED: Fix the $auditErrors critical [FAIL] issue(s) above before compiling for Blogger.`n" -ForegroundColor Red
     exit 1
 }
+# 2F. Draft Placeholder, Unfinished Token, Href & Img Src Audit
+$placeholderPattern = '(?i)(\[(?:VERIFY|TODO|TBD|INSERT|FIXME)[^\]]*\]|\{\{[^}]+\}\}|\$\{\d+:[^}]+\})'
+$hrefAttrPattern = '(?i)\bhref\s*=\s*(["''])([^"'']*)\1'
+$imgSrcAttrPattern = '(?i)<img\b[^>]*?\b(src\s*=\s*(["''])([^"'']*)\2)'
+$badUrlValuePattern = '(?i)^(todo|tbd|url|link|image-?url|img-?url|placeholder|insert|fixme|verify|https?://(www\.)?(example\.com|via\.placeholder\.com|placehold\.co)\b)'
 
+$bodyLines = $postContent -split "\r?\n"
+$placeholderHits = 0
+
+for ($lineIdx = 0; $lineIdx -lt $bodyLines.Count; $lineIdx++) {
+    $lineText = $bodyLines[$lineIdx]
+    $lineNum = $lineIdx + 1
+
+    # Check for unfinished text placeholders and snippet tabstops
+    $tokenMatches = [regex]::Matches($lineText, $placeholderPattern)
+    foreach ($pm in $tokenMatches) {
+        Write-Host "  [FAIL] Placeholder found (body line $lineNum): $($pm.Value)" -ForegroundColor Red
+        $auditErrors++
+        $placeholderHits++
+    }
+
+    # Check for empty or placeholder href attributes
+    $hrefMatches = [regex]::Matches($lineText, $hrefAttrPattern)
+    foreach ($hm in $hrefMatches) {
+        $hrefVal = $hm.Groups[2].Value.Trim()
+        if ($hrefVal -match $placeholderPattern) { continue } # Already flagged above
+
+        if ([string]::IsNullOrWhiteSpace($hrefVal) -or $hrefVal -eq '#' -or $hrefVal -match $badUrlValuePattern) {
+            Write-Host "  [FAIL] Empty or placeholder href (body line $lineNum): $($hm.Value)" -ForegroundColor Red
+            $auditErrors++
+            $placeholderHits++
+        }
+    }
+
+    # Check for empty or placeholder img src attributes
+    $imgSrcMatches = [regex]::Matches($lineText, $imgSrcAttrPattern)
+    foreach ($im in $imgSrcMatches) {
+        $srcAttr = $im.Groups[1].Value
+        $srcVal = $im.Groups[3].Value.Trim()
+        if ($srcVal -match $placeholderPattern) { continue } # Already flagged above
+
+        if ([string]::IsNullOrWhiteSpace($srcVal) -or $srcVal -eq '#' -or $srcVal -match $badUrlValuePattern) {
+            Write-Host "  [FAIL] Empty or placeholder img src (body line $lineNum): $srcAttr" -ForegroundColor Red
+            $auditErrors++
+            $placeholderHits++
+        }
+    }
+}
+
+if ($placeholderHits -eq 0) {
+    Write-Host "  [OK] No unfinished placeholders, bad href links, or placeholder img src values detected." -ForegroundColor Green
+}
+# 2G. Optional Live External Link Audit (Run with -CheckLinks)
+if ($CheckLinks) {
+    Write-Host "  [INFO] Checking live external links (this may take a few seconds)..." -ForegroundColor Cyan
+    $externalUrls = @(
+        $linkMatches |
+        ForEach-Object { $_.Groups[1].Value.Trim() } |
+        Where-Object { $_ -match '^https?://' -and $_ -notmatch 'aginghealth\.website' } |
+        Sort-Object -Unique
+    )
+
+    $headers = @{ "User-Agent" = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0.0.0 Safari/537.36" }
+    $deadLinks = 0
+
+    foreach ($url in $externalUrls) {
+        try {
+            $resp = Invoke-WebRequest -Uri $url -Method Head -Headers $headers -TimeoutSec 12 -UseBasicParsing -ErrorAction Stop
+            $finalUrl = if ($resp.BaseResponse.ResponseUri) { $resp.BaseResponse.ResponseUri.AbsoluteUri }
+            elseif ($resp.BaseResponse.RequestMessage.RequestUri) { $resp.BaseResponse.RequestMessage.RequestUri.AbsoluteUri }
+            else { $url }
+
+            if ($finalUrl.TrimEnd('/') -ne $url.TrimEnd('/')) {
+                Write-Host "  [WARN] Link moved: $url -> $finalUrl" -ForegroundColor Yellow
+                $auditWarnings++
+            }
+        }
+        catch {
+            $statusCode = $null
+            if ($_.Exception.Response -and $_.Exception.Response.StatusCode) {
+                $statusCode = [int]$_.Exception.Response.StatusCode
+            }
+
+            # Fallback to GET if server rejects HEAD (common on DOI/PubMed/journals)
+            if ($statusCode -in @(403, 405, 501)) {
+                try {
+                    $resp = Invoke-WebRequest -Uri $url -Method Get -Headers $headers -TimeoutSec 12 -UseBasicParsing -ErrorAction Stop
+                    $finalUrl = if ($resp.BaseResponse.ResponseUri) { $resp.BaseResponse.ResponseUri.AbsoluteUri }
+                    elseif ($resp.BaseResponse.RequestMessage.RequestUri) { $resp.BaseResponse.RequestMessage.RequestUri.AbsoluteUri }
+                    else { $url }
+
+                    if ($finalUrl.TrimEnd('/') -ne $url.TrimEnd('/')) {
+                        Write-Host "  [WARN] Link moved: $url -> $finalUrl" -ForegroundColor Yellow
+                        $auditWarnings++
+                    }
+                    continue
+                }
+                catch {
+                    if ($_.Exception.Response -and $_.Exception.Response.StatusCode) {
+                        $statusCode = [int]$_.Exception.Response.StatusCode
+                    }
+                }
+            }
+
+            if ($statusCode -in @(404, 410)) {
+                Write-Host "  [FAIL] Broken link ($statusCode): $url" -ForegroundColor Red
+                $auditErrors++
+                $deadLinks++
+            }
+            elseif ($statusCode -in @(403, 429)) {
+                Write-Host "  [WARN] Bot-blocked ($statusCode) - verify manually in browser: $url" -ForegroundColor Yellow
+                $auditWarnings++
+            }
+            else {
+                $errDetail = if ($statusCode) { "HTTP $statusCode" } else { $_.Exception.Message }
+                Write-Host "  [WARN] Could not verify ($errDetail): $url" -ForegroundColor Yellow
+                $auditWarnings++
+            }
+        }
+    }
+
+    if ($deadLinks -eq 0) {
+        Write-Host "  [OK] Checked $($externalUrls.Count) external link(s); no 404/410 dead links found." -ForegroundColor Green
+    }
+}
 # ==============================================================================
 # STEP 3: GENERATE GRAPH-LINKED FAQPage & DefinedTermSet JSON-LD + DUPLICATE CHECK
 # ==============================================================================
