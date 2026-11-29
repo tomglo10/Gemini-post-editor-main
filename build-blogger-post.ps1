@@ -501,8 +501,10 @@ if ($auditErrors -gt 0) {
     Write-Host "`nABORTED: Fix the $auditErrors critical [FAIL] issue(s) above before compiling for Blogger.`n" -ForegroundColor Red
     exit 1
 }
-# 2F. Draft Placeholder, Unfinished Token, Href & Img Src Audit
+# 2F. Draft Placeholder, Template Boilerplate, Invalid Meta, Href & Img Src Audit
 $placeholderPattern = '(?i)(\[(?:VERIFY|TODO|TBD|INSERT|FIXME)[^\]]*\]|\{\{[^}]+\}\}|\$\{\d+:[^}]+\})'
+$templateBoilerplatePattern = '(?i)\b(yourblogdomain\.com|yourdomain\.com|yoursite\.com|Your Blog Name|Your Site Name|Health Contributor|Author Name|Insert Title Here)\b'
+$bodyMetaPattern = '(?i)<meta\b(?![^>]*\bitemprop\s*=)[^>]*>'
 $hrefAttrPattern = '(?i)\bhref\s*=\s*(["''])([^"'']*)\1'
 $imgSrcAttrPattern = '(?i)<img\b[^>]*?\b(src\s*=\s*(["''])([^"'']*)\2)'
 $badUrlValuePattern = '(?i)^(todo|tbd|url|link|image-?url|img-?url|placeholder|insert|fixme|verify|https?://(www\.)?(example\.com|via\.placeholder\.com|placehold\.co)\b)'
@@ -522,11 +524,27 @@ for ($lineIdx = 0; $lineIdx -lt $bodyLines.Count; $lineIdx++) {
         $placeholderHits++
     }
 
+    # Check for leftover template boilerplate strings (prose or JSON-LD)
+    $boilerplateMatches = [regex]::Matches($lineText, $templateBoilerplatePattern)
+    foreach ($bm in $boilerplateMatches) {
+        Write-Host "  [FAIL] Template boilerplate found (body line $lineNum): $($bm.Value)" -ForegroundColor Red
+        $auditErrors++
+        $placeholderHits++
+    }
+
+    # Check for invalid <meta> tags inside the post body (allows microdata itemprop)
+    $metaMatches = [regex]::Matches($lineText, $bodyMetaPattern)
+    foreach ($mm in $metaMatches) {
+        Write-Host "  [FAIL] Invalid <meta> tag in post body (body line $lineNum): $($mm.Value)" -ForegroundColor Red
+        $auditErrors++
+        $placeholderHits++
+    }
+
     # Check for empty or placeholder href attributes
     $hrefMatches = [regex]::Matches($lineText, $hrefAttrPattern)
     foreach ($hm in $hrefMatches) {
         $hrefVal = $hm.Groups[2].Value.Trim()
-        if ($hrefVal -match $placeholderPattern) { continue } # Already flagged above
+        if ($hrefVal -match $placeholderPattern -or $hrefVal -match $templateBoilerplatePattern) { continue }
 
         if ([string]::IsNullOrWhiteSpace($hrefVal) -or $hrefVal -eq '#' -or $hrefVal -match $badUrlValuePattern) {
             Write-Host "  [FAIL] Empty or placeholder href (body line $lineNum): $($hm.Value)" -ForegroundColor Red
@@ -540,7 +558,7 @@ for ($lineIdx = 0; $lineIdx -lt $bodyLines.Count; $lineIdx++) {
     foreach ($im in $imgSrcMatches) {
         $srcAttr = $im.Groups[1].Value
         $srcVal = $im.Groups[3].Value.Trim()
-        if ($srcVal -match $placeholderPattern) { continue } # Already flagged above
+        if ($srcVal -match $placeholderPattern -or $srcVal -match $templateBoilerplatePattern) { continue }
 
         if ([string]::IsNullOrWhiteSpace($srcVal) -or $srcVal -eq '#' -or $srcVal -match $badUrlValuePattern) {
             Write-Host "  [FAIL] Empty or placeholder img src (body line $lineNum): $srcAttr" -ForegroundColor Red
@@ -551,7 +569,7 @@ for ($lineIdx = 0; $lineIdx -lt $bodyLines.Count; $lineIdx++) {
 }
 
 if ($placeholderHits -eq 0) {
-    Write-Host "  [OK] No unfinished placeholders, bad href links, or placeholder img src values detected." -ForegroundColor Green
+    Write-Host "  [OK] No placeholders, template boilerplate, invalid meta tags, or bad href/img src values detected." -ForegroundColor Green
 }
 # 2G. Optional Live External Link Audit (Run with -CheckLinks)
 if ($CheckLinks) {
@@ -609,6 +627,24 @@ if ($CheckLinks) {
                 Write-Host "  [FAIL] Broken link ($statusCode): $url" -ForegroundColor Red
                 $auditErrors++
                 $deadLinks++
+
+                # Check Wayback Machine for an archived snapshot
+                try {
+                    $wbApiUrl = "https://archive.org/wayback/available?url=$([System.Uri]::EscapeDataString($url))"
+                    $wbResp = Invoke-RestMethod -Uri $wbApiUrl -TimeoutSec 10 -ErrorAction Stop
+                    $closest = $wbResp.archived_snapshots.closest
+
+                    if ($closest -and $closest.available -eq $true -and $closest.url) {
+                        $snapUrl = $closest.url -replace '^http://', 'https://'
+                        Write-Host "         -> Wayback snapshot found: $snapUrl" -ForegroundColor Cyan
+                    }
+                    else {
+                        Write-Host "         -> No Wayback Machine snapshot available." -ForegroundColor DarkGray
+                    }
+                }
+                catch {
+                    Write-Host "         -> Wayback lookup skipped (API unreachable or timed out)." -ForegroundColor DarkGray
+                }
             }
             elseif ($statusCode -in @(403, 429)) {
                 Write-Host "  [WARN] Bot-blocked ($statusCode) - verify manually in browser: $url" -ForegroundColor Yellow
@@ -625,6 +661,11 @@ if ($CheckLinks) {
     if ($deadLinks -eq 0) {
         Write-Host "  [OK] Checked $($externalUrls.Count) external link(s); no 404/410 dead links found." -ForegroundColor Green
     }
+}
+
+if ($auditErrors -gt 0) {
+    Write-Host "`nABORTED: Fix the $auditErrors critical [FAIL] issue(s) above before compiling for Blogger.`n" -ForegroundColor Red
+    exit 1
 }
 # ==============================================================================
 # STEP 3: GENERATE GRAPH-LINKED FAQPage & DefinedTermSet JSON-LD + DUPLICATE CHECK

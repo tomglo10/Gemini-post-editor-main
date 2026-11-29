@@ -28,6 +28,30 @@
       "problemMatcher": []
     },
     {
+      "label": "Build Blogger Post (+ Check Links)",
+      "type": "process",
+      "command": "powershell",
+      "args": [
+        "-NoProfile",
+        "-ExecutionPolicy",
+        "Bypass",
+        "-File",
+        "${workspaceFolder}/build-blogger-post.ps1",
+        "-HtmlFilePath",
+        "${input:draftPicker}",
+        "-CheckLinks"
+      ],
+      "presentation": {
+        "echo": true,
+        "reveal": "always",
+        "focus": false,
+        "panel": "shared",
+        "showReuseMessage": false,
+        "clear": true
+      },
+      "problemMatcher": []
+    },
+    {
       "label": "Suggest Internal Links for Current Draft",
       "type": "process",
       "command": "powershell",
