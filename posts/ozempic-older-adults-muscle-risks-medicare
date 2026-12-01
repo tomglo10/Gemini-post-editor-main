@@ -1,0 +1,335 @@
+<div style="line-height: 1.75; margin: 0 auto; max-width: 950px; font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; font-size: 21px; color: #1f2937;">
+
+  <!-- Author Transparency Bar -->
+  <div style="background-color: #f8fafc; border: 1px solid #cbd5e1; border-left: 5px solid #1d4ed8; border-radius: 6px; padding: 14px 18px; margin-bottom: 24px; font-size: 16px; color: #334155;">
+    <strong>By Tommy T. Douglas</strong> — Independent Amateur Researcher &amp; Patient Advocate (Not a Clinician) |
+    <strong>Updated:</strong> November 30, 2026 |
+    <strong>Evidence Standard:</strong> FDA Prescribing Information (2026), Medicare.gov, NIA / NIH &amp; <em>NEJM</em> Clinical Trials |
+    <strong>Reading Level:</strong> Plain Language (Grades 7–9)
+  </div>
+
+  <!-- Key Takeaways Box -->
+  <section id="takeaways" aria-labelledby="takeaways-heading" style="background-color: #eff6ff; border-left: 5px solid #2563eb; border-radius: 0 8px 8px 0; padding: 20px 24px; margin-bottom: 28px;">
+    <h2 id="takeaways-heading" style="margin-top: 0; color: #1e40af; font-size: 24px;">Key Takeaways</h2>
+    <ul>
+      <li><strong>Three FDA-Approved Uses for Ozempic:</strong> In adults with Type 2 diabetes, Ozempic® (semaglutide) is approved to lower blood sugar, reduce major heart attacks and strokes (when heart disease is present), and slow chronic kidney disease progression and cardiovascular death.</li>
+      <li><strong>Protect Your Muscle Mass:</strong> Rapid weight loss on GLP-1 medications can accelerate age-related muscle loss (<a href="#term-sarcopenia"><strong>sarcopenia</strong></a>). Seniors should discuss adequate daily protein (often <strong>1.2 to 1.5 g/kg</strong> if kidneys allow) and resistance training 2–3 days per week.</li>
+      <li><strong>Ozempic vs. Wegovy Matters for Coverage:</strong> Standard Medicare Part D covers Ozempic for its approved Type 2 diabetes, heart, and kidney indications—capped at <strong>$2,100 per year</strong> in 2026 out-of-pocket costs. For weight management without diabetes, Medicare's 2026 GLP-1 Bridge program covers Wegovy®, Zepbound®, and Foundayo® at a $50/month copay for eligible beneficiaries.</li>
+      <li><strong>Watch Hydration &amp; Kidney Labs:</strong> Nausea or vomiting during dose increases can cause dehydration and sudden kidney strain—stay hydrated and track your <strong>eGFR</strong> with your doctor.</li>
+      <li><strong>Check Thyroid History First:</strong> Ozempic carries an FDA boxed warning and must not be used by anyone with a personal or family history of Medullary Thyroid Carcinoma (MTC) or MEN 2.</li>
+    </ul>
+  </section>
+  
+  <!--more-->
+
+  <figure style="margin: 28px 0; text-align: center;">
+    <a href="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjlPXhoeh2K1AZWTuZXSmlUE6DSFm9ZBVVyXcekgGzKxoQNh8k9ZmYlY87yx_hMscbjxLJKj3dO-PckapJLRIURhYZGPuLD53omlFrQk022rsBKbD3LKoBwjLFNg9KD-_JILoBR2m4EbtC8rxu4asVuO6Zj-EZvifWm5Of3S8LJwsMyEFXvnW5I_II4pAhW/s1200/glp-1-strength-training.webp" target="_blank" rel="noopener noreferrer">
+      <img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjlPXhoeh2K1AZWTuZXSmlUE6DSFm9ZBVVyXcekgGzKxoQNh8k9ZmYlY87yx_hMscbjxLJKj3dO-PckapJLRIURhYZGPuLD53omlFrQk022rsBKbD3LKoBwjLFNg9KD-_JILoBR2m4EbtC8rxu4asVuO6Zj-EZvifWm5Of3S8LJwsMyEFXvnW5I_II4pAhW/s1600/glp-1-strength-training.webp" alt="Illustration of a GLP-1 agonist injection pen beside a glowing heart outline symbolizing cardiovascular protection in older adults." title="Semaglutide and Cardiovascular Protection in Older Adults" width="1200" height="800" decoding="async" fetchpriority="high" style="max-width: 100%; height: auto; border-radius: 8px; display: block; margin: 0 auto;" />
+    </a>
+    <figcaption style="font-size: 16px; color: #4b5563; margin-top: 8px;">
+      <strong>Figure 1:</strong> Balancing blood-sugar control, cardiovascular and kidney protection, and skeletal muscle preservation is the key to using semaglutide safely after 65.
+    </figcaption>
+  </figure>
+  <p>For older adults living with Type 2 diabetes, <strong>Ozempic® (semaglutide)</strong> has grown far beyond a blood-sugar injection—clinical trials now confirm major benefits for both the heart and the kidneys. Yet as a heart-attack survivor who manages Type 2 diabetes myself, I know that using a GLP-1 medication safely after 65 takes more than watching the bathroom scale. True success means pairing heart and kidney protection with active <strong>muscle preservation</strong> and clear 2026 Medicare planning.</p>
+<br />
+
+
+  <h2>How Ozempic Works—and Its Heart &amp; Kidney Benefits</h2>
+  <div style="background-color: #f0f9ff; border-left: 4px solid #0284c7; padding: 12px 16px; margin: 12px 0 20px; border-radius: 0 6px 6px 0; font-size: 18px;">
+    <strong>Quick Answer:</strong> Semaglutide mimics a natural gut hormone (GLP-1) to release insulin only when blood sugar rises, quiet appetite signals, slow digestion, and protect blood vessels and kidneys.
+  </div>
+
+  <p>Once injected under the skin each week, semaglutide works across three core pathways:</p>
+  <ul>
+    <li><strong>Smart Insulin Release:</strong> Prompts your pancreas to release insulin specifically when blood sugar climbs—keeping low blood sugar (hypoglycemia) risk low unless paired with insulin or sulfonylureas.</li>
+    <li><strong>Calmer Appetite Signals:</strong> Acts on appetite centers in the brain to reduce constant "food noise" and help you feel satisfied with smaller portions.</li>
+    <li><strong>Slower Stomach Emptying:</strong> Gently slows how quickly food leaves your stomach, smoothing out sharp after-meal blood-sugar spikes.</li>
+  </ul>
+
+  <p>In the landmark <strong>FLOW trial</strong> (<em>NEJM</em>, 2024), once-weekly semaglutide 1.0 mg cut major kidney-disease events and cardiovascular death by 24% in adults with Type 2 diabetes and chronic kidney disease—leading to FDA approval for kidney protection alongside its established heart-attack and stroke benefits.</p>
+
+  <h2>Protecting Muscle, Blood Pressure &amp; Kidneys After 65</h2>
+  <div style="background-color: #f0f9ff; border-left: 4px solid #0284c7; padding: 12px 16px; margin: 12px 0 20px; border-radius: 0 6px 6px 0; font-size: 18px;">
+    <strong>Quick Answer:</strong> Because rapid weight loss can strip away lean muscle, older adults on Ozempic need intentional protein intake, twice-weekly strength training, steady hydration, and routine kidney checks.
+  </div>
+
+  <ul>
+    <li><strong>Defend Against Sarcopenia:</strong> When appetite drops sharply, older adults can lose skeletal muscle alongside body fat—raising the risk of weakness and falls. Geriatric nutrition guidelines often suggest <strong>1.2 to 1.5 grams of protein per kilogram of body weight daily</strong> (confirm your personal target with your doctor if you have advanced kidney disease) paired with <strong>resistance training 2 to 3 days per week</strong>.</li>
+    <li><strong>Track Blood Pressure &amp; Dizziness:</strong> As weight and blood pressure fall (often aiming near or below <strong>130/80 mmHg</strong> per your cardiologist's target), existing blood-pressure pills or diuretics may become too strong and cause lightheadedness when standing up.</li>
+    <li><strong>Hydration &amp; eGFR Checks:</strong> Nausea, vomiting, or diarrhea during dose increases can cause dehydration and sudden kidney injury—drink steady fluids and check your <strong>eGFR</strong> labs as directed.</li>
+  </ul>
+
+  <h2>2026 Medicare Coverage Guide: Ozempic vs. Wegovy</h2>
+  <div style="background-color: #f0f9ff; border-left: 4px solid #0284c7; padding: 12px 16px; margin: 12px 0 20px; border-radius: 0 6px 6px 0; font-size: 18px;">
+    <strong>Quick Answer:</strong> In 2026, Medicare Part D covers Ozempic for Type 2 diabetes (including heart and kidney protection) under a $2,100 annual cap, while eligible weight-management patients may qualify for the new $50/month GLP-1 Bridge program.
+  </div>
+
+  <p>Many seniors confuse <strong>Ozempic</strong> and <strong>Wegovy</strong>—both contain semaglutide, but they carry different FDA approvals and Medicare coverage rules:</p>
+
+  <div style="overflow-x: auto; margin: 20px 0;">
+    <table style="width: 100%; border-collapse: collapse; font-size: 17px; border: 1px solid #cbd5e1;">
+      <thead>
+        <tr style="background-color: #1e3a8a; color: #ffffff; text-align: left;">
+          <th style="padding: 12px; border: 1px solid #cbd5e1;">Clinical Indication</th>
+          <th style="padding: 12px; border: 1px solid #cbd5e1;">Approved Semaglutide Brand</th>
+          <th style="padding: 12px; border: 1px solid #cbd5e1;">2026 Medicare Part D Status</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr style="background-color: #ffffff;">
+          <td style="padding: 12px; border: 1px solid #cbd5e1;"><strong>Type 2 Diabetes</strong> (plus T2D with Heart or Kidney Disease)</td>
+          <td style="padding: 12px; border: 1px solid #cbd5e1;"><strong>Ozempic®</strong></td>
+          <td style="padding: 12px; border: 1px solid #cbd5e1;">Covered by Part D formularies (prior authorization may apply); counts toward the <strong>$2,100 annual Part D cap</strong></td>
+        </tr>
+        <tr style="background-color: #f8fafc;">
+          <td style="padding: 12px; border: 1px solid #cbd5e1;"><strong>Heart Disease Without Diabetes</strong> (SELECT Trial)</td>
+          <td style="padding: 12px; border: 1px solid #cbd5e1;"><strong>Wegovy®</strong> (2.4 mg)</td>
+          <td style="padding: 12px; border: 1px solid #cbd5e1;">Eligible for Part D coverage under its FDA cardiovascular indication</td>
+        </tr>
+        <tr style="background-color: #ffffff;">
+          <td style="padding: 12px; border: 1px solid #cbd5e1;"><strong>Weight Management Only</strong> (No T2D / Sleep Apnea / Fatty Liver Part D Coverage)</td>
+          <td style="padding: 12px; border: 1px solid #cbd5e1;"><strong>Wegovy®</strong>, Zepbound® KwikPen, or Foundayo® (not Ozempic)</td>
+          <td style="padding: 12px; border: 1px solid #cbd5e1;">Covered for eligible Part D enrollees starting July 1, 2026 under the temporary <strong>Medicare GLP-1 Bridge program ($50/month copay)</strong></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2>Safety First: FDA Boxed Warning &amp; Red Flag Symptoms</h2>
+  <div style="background-color: #f0f9ff; border-left: 4px solid #0284c7; padding: 12px 16px; margin: 12px 0 20px; border-radius: 0 6px 6px 0; font-size: 18px;">
+    <strong>Quick Answer:</strong> Never use Ozempic with a personal or family history of MTC or MEN 2, and seek prompt care for severe belly pain, persistent vomiting, vision shifts, or neck lumps.
+  </div>
+
+  <div role="alert" style="background-color: #fef2f2; border: 1px solid #fecaca; border-left: 5px solid #dc2626; border-radius: 6px; padding: 18px 22px; margin: 18px 0;">
+    <strong style="color: #991b1b;">Seek Prompt Medical Care (or Call 911 for Severe Symptoms) If You Notice:</strong>
+    <ul>
+      <li><strong>Severe, Persistent Stomach Pain</strong> (with or without vomiting) radiating to your back—a warning sign of pancreatitis or gallbladder disease</li>
+      <li><strong>Severe Dehydration or Little Urination</strong> during nausea/diarrhea—risk of acute kidney injury</li>
+      <li><strong>A Lump or Swelling in the Neck</strong>, hoarseness, or trouble swallowing (FDA Boxed Warning regarding Medullary Thyroid Carcinoma / MEN 2)</li>
+      <li><strong>Sudden Vision Changes</strong> (diabetic retinopathy can temporarily worsen during rapid A1C drops) or severe allergic swelling</li>
+      <li><strong>Advocacy Red Flag:</strong> If a clinic only tracks your floor-scale weight without checking strength or protein intake, ask for a baseline grip-strength or body-composition check</li>
+    </ul>
+  </div>
+
+  <!-- Printable Doctor Consultation Guide -->
+  <section id="ozempic-consultation-checklist" aria-labelledby="ozempic-checklist-heading" style="background-color: #ffffff; border: 2px solid #1e3a8a; border-radius: 8px; padding: 20px 24px; margin: 28px 0; color: #1f2937; line-height: 1.6;">
+    <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; border-bottom: 2px solid #cbd5e1; padding-bottom: 10px; margin-bottom: 14px; gap: 10px;">
+      <div>
+        <h3 id="ozempic-checklist-heading" style="margin: 0; color: #1e3a8a; font-size: 21px;">Printable Ozempic Doctor Consultation Checklist</h3>
+        <p style="margin: 2px 0 0; font-size: 14px; color: #475569;">Bring these questions to your physician or cardiologist — AgingHealth.website</p>
+      </div>
+      <button type="button" onclick="window.print();" style="background-color: #1e3a8a; color: #ffffff; border: none; border-radius: 6px; padding: 8px 14px; font-size: 14px; font-weight: 600; cursor: pointer;">
+        Print Checklist
+      </button>
+    </div>
+    <ul style="list-style: none; padding-left: 0; margin: 0; font-size: 17px;">
+      <li style="margin-bottom: 10px;">&#9744; "How will we monitor my <strong>muscle strength (sarcopenia risk)</strong>—not just scale weight—and what daily protein target is safe for my kidneys?"</li>
+      <li style="margin-bottom: 10px;">&#9744; "Do my <strong>blood pressure pills, diuretics, or insulin</strong> need lower doses as I lose weight to prevent dizziness or low blood sugar?"</li>
+      <li style="margin-bottom: 10px;">&#9744; "When should we recheck my <strong>eGFR (kidney function)</strong> and <strong>diabetic eye exam</strong> during dose increases?"</li>
+      <li style="margin-bottom: 0;">&#9744; "If I have an upcoming surgery or colonoscopy, how many days ahead should I pause my weekly semaglutide shot?"</li>
+    </ul>
+  </section>
+
+  <h2>Real-World Patient Perspective: Beyond the Scale</h2>
+  <div style="background-color: #f0f9ff; border-left: 4px solid #0284c7; padding: 12px 16px; margin: 12px 0 20px; border-radius: 0 6px 6px 0; font-size: 18px;">
+    <strong>Quick Answer:</strong> Eating smaller protein-first meals, avoiding late heavy dinners, and keeping steady strength workouts help older adults tolerate semaglutide smoothly while staying strong.
+  </div>
+
+  <section id="case-study" aria-labelledby="case-study-heading" style="background-color: #f8fafc; border: 1px solid #cbd5e1; border-left: 5px solid #0f766e; border-radius: 0 8px 8px 0; padding: 20px 24px; margin: 20px 0;">
+    <h3 id="case-study-heading" style="margin-top: 0; color: #115e59;">First-Hand Perspective (Tommy T. Douglas)</h3>
+    <p>As a 2008 heart-attack survivor managing Type 2 diabetes with Metformin and Ozempic, I learned quickly that a smaller appetite is a double-edged sword. Because food stays in your stomach longer, large or late-evening meals easily trigger uncomfortable reflux—and skipping meals makes it far too easy to fall short on protein.</p>
+    <p>Focusing on smaller, protein-rich meals first, sipping water consistently through the day, and tracking both blood sugar and strength alongside my doctor keeps the focus where it belongs: steady energy, vascular protection, and long-term independence.</p>
+  </section>
+
+  <!-- Auto-Compilable Glossary Markup -->
+  <section class="ah-article-glossary" aria-labelledby="glossary-heading" style="background-color: #f8fafc; border: 1px solid #cbd5e1; border-radius: 8px; padding: 20px 24px; margin: 28px 0;">
+    <h2 id="glossary-heading" style="margin-top: 0;">Plain-Language Glossary of Terms</h2>
+    <dl>
+      <div id="term-sarcopenia">
+        <dt><strong>Sarcopenia</strong></dt>
+        <dd>The progressive loss of skeletal muscle mass and strength that accelerates with aging—and can worsen during rapid weight loss without adequate protein and resistance exercise.</dd>
+      </div>
+      <div id="term-glp-1-receptor-agonist">
+        <dt><strong>GLP-1 Receptor Agonist</strong></dt>
+        <dd>A class of medications (including semaglutide) that mimics a natural gut hormone to regulate blood sugar, slow stomach emptying, and reduce appetite.</dd>
+      </div>
+      <div id="term-delayed-gastric-emptying">
+        <dt><strong>Delayed Gastric Emptying</strong></dt>
+        <dd>Slower movement of food from the stomach into the small intestine, which smooths blood-sugar spikes but can cause fullness, nausea, or reflux after large meals.</dd>
+      </div>
+      <div id="term-egfr">
+        <dt><strong>eGFR (Estimated Glomerular Filtration Rate)</strong></dt>
+        <dd>A standard blood test that estimates how well your kidneys are filtering waste—essential to monitor during diabetes care and GLP-1 therapy.</dd>
+      </div>
+      <div id="term-mace">
+        <dt><strong>MACE (Major Adverse Cardiovascular Events)</strong></dt>
+        <dd>A clinical trial measure combining heart attack, stroke, and death from cardiovascular causes.</dd>
+      </div>
+    </dl>
+    <p style="margin-top: 14px; font-size: 16px;">Looking for more plain-language medical definitions? Browse the full <a href="https://www.aginghealth.website/p/glossary_36.html">Aging Health Medical Glossary</a>.</p>
+  </section>
+
+  <!-- Auto-Compilable FAQ Markup -->
+  <section class="ah-faq-section" aria-labelledby="faq-heading" style="margin: 28px 0;">
+    <h2 id="faq-heading">Frequently Asked Questions</h2>
+
+    <details style="border: 1px solid #cbd5e1; border-radius: 6px; padding: 12px 16px; margin-bottom: 12px; background-color: #ffffff;">
+      <summary style="font-weight: 700; cursor: pointer;">Does Medicare cover Ozempic for seniors over 65 in 2026?</summary>
+      <p>Yes. Medicare Part D plans cover Ozempic when prescribed for its FDA-approved uses in Type 2 diabetes—including lowering blood sugar and reducing heart or chronic kidney disease risks—with total covered Part D out-of-pocket costs capped at $2,100 in 2026.</p>
+    </details>
+
+    <details style="border: 1px solid #cbd5e1; border-radius: 6px; padding: 12px 16px; margin-bottom: 12px; background-color: #ffffff;">
+      <summary style="font-weight: 700; cursor: pointer;">What is the difference between Ozempic and Wegovy for heart protection?</summary>
+      <p>Both contain semaglutide, but Ozempic is FDA-approved for heart and kidney risk reduction in adults with Type 2 diabetes, whereas Wegovy (2.4 mg) is the brand FDA-approved to reduce heart-attack and stroke risk in adults with heart disease and overweight or obesity who do not have diabetes.</p>
+    </details>
+
+    <details style="border: 1px solid #cbd5e1; border-radius: 6px; padding: 12px 16px; margin-bottom: 12px; background-color: #ffffff;">
+      <summary style="font-weight: 700; cursor: pointer;">Why is muscle loss a major concern for older adults taking Ozempic?</summary>
+      <p>Rapid weight loss includes some loss of lean skeletal muscle alongside body fat. In adults over 65, losing muscle accelerates sarcopenia, which can weaken balance and increase the risk of falls and fractures.</p>
+    </details>
+
+    <details style="border: 1px solid #cbd5e1; border-radius: 6px; padding: 12px 16px; margin-bottom: 12px; background-color: #ffffff;">
+      <summary style="font-weight: 700; cursor: pointer;">How can seniors prevent muscle wasting while on semaglutide?</summary>
+      <p>Prioritize protein at every meal (many experts suggest 1.2 to 1.5 g/kg daily if your kidneys allow—confirm your personal goal with your doctor) and perform progressive resistance training (bands, light weights, or chair-to-stand drills) at least two to three times a week.</p>
+    </details>
+
+    <details style="border: 1px solid #cbd5e1; border-radius: 6px; padding: 12px 16px; margin-bottom: 12px; background-color: #ffffff;">
+      <summary style="font-weight: 700; cursor: pointer;">Can I take Ozempic if I have chronic kidney disease?</summary>
+      <p>Often yes—in fact, Ozempic is FDA-approved to slow chronic kidney disease progression and cut cardiovascular death in adults with Type 2 diabetes and CKD. However, staying well hydrated during any stomach side effects is critical to avoid dehydration-related kidney injury.</p>
+    </details>
+  </section>
+
+  <h2>Conclusion</h2>
+  <div style="background-color: #f0f9ff; border-left: 4px solid #0284c7; padding: 12px 16px; margin: 12px 0 20px; border-radius: 0 6px 6px 0; font-size: 18px;">
+    <strong>Quick Answer:</strong> Ozempic offers powerful blood-sugar, heart, and kidney protection for seniors with Type 2 diabetes—and works best when paired with protein, strength training, hydration, and smart 2026 Medicare planning.
+  </div>
+
+  <p>Using semaglutide wisely after 65 means looking beyond the number on the scale. By pairing your prescription with muscle-preserving protein, gentle resistance workouts, steady hydration, and routine kidney and blood-pressure reviews, you can capture the cardiovascular and renal benefits while protecting your everyday strength. To keep building your toolkit, explore our guides on <a href="https://www.aginghealth.website/2024/01/diabetes.html" title="Beginner's Guide to Diabetes">Type 2 diabetes foundations</a> and <a href="https://www.aginghealth.website/senior-exercise-plan-strength-balance.html" title="Senior Exercise Plan">safe senior strength and balance exercise</a>.</p>
+
+  <!-- Medical Disclaimer -->
+  <div style="background-color: #fffbeb; border: 1px solid #fde68a; border-left: 5px solid #d97706; border-radius: 6px; padding: 16px 20px; margin: 28px 0; font-size: 16px; color: #374151;">
+    <strong>Medical Disclaimer:</strong> This article is written by Tommy T. Douglas, an independent amateur health researcher and patient advocate, for educational purposes only. It is not medical advice, diagnosis, or treatment. Always consult a qualified physician, endocrinologist, or cardiologist before starting, stopping, or adjusting Ozempic or any prescription medication.
+  </div>
+
+  <!-- Trusted Medical Sources Box -->
+  <aside id="sources" aria-labelledby="sources-heading" style="background-color: #f8fafc; border-left: 5px solid #1e40af; border-radius: 0 8px 8px 0; padding: 18px 22px; margin-top: 24px; font-size: 16px;">
+    <h3 id="sources-heading" style="margin-top: 0; color: #1e3a8a;">Trusted Medical &amp; Regulatory Sources</h3>
+    <ol>
+      <li><a href="https://www.accessdata.fda.gov/drugsatfda_docs/label/2026/209637Orig1s039lbl.pdf" target="_blank" rel="noopener noreferrer">OZEMPIC (Semaglutide) Prescribing Information (Updated May 2026)</a> — U.S. Food and Drug Administration (FDA)</li>
+      <li><a href="https://www.medicare.gov/coverage/weight-loss-drugs" target="_blank" rel="noopener noreferrer">Weight Loss Drugs &amp; 2026 Medicare GLP-1 Bridge Program Coverage</a> — Centers for Medicare &amp; Medicaid Services (Medicare.gov)</li>
+      <li><a href="https://pubmed.ncbi.nlm.nih.gov/38785209/" target="_blank" rel="noopener noreferrer">Effects of Semaglutide on Chronic Kidney Disease in Patients With Type 2 Diabetes (FLOW Trial, NEJM 2024)</a> — PubMed / NIH</li>
+      <li><a href="https://pubmed.ncbi.nlm.nih.gov/37952131/" target="_blank" rel="noopener noreferrer">Semaglutide and Cardiovascular Outcomes in Obesity Without Diabetes (SELECT Trial, NEJM 2023)</a> — PubMed / NIH</li>
+    </ol>
+  </aside>
+
+  <script>
+  if (typeof createScholarlyArticleSchema === 'function') {
+    createScholarlyArticleSchema([
+      {
+        title: "Effects of Semaglutide on Chronic Kidney Disease in Patients with Type 2 Diabetes",
+        authors: ["Vlado Perkovic", "Katherine R. Tuttle", "Peter Rossing"],
+        year: "2024",
+        journal: "The New England Journal of Medicine",
+        pmid: "38785209",
+        doi: "10.1056/NEJMoa2403347",
+        url: "https://pubmed.ncbi.nlm.nih.gov/38785209/"
+      },
+      {
+        title: "Semaglutide and Cardiovascular Outcomes in Obesity without Diabetes",
+        authors: ["A. Michael Lincoff", "Kirstine Brown-Frandsen", "Helen M. Colhoun"],
+        year: "2023",
+        journal: "The New England Journal of Medicine",
+        pmid: "37952131",
+        doi: "10.1056/NEJMoa2307563",
+        url: "https://pubmed.ncbi.nlm.nih.gov/37952131/"
+      }
+    ]);
+  }
+  </script>
+
+</div>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "MedicalWebPage",
+      "@id": "https://www.aginghealth.website/ozempic-older-adults-muscle-risks-medicare.html#article",
+      "url": "https://www.aginghealth.website/ozempic-older-adults-muscle-risks-medicare.html",
+      "name": "Ozempic in Older Adults: Heart, Muscle & 2026 Medicare",
+      "headline": "Ozempic in Older Adults: Heart, Muscle & 2026 Medicare",
+      "description": "Learn how Ozempic protects heart and kidney health in seniors with Type 2 diabetes, how to prevent muscle loss (sarcopenia), and 2026 Medicare rules.",
+      "inLanguage": "en-US",
+      "datePublished": "2024-05-15",
+      "dateModified": "2026-11-30",
+      "medicalAudience": [
+        { "@type": "MedicalAudience", "audienceType": "Patient" },
+        { "@type": "PeopleAudience", "suggestedMinAge": 65 }
+      ],
+      "about": [
+        { "@type": "Drug", "name": "Ozempic (Semaglutide)" },
+        { "@type": "MedicalCondition", "name": "Type 2 Diabetes Mellitus" },
+        { "@type": "MedicalCondition", "name": "Sarcopenia" },
+        { "@type": "MedicalCondition", "name": "Chronic Kidney Disease" }
+      ],
+      "author": {
+        "@type": "Person",
+        "@id": "https://www.aginghealth.website/#author",
+        "name": "Tommy T. Douglas",
+        "jobTitle": "Independent Amateur Researcher and Health Advocate",
+        "url": "https://www.aginghealth.website/"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "@id": "https://www.aginghealth.website/#organization",
+        "name": "Aging Health",
+        "url": "https://www.aginghealth.website/"
+      },
+      "image": {
+        "@type": "ImageObject",
+        "url": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEg2qnGxJgVwMIq8qezv2qrjmAg3HhPlkj4IxPQiJg-i_EoH2WbW69RCiZFzcusTAyGLup89QFf5pHrFrsJtt6uWi9VwYJ3c0_QIoPSjolALmPgJyRSfxwXlI51DKpIkKbSpjXqp4NiR4VHl-db2E90uJ8n6cv6wpL87i5RaiVLfP8etTwzAFg_t1UjXE96I/s16000/GLP-1_Heart_Protection.webp",
+        "width": 1200,
+        "height": 800
+      },
+      "hasPart": [
+        { "@id": "https://www.aginghealth.website/ozempic-older-adults-muscle-risks-medicare.html#takeaways" },
+        { "@id": "https://www.aginghealth.website/ozempic-older-adults-muscle-risks-medicare.html#case-study" },
+        { "@id": "https://www.aginghealth.website/ozempic-older-adults-muscle-risks-medicare.html#sources" }
+      ]
+    },
+    {
+      "@type": "ItemList",
+      "@id": "https://www.aginghealth.website/ozempic-older-adults-muscle-risks-medicare.html#takeaways",
+      "name": "Key Takeaways: Ozempic in Older Adults",
+      "isPartOf": { "@id": "https://www.aginghealth.website/ozempic-older-adults-muscle-risks-medicare.html#article" },
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Ozempic is FDA-approved in Type 2 diabetes to lower blood sugar, cut major cardiovascular events, and slow chronic kidney disease progression." },
+        { "@type": "ListItem", "position": 2, "name": "Seniors on semaglutide should protect against sarcopenia with adequate protein and resistance training 2 to 3 times per week." },
+        { "@type": "ListItem", "position": 3, "name": "Medicare Part D covers Ozempic for approved Type 2 diabetes indications under the $2,100 annual 2026 cap." },
+        { "@type": "ListItem", "position": 4, "name": "Stay hydrated and monitor kidney function (eGFR) during dose increases to avoid dehydration-related kidney strain." },
+        { "@type": "ListItem", "position": 5, "name": "Ozempic is contraindicated for anyone with a personal or family history of MTC or MEN 2." }
+      ]
+    },
+    {
+      "@type": "CreativeWork",
+      "@id": "https://www.aginghealth.website/ozempic-older-adults-muscle-risks-medicare.html#case-study",
+      "name": "First-Hand Perspective: Beyond the Scale on Ozempic",
+      "description": "Patient perspective from Tommy T. Douglas on managing Type 2 diabetes with semaglutide, eating smaller protein-first meals, and protecting muscle strength.",
+      "author": { "@id": "https://www.aginghealth.website/#author" },
+      "isPartOf": { "@id": "https://www.aginghealth.website/ozempic-older-adults-muscle-risks-medicare.html#article" }
+    },
+    {
+      "@type": "ItemList",
+      "@id": "https://www.aginghealth.website/ozempic-older-adults-muscle-risks-medicare.html#sources",
+      "name": "Trusted Medical & Regulatory Sources",
+      "isPartOf": { "@id": "https://www.aginghealth.website/ozempic-older-adults-muscle-risks-medicare.html#article" },
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "FDA: Ozempic Prescribing Information (May 2026)", "url": "https://www.accessdata.fda.gov/drugsatfda_docs/label/2026/209637Orig1s039lbl.pdf" },
+        { "@type": "ListItem", "position": 2, "name": "Medicare.gov: Weight Loss Drugs & 2026 GLP-1 Bridge Program", "url": "https://www.medicare.gov/coverage/weight-loss-drugs" },
+        { "@type": "ListItem", "position": 3, "name": "FLOW Trial (NEJM 2024): Semaglutide and Chronic Kidney Disease", "url": "https://pubmed.ncbi.nlm.nih.gov/38785209/" },
+        { "@type": "ListItem", "position": 4, "name": "SELECT Trial (NEJM 2023): Semaglutide and Cardiovascular Outcomes", "url": "https://pubmed.ncbi.nlm.nih.gov/37952131/" }
+      ]
+    }
+  ]
+}
+</script>
