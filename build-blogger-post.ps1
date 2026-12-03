@@ -1,7 +1,7 @@
 <#
 .SYNOPSIS
-  Audits, compiles, and copies a Blogger-ready HTML payload for Aging Health
-  (aginghealth.website) with graph-linked JSON-LD structured data.
+  Audits, compiles, validates JSON-LD, and copies a Blogger-ready HTML payload
+  for Aging Health (aginghealth.website).
 
 .EXAMPLE
   .\build-blogger-post.ps1 -HtmlFilePath .\posts\leg-pain-walking.html -PostSlug leg-pain-walking
@@ -34,7 +34,7 @@ if ($HtmlFilePath -eq "__PICK__") {
 
     $candidates = @(
         Get-ChildItem -Path $searchRoot -Recurse -Filter "*.html" -ErrorAction SilentlyContinue |
-        Where-Object { $_.Name -notmatch 'preview|template|index|glossary-data|-compiled|-blogger' } |
+        Where-Object { $_.Name -notmatch 'preview|template|index|glossary-data|-compiled|-blogger|\.built\.|\.schema\.' } |
         Sort-Object LastWriteTime -Descending
     )
 
@@ -61,7 +61,7 @@ elseif ([string]::IsNullOrWhiteSpace($HtmlFilePath)) {
     $searchRoot = if (Test-Path -LiteralPath $postsDir) { $postsDir } else { $PSScriptRoot }
 
     $latestDraft = Get-ChildItem -Path $searchRoot -Recurse -Filter "*.html" -ErrorAction SilentlyContinue |
-    Where-Object { $_.Name -notmatch 'preview|template|index|glossary-data|-compiled|-blogger' } |
+    Where-Object { $_.Name -notmatch 'preview|template|index|glossary-data|-compiled|-blogger|\.built\.|\.schema\.' } |
     Sort-Object LastWriteTime -Descending |
     Select-Object -First 1
 
@@ -127,7 +127,6 @@ function Convert-JsLiteralToJson {
         [string]$JsText
     )
 
-    # Quote unquoted JS object keys and normalize single-quoted strings without altering double-quoted text
     $keyAndQuotePattern = '"(?:\\.|[^"\\])*"|''(?:\\.|[^''\\])*''|([a-zA-Z_$][\w$]*)\s*:'
     $normalized = [regex]::Replace($JsText, $keyAndQuotePattern, {
             param($m)
@@ -143,7 +142,6 @@ function Convert-JsLiteralToJson {
             return $m.Value
         })
 
-    # Strip trailing commas before } or ] outside of string literals
     $trailingCommaPattern = '"(?:\\.|[^"\\])*"|(,\s*(?=[\]\}]))'
     $normalized = [regex]::Replace($normalized, $trailingCommaPattern, {
             param($m)
@@ -172,7 +170,6 @@ function Get-ScholarlyCitationCalls {
             $fnIndex = $scriptBody.IndexOf("createScholarlyArticleSchema", $searchPos, [System.StringComparison]::Ordinal)
             if ($fnIndex -lt 0) { break }
 
-            # Skip function declaration if encountered
             $prefix = $scriptBody.Substring([Math]::Max(0, $fnIndex - 15), [Math]::Min(15, $fnIndex))
             if ($prefix -match 'function\s+$') {
                 $searchPos = $fnIndex + 28
@@ -182,7 +179,6 @@ function Get-ScholarlyCitationCalls {
             $openParen = $scriptBody.IndexOf("(", $fnIndex + 28)
             if ($openParen -lt 0) { break }
 
-            # Balanced parenthesis scanner (respects quotes and escape sequences)
             $depth = 1
             $i = $openParen + 1
             $inSingle = $false
@@ -236,11 +232,19 @@ function Get-ScholarlyCitationCalls {
 }
 
 $cleanSlug = $PostSlug -replace '\.html$', ''
+if ($cleanSlug -notmatch '^\d{4}/\d{2}/') {
+    $dateMatch = [regex]::Match($html, '20\d{2}[-/](0[1-9]|1[0-2])')
+    if ($dateMatch.Success) {
+        $ym = $dateMatch.Value -replace '-', '/'
+        $cleanSlug = "$ym/$cleanSlug"
+    }
+}
 $baseUrl = "https://www.aginghealth.website/$cleanSlug.html"
 
 if ([string]::IsNullOrWhiteSpace($TopicName)) {
     $textInfo = (Get-Culture).TextInfo
-    $TopicName = $textInfo.ToTitleCase(($cleanSlug -replace '-', ' '))
+    $leafSlug = ($cleanSlug -split '/')[-1]
+    $TopicName = $textInfo.ToTitleCase(($leafSlug -replace '-', ' '))
 }
 
 # ==============================================================================
@@ -254,14 +258,12 @@ $bodyMatch = [regex]::Match(
 
 $postContent = if ($bodyMatch.Success) { $bodyMatch.Groups[1].Value.Trim() } else { $html.Trim() }
 
-# Strip local Live Server preview toolbar and toggle scripts
 $postContent = [regex]::Replace(
     $postContent,
     '<!-- PREVIEW-UI-START -->[\s\S]*?<!-- PREVIEW-UI-END -->\s*',
     ''
 )
 
-# Remove any previously auto-generated schema blocks so re-running stays clean
 $postContent = [regex]::Replace(
     $postContent,
     '<!-- AUTO-GENERATED-SCHEMA-START -->[\s\S]*?<!-- AUTO-GENERATED-SCHEMA-END -->\s*',
@@ -277,7 +279,6 @@ Write-Host ("-" * 65) -ForegroundColor DarkGray
 $auditErrors = 0
 $auditWarnings = 0
 
-# 2A. Image Alt Text & CLS Dimension Check
 $imgMatches = [regex]::Matches($postContent, '<img\b[^>]*>', [System.Text.RegularExpressions.RegexOptions]::IgnoreCase)
 if ($imgMatches.Count -eq 0) {
     Write-Host "  [WARN] No <img> tags found in post body." -ForegroundColor Yellow
@@ -301,18 +302,15 @@ else {
         }
     }
     if ($auditErrors -eq 0) {
-        $imgCount = $imgMatches.Count
-        Write-Host "  [OK] Audited $imgCount image(s) for alt text." -ForegroundColor Green
+        Write-Host "  [OK] Audited $($imgMatches.Count) image(s) for alt text." -ForegroundColor Green
     }
 }
 
-# 2B. Heading Hierarchy Audit (Blogger renders Post Title as H1, so body should use H2/H3)
 $h1Matches = [regex]::Matches($postContent, '<h1\b[^>]*>([\s\S]*?)</h1>', [System.Text.RegularExpressions.RegexOptions]::IgnoreCase)
 $h2Matches = [regex]::Matches($postContent, '<h2\b[^>]*>([\s\S]*?)</h2>', [System.Text.RegularExpressions.RegexOptions]::IgnoreCase)
 
 if ($h1Matches.Count -gt 1) {
-    $h1Count = $h1Matches.Count
-    Write-Host "  [FAIL] Found $h1Count <h1> tags in post body (Blogger already outputs post title as H1; use <h2> for sections)." -ForegroundColor Red
+    Write-Host "  [FAIL] Found $($h1Matches.Count) <h1> tags in post body (Blogger already outputs post title as H1; use <h2> for sections)." -ForegroundColor Red
     $auditErrors++
 }
 elseif ($h1Matches.Count -eq 1) {
@@ -325,11 +323,9 @@ if ($h2Matches.Count -eq 0) {
     $auditWarnings++
 }
 else {
-    $h2Count = $h2Matches.Count
-    Write-Host "  [OK] Found $h2Count <h2> section headings." -ForegroundColor Green
+    Write-Host "  [OK] Found $($h2Matches.Count) <h2> section headings." -ForegroundColor Green
 }
 
-# Check for skipped heading levels (e.g., H2 jumping directly to H4)
 $headingTags = [regex]::Matches($postContent, '<h([1-6])\b', [System.Text.RegularExpressions.RegexOptions]::IgnoreCase)
 $prevLevel = 1
 foreach ($ht in $headingTags) {
@@ -341,7 +337,6 @@ foreach ($ht in $headingTags) {
     $prevLevel = $currLevel
 }
 
-# 2C. External Medical Citations Audit (PubMed, NIH, CDC, Mayo, .gov, .edu, DOI)
 $linkMatches = [regex]::Matches($postContent, '<a\b[^>]*href\s*=\s*["'']([^"'']+)["''][^>]*>', [System.Text.RegularExpressions.RegexOptions]::IgnoreCase)
 $medicalDomains = '(nih\.gov|pubmed\.ncbi\.nlm\.nih\.gov|cdc\.gov|who\.int|fda\.gov|mayoclinic\.org|clevelandclinic\.org|hopkinsmedicine\.org|health\.harvard\.edu|doi\.org|\.gov|\.edu)'
 $citationCount = 0
@@ -365,7 +360,6 @@ else {
     Write-Host "  [OK] Verified $citationCount authoritative medical/clinical citation link(s)." -ForegroundColor Green
 }
 
-# 2D. Internal Glossary Link & Anchor Parity Check
 if (-not $hasGlossaryHubLink) {
     Write-Host "  [WARN] No internal link to 'glossary_36.html' or '#term-' anchors found." -ForegroundColor Yellow
     $auditWarnings++
@@ -383,7 +377,6 @@ foreach ($tl in $localTermLinks) {
     }
 }
 
-# 2E. Dynamic ScholarlyArticle Citations Audit (createScholarlyArticleSchema)
 $citationCalls = Get-ScholarlyCitationCalls -HtmlContent $postContent
 if ($citationCalls.Count -eq 0) {
     Write-Host "  [WARN] No createScholarlyArticleSchema() citation block found in post body." -ForegroundColor Yellow
@@ -497,11 +490,6 @@ else {
     }
 }
 
-if ($auditErrors -gt 0) {
-    Write-Host "`nABORTED: Fix the $auditErrors critical [FAIL] issue(s) above before compiling for Blogger.`n" -ForegroundColor Red
-    exit 1
-}
-# 2F. Draft Placeholder, Template Boilerplate, Invalid Meta, Href & Img Src Audit
 $placeholderPattern = '(?i)(\[(?:VERIFY|TODO|TBD|INSERT|FIXME)[^\]]*\]|\{\{[^}]+\}\}|\$\{\d+:[^}]+\})'
 $templateBoilerplatePattern = '(?i)\b(yourblogdomain\.com|yourdomain\.com|yoursite\.com|Your Blog Name|Your Site Name|Health Contributor|Author Name|Insert Title Here)\b'
 $bodyMetaPattern = '(?i)<meta\b(?![^>]*\bitemprop\s*=)[^>]*>'
@@ -516,36 +504,27 @@ for ($lineIdx = 0; $lineIdx -lt $bodyLines.Count; $lineIdx++) {
     $lineText = $bodyLines[$lineIdx]
     $lineNum = $lineIdx + 1
 
-    # Check for unfinished text placeholders and snippet tabstops
-    $tokenMatches = [regex]::Matches($lineText, $placeholderPattern)
-    foreach ($pm in $tokenMatches) {
+    foreach ($pm in [regex]::Matches($lineText, $placeholderPattern)) {
         Write-Host "  [FAIL] Placeholder found (body line $lineNum): $($pm.Value)" -ForegroundColor Red
         $auditErrors++
         $placeholderHits++
     }
 
-    # Check for leftover template boilerplate strings (prose or JSON-LD)
-    $boilerplateMatches = [regex]::Matches($lineText, $templateBoilerplatePattern)
-    foreach ($bm in $boilerplateMatches) {
+    foreach ($bm in [regex]::Matches($lineText, $templateBoilerplatePattern)) {
         Write-Host "  [FAIL] Template boilerplate found (body line $lineNum): $($bm.Value)" -ForegroundColor Red
         $auditErrors++
         $placeholderHits++
     }
 
-    # Check for invalid <meta> tags inside the post body (allows microdata itemprop)
-    $metaMatches = [regex]::Matches($lineText, $bodyMetaPattern)
-    foreach ($mm in $metaMatches) {
+    foreach ($mm in [regex]::Matches($lineText, $bodyMetaPattern)) {
         Write-Host "  [FAIL] Invalid <meta> tag in post body (body line $lineNum): $($mm.Value)" -ForegroundColor Red
         $auditErrors++
         $placeholderHits++
     }
 
-    # Check for empty or placeholder href attributes
-    $hrefMatches = [regex]::Matches($lineText, $hrefAttrPattern)
-    foreach ($hm in $hrefMatches) {
+    foreach ($hm in [regex]::Matches($lineText, $hrefAttrPattern)) {
         $hrefVal = $hm.Groups[2].Value.Trim()
         if ($hrefVal -match $placeholderPattern -or $hrefVal -match $templateBoilerplatePattern) { continue }
-
         if ([string]::IsNullOrWhiteSpace($hrefVal) -or $hrefVal -eq '#' -or $hrefVal -match $badUrlValuePattern) {
             Write-Host "  [FAIL] Empty or placeholder href (body line $lineNum): $($hm.Value)" -ForegroundColor Red
             $auditErrors++
@@ -553,13 +532,10 @@ for ($lineIdx = 0; $lineIdx -lt $bodyLines.Count; $lineIdx++) {
         }
     }
 
-    # Check for empty or placeholder img src attributes
-    $imgSrcMatches = [regex]::Matches($lineText, $imgSrcAttrPattern)
-    foreach ($im in $imgSrcMatches) {
+    foreach ($im in [regex]::Matches($lineText, $imgSrcAttrPattern)) {
         $srcAttr = $im.Groups[1].Value
         $srcVal = $im.Groups[3].Value.Trim()
         if ($srcVal -match $placeholderPattern -or $srcVal -match $templateBoilerplatePattern) { continue }
-
         if ([string]::IsNullOrWhiteSpace($srcVal) -or $srcVal -eq '#' -or $srcVal -match $badUrlValuePattern) {
             Write-Host "  [FAIL] Empty or placeholder img src (body line $lineNum): $srcAttr" -ForegroundColor Red
             $auditErrors++
@@ -571,7 +547,7 @@ for ($lineIdx = 0; $lineIdx -lt $bodyLines.Count; $lineIdx++) {
 if ($placeholderHits -eq 0) {
     Write-Host "  [OK] No placeholders, template boilerplate, invalid meta tags, or bad href/img src values detected." -ForegroundColor Green
 }
-# 2G. Optional Live External Link Audit (Run with -CheckLinks)
+
 if ($CheckLinks) {
     Write-Host "  [INFO] Checking live external links (this may take a few seconds)..." -ForegroundColor Cyan
     $externalUrls = @(
@@ -587,10 +563,7 @@ if ($CheckLinks) {
     foreach ($url in $externalUrls) {
         try {
             $resp = Invoke-WebRequest -Uri $url -Method Head -Headers $headers -TimeoutSec 12 -UseBasicParsing -ErrorAction Stop
-            $finalUrl = if ($resp.BaseResponse.ResponseUri) { $resp.BaseResponse.ResponseUri.AbsoluteUri }
-            elseif ($resp.BaseResponse.RequestMessage.RequestUri) { $resp.BaseResponse.RequestMessage.RequestUri.AbsoluteUri }
-            else { $url }
-
+            $finalUrl = if ($resp.BaseResponse.ResponseUri) { $resp.BaseResponse.ResponseUri.AbsoluteUri } else { $url }
             if ($finalUrl.TrimEnd('/') -ne $url.TrimEnd('/')) {
                 Write-Host "  [WARN] Link moved: $url -> $finalUrl" -ForegroundColor Yellow
                 $auditWarnings++
@@ -602,14 +575,10 @@ if ($CheckLinks) {
                 $statusCode = [int]$_.Exception.Response.StatusCode
             }
 
-            # Fallback to GET if server rejects HEAD (common on DOI/PubMed/journals)
             if ($statusCode -in @(403, 405, 501)) {
                 try {
                     $resp = Invoke-WebRequest -Uri $url -Method Get -Headers $headers -TimeoutSec 12 -UseBasicParsing -ErrorAction Stop
-                    $finalUrl = if ($resp.BaseResponse.ResponseUri) { $resp.BaseResponse.ResponseUri.AbsoluteUri }
-                    elseif ($resp.BaseResponse.RequestMessage.RequestUri) { $resp.BaseResponse.RequestMessage.RequestUri.AbsoluteUri }
-                    else { $url }
-
+                    $finalUrl = if ($resp.BaseResponse.ResponseUri) { $resp.BaseResponse.ResponseUri.AbsoluteUri } else { $url }
                     if ($finalUrl.TrimEnd('/') -ne $url.TrimEnd('/')) {
                         Write-Host "  [WARN] Link moved: $url -> $finalUrl" -ForegroundColor Yellow
                         $auditWarnings++
@@ -627,24 +596,6 @@ if ($CheckLinks) {
                 Write-Host "  [FAIL] Broken link ($statusCode): $url" -ForegroundColor Red
                 $auditErrors++
                 $deadLinks++
-
-                # Check Wayback Machine for an archived snapshot
-                try {
-                    $wbApiUrl = "https://archive.org/wayback/available?url=$([System.Uri]::EscapeDataString($url))"
-                    $wbResp = Invoke-RestMethod -Uri $wbApiUrl -TimeoutSec 10 -ErrorAction Stop
-                    $closest = $wbResp.archived_snapshots.closest
-
-                    if ($closest -and $closest.available -eq $true -and $closest.url) {
-                        $snapUrl = $closest.url -replace '^http://', 'https://'
-                        Write-Host "         -> Wayback snapshot found: $snapUrl" -ForegroundColor Cyan
-                    }
-                    else {
-                        Write-Host "         -> No Wayback Machine snapshot available." -ForegroundColor DarkGray
-                    }
-                }
-                catch {
-                    Write-Host "         -> Wayback lookup skipped (API unreachable or timed out)." -ForegroundColor DarkGray
-                }
             }
             elseif ($statusCode -in @(403, 429)) {
                 Write-Host "  [WARN] Bot-blocked ($statusCode) - verify manually in browser: $url" -ForegroundColor Yellow
@@ -667,13 +618,13 @@ if ($auditErrors -gt 0) {
     Write-Host "`nABORTED: Fix the $auditErrors critical [FAIL] issue(s) above before compiling for Blogger.`n" -ForegroundColor Red
     exit 1
 }
+
 # ==============================================================================
 # STEP 3: GENERATE GRAPH-LINKED FAQPage & DefinedTermSet JSON-LD + DUPLICATE CHECK
 # ==============================================================================
 $generatedBlocks = @()
 $schemaConflicts = 0
 
-# Collect @type values from any existing manual JSON-LD blocks in $postContent
 $manualSchemaTypes = @()
 $existingLdMatches = [regex]::Matches(
     $postContent,
@@ -692,9 +643,7 @@ foreach ($em in $existingLdMatches) {
             }
         }
     }
-    catch {
-        # Syntax errors in manual JSON-LD blocks are caught and reported in Step 4
-    }
+    catch {}
 }
 
 $manualFaqCount = ($manualSchemaTypes | Where-Object { $_ -eq 'FAQPage' }).Count
@@ -709,7 +658,6 @@ if ($manualGlossaryCount -gt 1) {
     $schemaConflicts++
 }
 
-# 3A. Parse .ah-faq-section
 $faqSectionMatch = [regex]::Match(
     $postContent,
     '<section[^>]*class=["''][^"'']*ah-faq-section[^"'']*["''][^>]*>([\s\S]*?)</section>',
@@ -741,7 +689,7 @@ if ($faqSectionMatch.Success) {
 
     if ($questionsList.Count -gt 0) {
         if ($manualFaqCount -gt 0) {
-            Write-Host "  [FAIL] Duplicate FAQPage schema: a manual FAQPage JSON-LD block already exists alongside .ah-faq-section. Remove the manual block so Step 3 can auto-generate it." -ForegroundColor Red
+            Write-Host "  [FAIL] Duplicate FAQPage schema: a manual FAQPage JSON-LD block already exists alongside .ah-faq-section." -ForegroundColor Red
             $schemaConflicts++
         }
         else {
@@ -751,29 +699,19 @@ if ($faqSectionMatch.Success) {
                 "@id"        = "$baseUrl#faq"
                 "url"        = $baseUrl
                 "inLanguage" = "en-US"
-                "isPartOf"   = [ordered]@{
-                    "@id" = $baseUrl
-                }
-                "about"      = [ordered]@{
-                    "@id" = "$baseUrl#article"
-                }
-                "author"     = [ordered]@{
-                    "@id" = "https://www.aginghealth.website/#author"
-                }
-                "publisher"  = [ordered]@{
-                    "@id" = "https://www.aginghealth.website/#organization"
-                }
+                "isPartOf"   = [ordered]@{ "@id" = $baseUrl }
+                "about"      = [ordered]@{ "@id" = "$baseUrl#article" }
+                "author"     = [ordered]@{ "@id" = "https://www.aginghealth.website/#author" }
+                "publisher"  = [ordered]@{ "@id" = "https://www.aginghealth.website/#organization" }
                 "mainEntity" = $questionsList
             }
             $compactFaq = $faqSchema | ConvertTo-Json -Depth 6 -Compress
             $generatedBlocks += "<script type=`"application/ld+json`">$compactFaq</script>"
-            $qCount = $questionsList.Count
-            Write-Host "  [OK] Built graph-linked FAQPage schema ($qCount questions)." -ForegroundColor Green
+            Write-Host "  [OK] Built graph-linked FAQPage schema ($($questionsList.Count) questions)." -ForegroundColor Green
         }
     }
 }
 
-# 3B. Parse .ah-article-glossary
 $glossarySectionMatch = [regex]::Match(
     $postContent,
     '<section[^>]*class=["''][^"'']*ah-article-glossary[^"'']*["''][^>]*>([\s\S]*?)</section>',
@@ -801,16 +739,14 @@ if ($glossarySectionMatch.Success) {
                 "@id"              = "$baseUrl#$anchorId"
                 "name"             = $termName
                 "description"      = $termDesc
-                "inDefinedTermSet" = [ordered]@{
-                    "@id" = $glossaryId
-                }
+                "inDefinedTermSet" = [ordered]@{ "@id" = $glossaryId }
             }
         }
     }
 
     if ($termsList.Count -gt 0) {
         if ($manualGlossaryCount -gt 0) {
-            Write-Host "  [FAIL] Duplicate DefinedTermSet schema: a manual DefinedTermSet JSON-LD block already exists alongside .ah-article-glossary. Remove the manual block so Step 3 can auto-generate it." -ForegroundColor Red
+            Write-Host "  [FAIL] Duplicate DefinedTermSet schema: a manual DefinedTermSet JSON-LD block already exists alongside .ah-article-glossary." -ForegroundColor Red
             $schemaConflicts++
         }
         else {
@@ -822,12 +758,8 @@ if ($glossarySectionMatch.Success) {
                 "name"             = "$TopicName Medical Glossary"
                 "description"      = "Plain-language definitions of key medical and clinical terms referenced in $TopicName."
                 "inLanguage"       = "en-US"
-                "mainEntityOfPage" = [ordered]@{
-                    "@id" = $baseUrl
-                }
-                "subjectOf"        = [ordered]@{
-                    "@id" = "$baseUrl#article"
-                }
+                "mainEntityOfPage" = [ordered]@{ "@id" = $baseUrl }
+                "subjectOf"        = [ordered]@{ "@id" = "$baseUrl#article" }
                 "isPartOf"         = [ordered]@{
                     "@type" = "DefinedTermSet"
                     "@id"   = "https://www.aginghealth.website/p/glossary_36.html#glossary-hub"
@@ -838,8 +770,7 @@ if ($glossarySectionMatch.Success) {
             }
             $compactGlossary = $glossarySchema | ConvertTo-Json -Depth 6 -Compress
             $generatedBlocks += "<script type=`"application/ld+json`">$compactGlossary</script>"
-            $tCount = $termsList.Count
-            Write-Host "  [OK] Built graph-linked DefinedTermSet schema ($tCount terms)." -ForegroundColor Green
+            Write-Host "  [OK] Built graph-linked DefinedTermSet schema ($($termsList.Count) terms)." -ForegroundColor Green
         }
     }
 }
@@ -857,34 +788,84 @@ $scriptRegex = [regex]::new(
     [System.Text.RegularExpressions.RegexOptions]::IgnoreCase
 )
 
+$manualJsonError = $null
 $postContent = $scriptRegex.Replace($postContent, {
         param($match)
+        if ($script:manualJsonError) { return $match.Value }
         $rawJson = $match.Groups[1].Value.Trim()
+        if ($rawJson -match 'Can''t find substitution|\[post\.|<!--|-->') {
+            $script:manualJsonError = "Unresolved Blogger substitution tag or HTML comment inside JSON-LD."
+            return $match.Value
+        }
         try {
             $parsed = $rawJson | ConvertFrom-Json -ErrorAction Stop
             $minified = $parsed | ConvertTo-Json -Depth 10 -Compress
             return "<script type=`"application/ld+json`">$minified</script>"
         }
         catch {
-            $errMsg = $_.Exception.Message
-            Write-Host "  [FAIL] Invalid JSON-LD syntax in manual script block: $errMsg" -ForegroundColor Red
-            exit 1
+            $script:manualJsonError = "Invalid JSON-LD syntax in manual script block: $($_.Exception.Message)"
+            return $match.Value
         }
     })
 
+if ($manualJsonError) {
+    Write-Host "  [FAIL] $manualJsonError" -ForegroundColor Red
+    exit 1
+}
+
 # ==============================================================================
-# STEP 5: ASSEMBLE FINAL BLOGGER PAYLOAD & COPY TO CLIPBOARD
+# STEP 5: CALL generate-post-schemas.ps1, VALIDATE & COPY TO CLIPBOARD
 # ==============================================================================
-if ($generatedBlocks.Count -gt 0) {
-    $schemaWrapper = "<!-- AUTO-GENERATED-SCHEMA-START -->`n" + ($generatedBlocks -join "`n") + "`n<!-- AUTO-GENERATED-SCHEMA-END -->"
-    $finalBloggerHtml = "$postContent`n`n$schemaWrapper"
+$scriptRoot = if ($PSScriptRoot) { $PSScriptRoot } else { Split-Path -Parent $MyInvocation.MyCommand.Path }
+$schemaScript = Join-Path $scriptRoot "generate-post-schemas.ps1"
+$validateScript = Join-Path $scriptRoot "validate-jsonld.ps1"
+
+$draftDir = Split-Path -Parent $HtmlFilePath
+$postBaseName = [System.IO.Path]::GetFileNameWithoutExtension($HtmlFilePath)
+$schemaOutPath = Join-Path $draftDir "$postBaseName.schema.html"
+$builtHtmlPath = Join-Path $draftDir "$postBaseName.built.html"
+
+if (Test-Path -LiteralPath $schemaScript) {
+    & powershell.exe -ExecutionPolicy Bypass -File $schemaScript `
+        -HtmlFile $HtmlFilePath `
+        -PostUrl $baseUrl `
+        -Keywords @($TopicName, "Healthy Aging", "Senior Health") `
+        -OutFile $schemaOutPath
+
+    if ($LASTEXITCODE -ne 0) {
+        throw "generate-post-schemas.ps1 failed with exit code $LASTEXITCODE"
+    }
+
+    $unifiedSchemaBlock = Get-Content -LiteralPath $schemaOutPath -Raw -Encoding UTF8
+    $postWithoutOldSchema = [regex]::Replace(
+        $postContent,
+        '(?is)<script\b[^>]*type\s*=\s*[''"]application/ld\+json[''"][^>]*>[\s\S]*?</script>\s*',
+        ''
+    ).Trim()
+
+    $extraBlocks = if ($generatedBlocks.Count -gt 0) { "`n" + ($generatedBlocks -join "`n") } else { "" }
+    $finalBloggerHtml = "$postWithoutOldSchema`n`n<!-- AUTO-GENERATED-SCHEMA-START -->`n$unifiedSchemaBlock$extraBlocks`n<!-- AUTO-GENERATED-SCHEMA-END -->"
 }
 else {
-    $finalBloggerHtml = $postContent
+    if ($generatedBlocks.Count -gt 0) {
+        $schemaWrapper = "<!-- AUTO-GENERATED-SCHEMA-START -->`n" + ($generatedBlocks -join "`n") + "`n<!-- AUTO-GENERATED-SCHEMA-END -->"
+        $finalBloggerHtml = "$postContent`n`n$schemaWrapper"
+    }
+    else {
+        $finalBloggerHtml = $postContent
+    }
 }
 
+Set-Content -LiteralPath $builtHtmlPath -Value $finalBloggerHtml -Encoding UTF8
 $finalBloggerHtml | Set-Clipboard
 
+if (Test-Path -LiteralPath $validateScript) {
+    & powershell.exe -ExecutionPolicy Bypass -File $validateScript -InputFile $builtHtmlPath -ExpectedUrl $baseUrl
+    if ($LASTEXITCODE -ne 0) {
+        throw "validate-jsonld.ps1 failed on $builtHtmlPath"
+    }
+}
+
 Write-Host ("-" * 65) -ForegroundColor DarkGray
-Write-Host "READY FOR BLOGGER ($auditWarnings warning(s)): Post HTML + minified JSON-LD copied to clipboard!" -ForegroundColor Green
+Write-Host "READY FOR BLOGGER ($auditWarnings warning(s)): Built '$builtHtmlPath' and copied to clipboard!" -ForegroundColor Green
 Write-Host "Open Blogger -> Post -> HTML View -> Select All (Ctrl+A) -> Paste (Ctrl+V)." -ForegroundColor Cyan

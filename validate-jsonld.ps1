@@ -1,24 +1,43 @@
-param (
-    [Parameter(Mandatory = $false, Position = 0)][string]$Path = (Join-Path $PSScriptRoot "posts")
-)
-$ErrorActionPreference = "Stop"
-if (-not (Test-Path -LiteralPath $Path)) { Write-Host "`nABORTED: Path not found '$Path'`n" -ForegroundColor Red; exit 1 }
-$files = if (Test-Path -LiteralPath $Path -PathType Leaf) { @(Get-Item -LiteralPath $Path) } else { Get-ChildItem -LiteralPath $Path -Filter "*.html" -Recurse | Where-Object { $_.Name -ne "post-preview-template.html" } }
-if ($files.Count -eq 0) { Write-Host "`nNo HTML post files found in '$Path'.`n" -ForegroundColor Yellow; exit 0 }
+param(
+    [Parameter(Mandatory = $true)]
+    [string]$InputFile,
 
-$totalErrors = 0
-foreach ($file in $files) {
-    $raw = Get-Content -LiteralPath $file.FullName -Raw -Encoding UTF8
-    $body = [System.Text.RegularExpressions.Regex]::Replace($raw, '(?s)<!--\s*PREVIEW-UI-START\s*-->.*?<!--\s*PREVIEW-UI-END\s*-->', '')
-    $fileErrors = 0
-    $blocks = [System.Text.RegularExpressions.Regex]::Matches($body, '(?is)<script\b[^>]*type\s*=\s*["'']application/ld\+json["''][^>]*>(.*?)</script>')
-    foreach ($b in $blocks) {
-        try { $null = $b.Groups[1].Value.Trim() | ConvertFrom-Json -ErrorAction Stop }
-        catch { $fileErrors++; Write-Host "  [FAIL] $($file.Name) invalid JSON-LD: $($_.Exception.Message)" -ForegroundColor Red }
-    }
-    if ($body -match 'aginghealth\.website/\.html') { $fileErrors++; Write-Host "  [FAIL] $($file.Name) contains empty slug aginghealth.website/.html" -ForegroundColor Red }
-    if ($fileErrors -eq 0) { Write-Host "[PASS] $($file.Name) ($($blocks.Count) JSON-LD block(s))" -ForegroundColor Green }
-    $totalErrors += $fileErrors
+    [Parameter(Mandatory = $false)]
+    [string]$ExpectedUrl = ""
+)
+
+if (-not (Test-Path -LiteralPath $InputFile)) {
+    Write-Host "FAIL: File not found: $InputFile" -ForegroundColor Red
+    exit 1
 }
-Write-Host "`nBatch Audit Complete: $($files.Count) file(s) checked, $totalErrors error(s).`n" -ForegroundColor $(if ($totalErrors -gt 0) { "Red" } else { "Green" })
-if ($totalErrors -gt 0) { exit 1 }
+
+$raw = Get-Content -LiteralPath $InputFile -Raw -Encoding UTF8
+$scriptMatches = [regex]::Matches($raw, '(?is)<script[^>]*type=["'']application/ld\+json["''][^>]*>(.*?)</script>')
+if ($scriptMatches.Count -eq 0) {
+    Write-Host "FAIL: No JSON-LD script block found in $InputFile." -ForegroundColor Red
+    exit 1
+}
+
+$idx = 0
+foreach ($m in $scriptMatches) {
+    $idx++
+    $jsonText = $m.Groups[1].Value.Trim()
+    if ($jsonText -match 'Can''t find substitution|\[post\.|<!--|-->') {
+        Write-Host "FAIL: Block #$idx contains an unresolved Blogger tag or HTML comment." -ForegroundColor Red
+        exit 1
+    }
+    try {
+        $null = $jsonText | ConvertFrom-Json -ErrorAction Stop
+    }
+    catch {
+        Write-Host "FAIL: Block #$idx invalid JSON - $($_.Exception.Message)" -ForegroundColor Red
+        exit 1
+    }
+    if ($ExpectedUrl -and ($jsonText -notmatch [regex]::Escape($ExpectedUrl))) {
+        Write-Host "FAIL: Block #$idx missing expected canonical URL $ExpectedUrl" -ForegroundColor Red
+        exit 1
+    }
+}
+
+Write-Host "PASS: Validated $($scriptMatches.Count) JSON-LD block(s) in $InputFile." -ForegroundColor Green
+exit 0
