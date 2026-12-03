@@ -35,31 +35,35 @@ param(
     [string]$OutFile = ""
 )
 
-$baseUrl = "https://www.aginghealth.website"
-$websiteId = "$baseUrl/#website"
-$orgId = "$baseUrl/#organization"
-$authorId = "$baseUrl/#author"
-$logoUrl = "https://blogger.googleusercontent.com/img/a/AVvXsEhhRgXmD9WJGoVS9mZeYrYgjPP51QuDYymcAllb5BsccdGTcGmio9baiCZS0cKizu_7PgEmd0G7bjecbkvbnf5X_Y_0uw_Unjysd-kcEHX-jzTy-VTu3wCI0iOHRvwwJZ2-fAULWMYAql4me4A4kqFol4a_uEELVUWN_-nh2MVrxU8MURH2opHS1ypODkGO=s300"
-$authorUrl = "$baseUrl/p/about-researcher.html"
+$ErrorActionPreference = "Stop"
 
-function Normalize-CanonicalUrl {
+$siteRoot = "https://www.aginghealth.website"
+$websiteId = "$siteRoot/#website"
+$orgId = "$siteRoot/#organization"
+$authorId = "$siteRoot/#author"
+$logoUrl = "https://blogger.googleusercontent.com/img/a/AVvXsEhhRgXmD9WJGoVS9mZeYrYgjPP51QuDYymcAllb5BsccdGTcGmio9baiCZS0cKizu_7PgEmd0G7bjecbkvbnf5X_Y_0uw_Unjysd-kcEHX-jzTy-VTu3wCI0iOHRvwwJZ2-fAULWMYAql4me4A4kqFol4a_uEELVUWN_-nh2MVrxU8MURH2opHS1ypODkGO=s300"
+$authorUrl = "$siteRoot/p/about-researcher.html"
+
+$qAny = '["' + "'" + ']'
+
+function ConvertTo-CanonicalUrl {
     param([string]$RawUrl)
     $clean = ($RawUrl -replace '\?m=\d+$', '').Trim()
     if ($clean -notmatch '^https?://') {
-        $clean = "$baseUrl/" + $clean.TrimStart('/')
+        $clean = "$siteRoot/" + $clean.TrimStart('/')
     }
-    $clean = $clean -replace '^http://www\.aginghealth\.website', $baseUrl
-    $clean = $clean -replace '^https?://aginghealth\.website', $baseUrl
+    $clean = $clean -replace '^http://www\.aginghealth\.website', $siteRoot
+    $clean = $clean -replace '^https?://aginghealth\.website', $siteRoot
     return $clean
 }
 
-function Sanitize-IsoDate {
+function ConvertTo-SafeIsoDate {
     param(
         [string]$Candidate,
         [string]$Fallback
     )
     if ([string]::IsNullOrWhiteSpace($Candidate)) { return $Fallback }
-    if ($Candidate -match 'Can''t find substitution|\[post\.|<!--|-->') { return $Fallback }
+    if ($Candidate -match "Can't find substitution|\[post\.|<!--|-->") { return $Fallback }
     $trimmed = $Candidate.Trim()
     $parsed = [datetimeoffset]::MinValue
     if ([datetimeoffset]::TryParse($trimmed, [ref]$parsed)) {
@@ -68,42 +72,49 @@ function Sanitize-IsoDate {
     return $Fallback
 }
 
-$canonicalUrl = Normalize-CanonicalUrl -RawUrl $PostUrl
+$canonicalUrl = ConvertTo-CanonicalUrl -RawUrl $PostUrl
 $articleId = "$canonicalUrl#article"
 $takeawaysId = "$canonicalUrl#takeaways"
 $caseStudyId = "$canonicalUrl#case-study"
 $sourcesId = "$canonicalUrl#sources"
 
 $htmlContent = ""
-if ($HtmlFile -and (Test-Path $HtmlFile)) {
-    $htmlContent = Get-Content -Path $HtmlFile -Raw -Encoding UTF8
+if ($HtmlFile -and (Test-Path -LiteralPath $HtmlFile -PathType Leaf)) {
+    $htmlContent = Get-Content -LiteralPath $HtmlFile -Raw -Encoding UTF8
 }
 
-if (-not $Title -and $htmlContent -match '<h1[^>]*>([^<]+)</h1>') {
-    $Title = [System.Net.WebUtility]::HtmlDecode($Matches[1].Trim())
+if (-not $Title -and $htmlContent -match '<h1[^>]*>([\s\S]*?)</h1>') {
+    $Title = [System.Net.WebUtility]::HtmlDecode(([regex]::Replace($Matches[1], '<[^>]+>', '') -replace '\s+', ' ')).Trim()
 }
 if (-not $Title) { $Title = "Aging Health Article" }
 
-if (-not $Description -and $htmlContent -match '<meta[^>]+name=["'']description["''][^>]+content=["'']([^"']+)["'']') {
+if (-not $Description -and ($htmlContent -match ('<meta[^>]+name=' + $qAny + 'description' + $qAny + '[^>]+content=' + $qAny + '([^"'']+)' + $qAny))) {
     $Description = [System.Net.WebUtility]::HtmlDecode($Matches[1].Trim())
 }
 if (-not $Description) {
     $Description = "Evidence-based healthy aging and medical research guide for older adults and caregivers on Aging Health."
 }
 
-if (-not $ImageUrl -and $htmlContent -match '<img[^>]+src=["'']([^"']+)["'']') {
+if (-not $ImageUrl -and ($htmlContent -match ('<img[^>]+src=' + $qAny + '([^"'']+)' + $qAny))) {
     $ImageUrl = $Matches[1].Trim()
 }
 if (-not $ImageUrl) {
     $ImageUrl = $logoUrl
 }
 
+if (-not $DatePublished -and ($htmlContent -match '"datePublished"\s*:\s*"([^"]+)"')) {
+    $DatePublished = $Matches[1].Trim()
+}
+elseif (-not $DatePublished -and ($htmlContent -match ('<time[^>]+datetime=' + $qAny + '([^"'']+)' + $qAny))) {
+    $DatePublished = $Matches[1].Trim()
+}
+
 $defaultIso = (Get-Date).ToString("yyyy-MM-ddTHH:mm:sszzz")
-$safePublished = Sanitize-IsoDate -Candidate $DatePublished -Fallback $defaultIso
-$safeModified = Sanitize-IsoDate -Candidate $DateModified -Fallback $safePublished
+$safePublished = ConvertTo-SafeIsoDate -Candidate $DatePublished -Fallback $defaultIso
+$safeModified = ConvertTo-SafeIsoDate -Candidate $DateModified -Fallback $safePublished
 
 $takeawayItems = @()
-if ($htmlContent -match '(?s)<div[^>]*id=["'']takeaways["''][^>]*>.*?<ul[^>]*>(.*?)</ul>') {
+if ($htmlContent -match ('(?s)<div[^>]*id=' + $qAny + 'takeaways' + $qAny + '[^>]*>.*?<ul[^>]*>(.*?)</ul>')) {
     $liMatches = [regex]::Matches($Matches[1], '(?s)<li[^>]*>(.*?)</li>')
     $pos = 0
     foreach ($m in $liMatches) {
@@ -121,32 +132,32 @@ if ($htmlContent -match '(?s)<div[^>]*id=["'']takeaways["''][^>]*>.*?<ul[^>]*>(.
 }
 
 $sourceItems = @()
-if ($htmlContent -match '(?s)<div[^>]*id=["'']sources["''][^>]*>.*?<ol[^>]*>(.*?)</ol>') {
+if ($htmlContent -match ('(?s)<div[^>]*id=' + $qAny + 'sources' + $qAny + '[^>]*>.*?<ol[^>]*>(.*?)</ol>')) {
     $liMatches = [regex]::Matches($Matches[1], '(?s)<li[^>]*>(.*?)</li>')
     $pos = 0
     foreach ($m in $liMatches) {
         $pos++
         $rawLi = $m.Groups[1].Value
         $href = ""
-        if ($rawLi -match 'href=["'']([^"']+)["'']') { $href = $Matches[1].Trim() }
-$plain = [regex]::Replace($rawLi, '<[^>]+>', ' ')
-$plain = [System.Net.WebUtility]::HtmlDecode(($plain -replace '\s+', ' ')).Trim()
-if ($plain) {
-    $entry = @{
-        "@type"    = "ListItem"
-        "position" = $pos
-        "name"     = $plain
+        if ($rawLi -match ('href=' + $qAny + '([^"'']+)' + $qAny)) { $href = $Matches[1].Trim() }
+        $plain = [regex]::Replace($rawLi, '<[^>]+>', ' ')
+        $plain = [System.Net.WebUtility]::HtmlDecode(($plain -replace '\s+', ' ')).Trim()
+        if ($plain) {
+            $entry = @{
+                "@type"    = "ListItem"
+                "position" = $pos
+                "name"     = $plain
+            }
+            if ($href -match '^https?://') { $entry["url"] = $href }
+            $sourceItems += $entry
+        }
     }
-    if ($href -match '^https?://') { $entry["url"] = $href }
-    $sourceItems += $entry
-}
-}
 }
 
-$hasCaseStudy = $htmlContent -match 'id=["'']case-study["'']'
+$hasCaseStudy = $htmlContent -match ('id=' + $qAny + 'case-study' + $qAny)
 
 $breadcrumbList = @(
-    @{ "@type" = "ListItem"; "position" = 1; "name" = "Home"; "item" = "$baseUrl/" }
+    @{ "@type" = "ListItem"; "position" = 1; "name" = "Home"; "item" = "$siteRoot/" }
 )
 $crumbPos = 2
 foreach ($kw in $Keywords) {
@@ -157,7 +168,7 @@ foreach ($kw in $Keywords) {
             "@type"    = "ListItem"
             "position" = $crumbPos
             "name"     = $cleanKw
-            "item"     = "$baseUrl/search/label/$encodedKw"
+            "item"     = "$siteRoot/search/label/$encodedKw"
         }
         $crumbPos++
     }
@@ -218,7 +229,7 @@ $graph = @(
     [ordered]@{
         "@type"           = "WebSite"
         "@id"             = $websiteId
-        "url"             = "$baseUrl/"
+        "url"             = "$siteRoot/"
         "name"            = "Aging Health"
         "description"     = "Evidence-based health education for seniors covering longevity, cognitive health, inflammation, nutrition, and disease prevention."
         "inLanguage"      = "en-US"
@@ -227,7 +238,7 @@ $graph = @(
             "@type"       = "SearchAction"
             "target"      = @{
                 "@type"       = "EntryPoint"
-                "urlTemplate" = "$baseUrl/search?q={search_term_string}"
+                "urlTemplate" = "$siteRoot/search?q={search_term_string}"
             }
             "query-input" = "required name=search_term_string"
         }
@@ -236,7 +247,7 @@ $graph = @(
         "@type"  = "Organization"
         "@id"    = $orgId
         "name"   = "Aging Health"
-        "url"    = "$baseUrl/"
+        "url"    = "$siteRoot/"
         "logo"   = @{
             "@type" = "ImageObject"
             "url"   = $logoUrl
@@ -294,6 +305,7 @@ if ($sourceItems.Count -gt 0) {
 
 $graph += [ordered]@{
     "@type"           = "BreadcrumbList"
+    "@id"             = "$canonicalUrl#breadcrumb"
     "itemListElement" = $breadcrumbList
 }
 
@@ -306,8 +318,15 @@ $jsonBody = $payload | ConvertTo-Json -Depth 10
 $wrappedOutput = "<script type=`"application/ld+json`">`n$jsonBody`n</script>"
 
 if ($OutFile) {
-    Set-Content -Path $OutFile -Value $wrappedOutput -Encoding UTF8
-    Write-Host "Wrote unified JSON-LD schema to $OutFile" -ForegroundColor Green
-} else {
+    $resolvedOut = if ([System.IO.Path]::IsPathRooted($OutFile)) {
+        $OutFile
+    }
+    else {
+        Join-Path (Get-Location).Path $OutFile
+    }
+    [System.IO.File]::WriteAllText($resolvedOut, $wrappedOutput, [System.Text.UTF8Encoding]::new($false))
+    Write-Host "Wrote unified JSON-LD schema to $resolvedOut" -ForegroundColor Green
+}
+else {
     Write-Output $wrappedOutput
 }

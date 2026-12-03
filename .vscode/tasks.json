@@ -52,6 +52,25 @@
       "problemMatcher": []
     },
     {
+      "label": "AgingHealth: Build & Validate Active Post",
+      "type": "process",
+      "command": "powershell.exe",
+      "args": [
+        "-NoProfile",
+        "-ExecutionPolicy",
+        "Bypass",
+        "-Command",
+        "$ext = '${fileExt}'.ToLowerInvariant(); if ($ext -notin @('.html', '.htm')) { Write-Host 'Skipped: Active file is not an .html or .htm draft (${fileBasename}). Focus an HTML post draft first.' -ForegroundColor Yellow; exit 0 }; & '${workspaceFolder}\\build-blogger-post.ps1' -HtmlFilePath '${file}'; if ($LASTEXITCODE -eq 0) { & '${workspaceFolder}\\validate-jsonld.ps1' -InputFile '${fileDirname}\\${fileBasenameNoExtension}.built.html' -ExpectedUrl 'https://www.aginghealth.website/${fileBasenameNoExtension}.html' }"
+      ],
+      "problemMatcher": [],
+      "presentation": {
+        "reveal": "always",
+        "panel": "shared",
+        "focus": false,
+        "clear": true
+      }
+    },
+    {
       "label": "Suggest Internal Links for Current Draft",
       "type": "process",
       "command": "powershell",

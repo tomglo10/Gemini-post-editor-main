@@ -864,6 +864,46 @@ if (Test-Path -LiteralPath $validateScript) {
     if ($LASTEXITCODE -ne 0) {
         throw "validate-jsonld.ps1 failed on $builtHtmlPath"
     }
+    , $scriptRoot = if ($PSScriptRoot) { $PSScriptRoot } else { Split-Path -Parent $MyInvocation.MyCommand.Path }
+    $schemaScript = Join-Path $scriptRoot "generate-post-schemas.ps1"
+    $validateScript = Join-Path $scriptRoot "validate-jsonld.ps1"
+
+    $draftDir = Split-Path -Parent $HtmlFilePath
+    $postBaseName = [System.IO.Path]::GetFileNameWithoutExtension($HtmlFilePath)
+    $schemaOutPath = Join-Path $draftDir "$postBaseName.schema.html"
+    $builtHtmlPath = Join-Path $draftDir "$postBaseName.built.html"
+
+    if (Test-Path -LiteralPath $schemaScript -PathType Leaf) {
+        & powershell.exe -ExecutionPolicy Bypass -File $schemaScript `
+            -HtmlFile $HtmlFilePath `
+            -PostUrl $baseUrl `
+            -Keywords @($TopicName, "Healthy Aging", "Senior Health") `
+            -OutFile $schemaOutPath
+
+        if ($LASTEXITCODE -ne 0) {
+            throw "generate-post-schemas.ps1 failed with exit code $LASTEXITCODE"
+        }
+
+        $unifiedSchema = Get-Content -LiteralPath $schemaOutPath -Raw -Encoding UTF8
+        $postNoOldLd = [regex]::Replace(
+            $postContent,
+            '(?is)<script\b[^>]*type\s*=\s*["'']application/ld\+json["''][^>]*>[\s\S]*?</script>\s*',
+            ''
+        ).Trim()
+
+        $extraBlocks = if ($generatedBlocks.Count -gt 0) { "`n" + ($generatedBlocks -join "`n") } else { "" }
+        $finalBloggerHtml = "$postNoOldLd`n`n<!-- AUTO-GENERATED-SCHEMA-START -->`n$unifiedSchema$extraBlocks`n<!-- AUTO-GENERATED-SCHEMA-END -->"
+    }
+
+    [System.IO.File]::WriteAllText($builtHtmlPath, $finalBloggerHtml, [System.Text.UTF8Encoding]::new($false))
+    $finalBloggerHtml | Set-Clipboard
+
+    if (Test-Path -LiteralPath $validateScript -PathType Leaf) {
+        & powershell.exe -ExecutionPolicy Bypass -File $validateScript -InputFile $builtHtmlPath -ExpectedUrl $baseUrl
+        if ($LASTEXITCODE -ne 0) {
+            throw "validate-jsonld.ps1 failed on $builtHtmlPath"
+        }
+    } 
 }
 
 Write-Host ("-" * 65) -ForegroundColor DarkGray
