@@ -1,0 +1,6 @@
+Reason,Source,Validation,Pages
+Redirect error,Website,Failed,9
+Blocked by robots.txt,Website,Started,1
+Page with redirect,Website,Started,1
+Alternate page with proper canonical tag,Website,Started,1
+Crawled - currently not indexed,Google systems,Passed,0
