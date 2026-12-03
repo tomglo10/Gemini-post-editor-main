@@ -11,6 +11,7 @@
         "Bypass",
         "-File",
         "${workspaceFolder}/build-blogger-post.ps1",
+        "-HtmlFilePath",
         "${input:draftPicker}"
       ],
       "group": {
@@ -228,6 +229,30 @@
         "panel": "shared"
       },
       "problemMatcher": []
+    },
+    {
+      "label": "AgingHealth: Batch Build & Validate Folder",
+      "type": "process",
+      "command": "powershell",
+      "args": [
+        "-NoProfile",
+        "-ExecutionPolicy",
+        "Bypass",
+        "-File",
+        "${workspaceFolder}/scripts/batch-build-posts.ps1",
+        "-PostsDir",
+        "${workspaceFolder}/posts",
+        "-ScriptsDir",
+        "${workspaceFolder}/scripts",
+        "-LogDir",
+        "${workspaceFolder}/logs",
+        "-Recurse"
+      ],
+      "problemMatcher": [],
+      "presentation": {
+        "reveal": "always",
+        "panel": "new"
+      }
     }
   ],
   "inputs": [

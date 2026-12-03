@@ -1,0 +1,14 @@
+[
+    {
+        "key": "ctrl+alt+b",
+        "command": "workbench.action.tasks.runTask",
+        "args": "AgingHealth: Build & Validate Active Post",
+        "when": "editorTextFocus"
+    },
+    {
+        "key": "ctrl+alt+shift+b",
+        "command": "workbench.action.tasks.runTask",
+        "args": "AgingHealth: Batch Build & Validate Folder",
+        "when": "editorTextFocus || editorFocus || sideBarFocus"
+    }
+]
