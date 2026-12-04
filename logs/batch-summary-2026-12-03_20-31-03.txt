@@ -1,0 +1,6 @@
+﻿Batch Run : 2026-12-03_20-31-03
+Total     : 45
+Passed    : 5
+Failed    : 40
+CheckLinks: No
+Errors    : C:\Users\tomgl\OneDrive\Documents\Gemini-post-editor-main\Gemini-post-editor-main-main\logs\batch-errors-2026-12-03_20-31-03.log

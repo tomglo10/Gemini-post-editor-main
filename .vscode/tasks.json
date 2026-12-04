@@ -240,6 +240,8 @@
         "Bypass",
         "-File",
         "${workspaceFolder}/scripts/batch-build-posts.ps1",
+        "-RootDir",
+        "${workspaceFolder}",
         "-PostsDir",
         "${workspaceFolder}/posts",
         "-ScriptsDir",
@@ -247,6 +249,33 @@
         "-LogDir",
         "${workspaceFolder}/logs",
         "-Recurse"
+      ],
+      "problemMatcher": [],
+      "presentation": {
+        "reveal": "always",
+        "panel": "new"
+      }
+    },
+    {
+      "label": "AgingHealth: Batch Build & Check Links",
+      "type": "process",
+      "command": "powershell",
+      "args": [
+        "-NoProfile",
+        "-ExecutionPolicy",
+        "Bypass",
+        "-File",
+        "${workspaceFolder}/scripts/batch-build-posts.ps1",
+        "-RootDir",
+        "${workspaceFolder}",
+        "-PostsDir",
+        "${workspaceFolder}/posts",
+        "-ScriptsDir",
+        "${workspaceFolder}/scripts",
+        "-LogDir",
+        "${workspaceFolder}/logs",
+        "-Recurse",
+        "-CheckLinks"
       ],
       "problemMatcher": [],
       "presentation": {
