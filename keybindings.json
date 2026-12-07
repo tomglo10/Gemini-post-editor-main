@@ -11,4 +11,10 @@
         "args": "AgingHealth: Batch Build & Validate Folder",
         "when": "editorTextFocus || editorFocus || sideBarFocus"
     }
+
+    ,{
+        "key": "ctrl+alt+f",
+        "command": "workbench.action.tasks.runTask",
+        "args": "Blogger: Auto-Fix & Build Post"
+    }
 ]

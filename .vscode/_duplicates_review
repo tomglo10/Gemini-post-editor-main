@@ -1,0 +1,17 @@
+New-Item -ItemType Directory -Path $QuarantineDir -Force | Out-Null
+
+foreach ($group in $dupGroups) {
+    $extras = $group.Group | Sort-Object LastWriteTime -Descending | Select-Object -Skip 1
+    foreach ($item in $extras) {
+        $relPath = $item.Path.Substring((Resolve-Path $PostsRoot).Path.Length).TrimStart('\','/')
+        $destPath = Join-Path $QuarantineDir $relPath
+        New-Item -ItemType Directory -Path (Split-Path -Parent $destPath) -Force | Out-Null
+        Move-Item -LiteralPath $item.Path -Destination $destPath -Force
+        Write-Host "[MOVED] $relPath -> $destPath" -ForegroundColor Yellow
+    }
+}
+posts/wisdom-aging-brain-cognitive-shifts.built.html
+posts/wisdom-aging-brain-cognitive-shifts.html
+posts/wisdom-aging-brain-cognitive-shifts.schema.built.html
+posts/wisdom-aging-brain-cognitive-shifts.schema.html
+posts/wisdom-aging-brain-cognitive-shifts.schema.built.html
