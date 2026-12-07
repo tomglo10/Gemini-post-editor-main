@@ -1,6 +1,6 @@
 ﻿param(
   [string]$SiteUrl = "https://www.aginghealth.website",
-  [string]$BingApiKey = "f3c39fb371a14ec697c7a74c71058b07",
+  [string]$BingApiKey = $env:BING_WEBMASTER_API_KEY,
   [string]$KeywordMapPath = ".\scripts\keyword-map.json",
   [switch]$PingBing
 )
@@ -52,7 +52,12 @@ foreach ($sm in $sitemaps) {
 
 Write-Host "Found $($allUrls.Count) total URLs across sitemaps. Auditing HTTP status, redirects & canonical rules..." -ForegroundColor Yellow
 
-function Inspect-SitemapUrl([string]$TargetUrl) {
+function Get-SitemapUrl {
+  param(
+    [Parameter(Mandatory = $true)]
+    [string]$TargetUrl
+  )
+
   for ($attempt = 1; $attempt -le 2; $attempt++) {
     try {
       $resp = Invoke-WebRequest -Uri $TargetUrl -Method Head -MaximumRedirection 0 -TimeoutSec 15 -UseBasicParsing -ErrorAction Stop
@@ -92,6 +97,7 @@ function Inspect-SitemapUrl([string]$TargetUrl) {
       if ($attempt -eq 1) { Start-Sleep -Milliseconds 500 }
     }
   }
+
   return [PSCustomObject]@{
     Status   = "Request Failed (Timeout/DNS/Bad Redirect)"
     FinalUrl = $TargetUrl
@@ -105,7 +111,7 @@ foreach ($entry in $allUrls) {
     $errors += [PSCustomObject]@{ Url = $url; Issue = "Non-canonical URL format" }
   }
 
-  $check = Inspect-SitemapUrl -TargetUrl $url
+  $check = Get-SitemapUrl -TargetUrl $url
 
   if ($check.Status -eq 200) {
     # Healthy direct 200 URL

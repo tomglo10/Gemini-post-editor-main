@@ -29,6 +29,44 @@
       "problemMatcher": []
     },
     {
+      "label": "Blogger: Auto-Fix & Build Post",
+      "type": "process",
+      "command": "powershell",
+      "args": [
+        "-NoProfile",
+        "-ExecutionPolicy",
+        "Bypass",
+        "-File",
+        "${workspaceFolder}/build-blogger-post.ps1",
+        "-HtmlFilePath",
+        "${input:draftPicker}",
+        "-Fix"
+      ],
+      "group": "build",
+      "presentation": {
+        "echo": true,
+        "reveal": "always",
+        "focus": false,
+        "panel": "shared",
+        "showReuseMessage": false,
+        "clear": true
+      },
+      "problemMatcher": {
+        "owner": "blogger-builder",
+        "fileLocation": [
+          "relative",
+          "${workspaceFolder}"
+        ],
+        "pattern": {
+          "regexp": "^\\[(ERROR|WARNING)\\]\\s+(.+?):(\\d+):\\s+(.*)$",
+          "severity": 1,
+          "file": 2,
+          "line": 3,
+          "message": 4
+        }
+      }
+    },
+    {
       "label": "Build Blogger Post (+ Check Links)",
       "type": "process",
       "command": "powershell",
@@ -61,7 +99,7 @@
         "-ExecutionPolicy",
         "Bypass",
         "-Command",
-        "$ext = '${fileExt}'.ToLowerInvariant(); if ($ext -notin @('.html', '.htm')) { Write-Host 'Skipped: Active file is not an .html or .htm draft (${fileBasename}). Focus an HTML post draft first.' -ForegroundColor Yellow; exit 0 }; & '${workspaceFolder}\\build-blogger-post.ps1' -HtmlFilePath '${file}'; if ($LASTEXITCODE -eq 0) { & '${workspaceFolder}\\validate-jsonld.ps1' -InputFile '${fileDirname}\\${fileBasenameNoExtension}.built.html' -ExpectedUrl 'https://www.aginghealth.website/${fileBasenameNoExtension}.html' }"
+        "$ext = '${fileExt}'.ToLowerInvariant(); if ($ext -notin @('.html', '.htm')) { Write-Host 'Skipped: Active file is not an .html or .htm draft (${fileBasename}). Focus an HTML post draft first.' -ForegroundColor Yellow; exit 0 }; & '${workspaceFolder}\\build-blogger-post.ps1' -HtmlFilePath '${file}' -Fix; if ($LASTEXITCODE -eq 0) { & '${workspaceFolder}\\validate-jsonld.ps1' -InputFile '${fileDirname}\\${fileBasenameNoExtension}.built.html' -ExpectedUrl 'https://www.aginghealth.website/${fileBasenameNoExtension}.html' }"
       ],
       "problemMatcher": [],
       "presentation": {
@@ -281,6 +319,25 @@
       "presentation": {
         "reveal": "always",
         "panel": "new"
+      }
+    },
+    {
+      "label": "Blogger: Preview & Upload Active Markdown",
+      "type": "process",
+      "command": "${workspaceFolder}\\.venv\\Scripts\\python.exe",
+      "args": [
+        "${workspaceFolder}\\publish_post.py",
+        "--file",
+        "${file}"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "problemMatcher": [],
+      "presentation": {
+        "reveal": "always",
+        "panel": "shared",
+        "focus": true
       }
     }
   ],

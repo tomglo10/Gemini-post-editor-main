@@ -1,4 +1,39 @@
-.DS_Store
+# ==============================================================================
+# AgingHealth.website Blogger Publishing Workspace (.gitignore)
+# ==============================================================================
+
+# Auto-fix backup snapshots & build logs
+backups/
+logs/
+*.bak
+
+# Generated Blogger build & schema outputs
+*.built.html
+*.schema.html
+*ah-preview*.html
+*-blogger-ready.html
+*-compiled.html
+schema.jsonld.html
+
+# Python virtual environment & cache (for publish_post.py)
+.venv/
+__pycache__/
+*.py[cod]
+
+# Windows & OS metadata
 Thumbs.db
+Desktop.ini
+.DS_Store
+
+# Temporary & scratch files
 *.tmp
-test-*.html
+*.temp
+.vscode/client_secret.json
+client_secret*.json
+token.json
+Add-Content -Path .\.gitignore -Value "`n.vscode/client_secret.json`nclient_secret*.json`ntoken.json"
+git rm --cached .vscode/client_secret.json 2>$null
+.vscode/gemini-blogger-publisher*
+.vscode/client_secret.json
+client_secret*.json
+token.json
