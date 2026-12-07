@@ -37,3 +37,8 @@ git rm --cached .vscode/client_secret.json 2>$null
 .vscode/client_secret.json
 client_secret*.json
 token.json
+
+.vscode/gemini-blogger-publisher*
+.vscode/client_secret.json
+client_secret*.json
+token.json
