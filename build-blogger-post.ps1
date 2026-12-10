@@ -1090,7 +1090,22 @@ else {
 }
 
 [System.IO.File]::WriteAllText($builtHtmlPath, $finalBloggerHtml, [System.Text.UTF8Encoding]::new($false))
-$finalBloggerHtml | Set-Clipboard
+$copied = $false
+for ($i = 1; $i -le 5; $i++) {
+    try {
+        $finalBloggerHtml | Set-Clipboard -ErrorAction Stop
+        $copied = $true
+        break
+    } catch {
+        Start-Sleep -Milliseconds 150
+    }
+}
+
+if ($copied) {
+    Write-Host "  [OK] Copied final Blogger HTML to clipboard." -ForegroundColor Green
+} else {
+    Write-Warning "Could not copy to clipboard (locked by another app). Open the generated output file directly."
+}
 
 if (Test-Path -LiteralPath $validateScript -PathType Leaf) {
     & powershell.exe -ExecutionPolicy Bypass -File $validateScript -InputFile $builtHtmlPath -ExpectedUrl $baseUrl
@@ -1102,3 +1117,4 @@ if (Test-Path -LiteralPath $validateScript -PathType Leaf) {
 Write-Host ("-" * 65) -ForegroundColor DarkGray
 Write-Host "READY FOR BLOGGER ($auditWarnings warning(s)): Built '$builtHtmlPath' and copied to clipboard!" -ForegroundColor Green
 Write-Host "Open Blogger -> Post -> HTML View -> Select All (Ctrl+A) -> Paste (Ctrl+V)." -ForegroundColor Cyan
+
