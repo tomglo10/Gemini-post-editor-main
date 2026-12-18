@@ -1,287 +1,112 @@
-<#
-.SYNOPSIS
-  Validates a Blogger XML theme file for well-formed XML, CDATA safety,
-  duplicate section/widget IDs, Blogger namespaces, and static JSON-LD blocks.
-#>
-
 param(
-  [Parameter(Mandatory = $false, Position = 0)]
-  [AllowEmptyString()]
-  [string]$XmlFilePath = ""
+    [Parameter(Mandatory = $true)]
+    [string]$Path
 )
 
-$ErrorActionPreference = "Stop"
-$workspaceRoot = Split-Path -Parent $PSScriptRoot
-
-if ($XmlFilePath -eq "__PICK__") {
-  $candidates = @(
-    Get-ChildItem -Path $workspaceRoot -Recurse -Filter "*.xml" -ErrorAction SilentlyContinue |
-    Where-Object { $_.Name -notmatch '^(sitemap|robots|feed|rss|atom)' } |
-    Sort-Object LastWriteTime -Descending
-  )
-
-  if ($candidates.Count -eq 0) {
-    Write-Host "`nERROR: No Blogger theme .xml files found in $workspaceRoot`n" -ForegroundColor Red
+if (-not (Test-Path -LiteralPath $Path)) {
+    Write-Error "File not found: $Path"
     exit 1
-  }
-
-  $selected = $candidates |
-    Select-Object @{Name = "Theme XML File"; Expression = { $_.Name } },
-                  @{Name = "Folder"; Expression = { $_.Directory.Name } },
-                  @{Name = "Last Modified"; Expression = { $_.LastWriteTime.ToString("yyyy-MM-dd HH:mm") } },
-                  FullName |
-    Out-GridView -Title "Select a Blogger XML Theme File to Validate" -OutputMode Single
-
-  if (-not $selected) {
-    Write-Host "`nValidation cancelled.`n" -ForegroundColor Yellow
-    exit 0
-  }
-
-  $XmlFilePath = $selected.FullName
-}
-elseif ([string]::IsNullOrWhiteSpace($XmlFilePath) -or ($XmlFilePath -notmatch '\.xml$')) {
-  $latestXml = Get-ChildItem -Path $workspaceRoot -Recurse -Filter "*.xml" -ErrorAction SilentlyContinue |
-    Where-Object { $_.Name -notmatch '^(sitemap|robots|feed|rss|atom)' } |
-    Sort-Object LastWriteTime -Descending |
-    Select-Object -First 1
-
-  if (-not $latestXml) {
-    Write-Host "`nERROR: No Blogger theme .xml file found in $workspaceRoot`n" -ForegroundColor Red
-    exit 1
-  }
-
-  $XmlFilePath = $latestXml.FullName
-}
-elseif (-not (Test-Path -LiteralPath $XmlFilePath)) {
-  $candidatePath = Join-Path $workspaceRoot $XmlFilePath
-  if (Test-Path -LiteralPath $candidatePath) {
-    $XmlFilePath = $candidatePath
-  }
 }
 
-if (-not (Test-Path -LiteralPath $XmlFilePath -PathType Leaf)) {
-  Write-Host "`nERROR: XML file not found at '$XmlFilePath'`n" -ForegroundColor Red
-  exit 1
-}
+$resolvedPath = (Resolve-Path -LiteralPath $Path).Path
+Write-Host "Validating: $resolvedPath" -ForegroundColor Cyan
 
-$xmlFile = Get-Item -LiteralPath $XmlFilePath
-$rawXml = Get-Content -LiteralPath $xmlFile.FullName -Raw -Encoding UTF8
-$lines = Get-Content -LiteralPath $xmlFile.FullName -Encoding UTF8
+$failCount = 0
+$warnCount = 0
+$regexIgnoreCase = [System.Text.RegularExpressions.RegexOptions]::IgnoreCase
 
-Write-Host "`nValidating Blogger XML Theme: $($xmlFile.FullName)" -ForegroundColor Cyan
-Write-Host ("-" * 70) -ForegroundColor DarkGray
-
-$errors = 0
-$warnings = 0
-
-$xmlDoc = New-Object System.Xml.XmlDocument
-$xmlDoc.PreserveWhitespace = $true
-
-$readerSettings = New-Object System.Xml.XmlReaderSettings
-$readerSettings.DtdProcessing = [System.Xml.DtdProcessing]::Ignore
-$readerSettings.XmlResolver = $null
-
-$stringReader = New-Object System.IO.StringReader($rawXml)
-$xmlReader = [System.Xml.XmlReader]::Create($stringReader, $readerSettings)
-
+# 1. Strict XML well-formedness check
 try {
-  $xmlDoc.Load($xmlReader)
-  Write-Host "  [OK] Well-formed XML syntax verified ($($lines.Count) lines)." -ForegroundColor Green
+    $settings = New-Object System.Xml.XmlReaderSettings
+    $settings.DtdProcessing = [System.Xml.DtdProcessing]::Ignore
+    $reader = [System.Xml.XmlReader]::Create($resolvedPath, $settings)
+    while ($reader.Read()) { }
+    $reader.Close()
+    Write-Host "[PASS] XML syntax is well-formed." -ForegroundColor Green
+} catch {
+    if ($reader) { $reader.Close() }
+    Write-Host "[FAIL] XML syntax error:" -ForegroundColor Red
+    Write-Host $_.Exception.Message -ForegroundColor Yellow
+    exit 1
 }
-catch [System.Xml.XmlException] {
-  $ex = $_.Exception
-  $errLine = $ex.LineNumber
-  $errPos = $ex.LinePosition
 
-  Write-Host "  [FAIL] XML Syntax Error at Line $errLine, Column $errPos" -ForegroundColor Red
-  Write-Host "         $($ex.Message)" -ForegroundColor Red
+$content = Get-Content -LiteralPath $resolvedPath -Raw
 
-  if ($errLine -gt 0 -and $errLine -le $lines.Count) {
-    $start = [Math]::Max(1, $errLine - 2)
-    $end = [Math]::Min($lines.Count, $errLine + 2)
-    Write-Host "`n  --- Context around Line $errLine ---" -ForegroundColor Yellow
-    for ($ln = $start; $ln -le $end; $ln++) {
-      $marker = if ($ln -eq $errLine) { ">>" } else { "  " }
-      $color = if ($ln -eq $errLine) { "Red" } else { "DarkGray" }
-      Write-Host ("  $marker {0,5}: {1}" -f $ln, $lines[$ln - 1]) -ForegroundColor $color
+# 2. Canonical tag check
+$canonicalMatches = [regex]::Matches($content, '<link\b[^>]*\brel\s*=\s*[''"]canonical[''"][^>]*>', $regexIgnoreCase)
+if ($canonicalMatches.Count -eq 0) {
+    Write-Host "[WARN] No canonical <link> tag found." -ForegroundColor Yellow
+    $warnCount++
+} elseif ($canonicalMatches.Count -gt 1) {
+    Write-Host "[FAIL] Duplicate canonical <link> tags found ($($canonicalMatches.Count) total)." -ForegroundColor Red
+    $failCount++
+} else {
+    Write-Host "[PASS] Single canonical <link> tag found." -ForegroundColor Green
+}
+
+# 3. Meta viewport check
+$viewportMatch = [regex]::IsMatch($content, '<meta\b[^>]*\bname\s*=\s*[''"]viewport[''"][^>]*>', $regexIgnoreCase)
+if (-not $viewportMatch) {
+    Write-Host "[FAIL] Missing <meta name='viewport'> tag." -ForegroundColor Red
+    $failCount++
+} else {
+    Write-Host "[PASS] Meta viewport tag found." -ForegroundColor Green
+}
+
+# 4. Duplicate Blogger widget IDs check
+$widgetMatches = [regex]::Matches($content, '<b:widget\b[^>]*\bid\s*=\s*[''"]([^''"]+)[''"]', $regexIgnoreCase)
+$widgetIds = foreach ($m in $widgetMatches) { $m.Groups[1].Value }
+$duplicateWidgets = $widgetIds | Group-Object | Where-Object { $_.Count -gt 1 }
+
+if ($duplicateWidgets) {
+    foreach ($dup in $duplicateWidgets) {
+        Write-Host "[FAIL] Duplicate Blogger widget ID found: '$($dup.Name)' ($($dup.Count) occurrences)." -ForegroundColor Red
+        $failCount++
     }
-    Write-Host ""
-  }
-
-  Write-Host "  Tip: Common causes are an unclosed <b:if>/<b:widget> tag, an unquoted attribute," -ForegroundColor DarkYellow
-  Write-Host "       or an unescaped '&' or '<' inside a <script> block missing //<![CDATA[ ... //]]>." -ForegroundColor DarkYellow
-  Write-Host "`nABORTED: Fix the XML syntax error above before uploading to Blogger.`n" -ForegroundColor Red
-  exit 1
-}
-finally {
-  $xmlReader.Dispose()
-  $stringReader.Dispose()
+} else {
+    Write-Host "[PASS] All $($widgetIds.Count) Blogger widget IDs are unique." -ForegroundColor Green
 }
 
-$rootNode = $xmlDoc.DocumentElement
-if ($null -eq $rootNode -or $rootNode.LocalName -ne "html") {
-  Write-Host "  [FAIL] Root element must be <html> (found '$($rootNode.LocalName)')." -ForegroundColor Red
-  $errors++
+# 5. Blogger-specific sanity checks (per-block matching to avoid false positives)
+if ($content -notmatch '<b:skin>') {
+    Write-Host "[WARN] No <b:skin> tag found." -ForegroundColor Yellow
+    $warnCount++
 }
-else {
-  $requiredNamespaces = @{
-    "xmlns:b"    = "http://www.google.com/2005/gml/b"
-    "xmlns:data" = "http://www.google.com/2005/gml/data"
-    "xmlns:expr" = "http://www.google.com/2005/gml/expr"
-  }
 
-  $nsMissing = $false
-  foreach ($nsAttr in $requiredNamespaces.Keys) {
-    $val = $rootNode.GetAttribute($nsAttr)
-    if ($val -ne $requiredNamespaces[$nsAttr]) {
-      Write-Host "  [FAIL] Missing or invalid $nsAttr on <html> (expected '$($requiredNamespaces[$nsAttr])')." -ForegroundColor Red
-      $errors++
-      $nsMissing = $true
+$cdataBlocks = [regex]::Matches($content, '<!\[CDATA\[[\s\S]*?\]\]>')
+$cmtInCdata = $false
+foreach ($block in $cdataBlocks) {
+    if ($block.Value -match 'BLOG_CMT_createIframe') {
+        $cmtInCdata = $true
+        break
     }
-  }
-
-  if (-not $nsMissing) {
-    Write-Host "  [OK] Blogger XML namespaces (b, data, expr) verified on <html>." -ForegroundColor Green
-  }
+}
+if ($cmtInCdata) {
+    Write-Host "[WARN] BLOG_CMT_createIframe is inside a CDATA block, which can break <data:post.appRpcRelayPath/>." -ForegroundColor Yellow
+    $warnCount++
 }
 
-$nsMgr = New-Object System.Xml.XmlNamespaceManager($xmlDoc.NameTable)
-$nsMgr.AddNamespace("b", "http://www.google.com/2005/gml/b")
-$nsMgr.AddNamespace("data", "http://www.google.com/2005/gml/data")
-$nsMgr.AddNamespace("expr", "http://www.google.com/2005/gml/expr")
-
-$skinNodes = $xmlDoc.SelectNodes("//b:skin", $nsMgr)
-if ($skinNodes.Count -eq 0) {
-  Write-Host "  [FAIL] Missing required <b:skin> tag (Blogger rejects themes without <b:skin>)." -ForegroundColor Red
-  $errors++
-}
-elseif ($skinNodes.Count -gt 1) {
-  Write-Host "  [FAIL] Found $($skinNodes.Count) <b:skin> tags (only 1 is allowed per Blogger theme)." -ForegroundColor Red
-  $errors++
-}
-else {
-  $hasCdata = $false
-  foreach ($child in $skinNodes[0].ChildNodes) {
-    if ($child.NodeType -eq [System.Xml.XmlNodeType]::CDATA) {
-      $hasCdata = $true
-      break
+$scriptBlocks = [regex]::Matches($content, '<script\b[^>]*>([\s\S]*?)</script>', $regexIgnoreCase)
+$unescapedAmpFound = $false
+foreach ($sb in $scriptBlocks) {
+    $body = $sb.Groups[1].Value
+    if ($body -notmatch '<!\[CDATA\[' -and $body -match '&(?!(amp|lt|gt|quot|apos|#\d+|#x[0-9a-fA-F]+);)') {
+        $unescapedAmpFound = $true
+        break
     }
-  }
-  if (-not $hasCdata) {
-    Write-Host "  [WARN] <b:skin> does not wrap its CSS inside <![CDATA[ ... ]]>." -ForegroundColor Yellow
-    $warnings++
-  }
-  else {
-    Write-Host "  [OK] Verified single <b:skin> with <![CDATA[ ... ]]> wrapper." -ForegroundColor Green
-  }
+}
+if ($unescapedAmpFound) {
+    Write-Host "[WARN] Possible unescaped '&' inside a <script> block without CDATA." -ForegroundColor Yellow
+    $warnCount++
 }
 
-$seenSectionIds = @{}
-$sectionNodes = $xmlDoc.SelectNodes("//b:section", $nsMgr)
-foreach ($sec in $sectionNodes) {
-  $secId = $sec.GetAttribute("id")
-  if ([string]::IsNullOrWhiteSpace($secId)) {
-    Write-Host "  [FAIL] Found a <b:section> missing a required 'id' attribute." -ForegroundColor Red
-    $errors++
-  }
-  elseif ($seenSectionIds.ContainsKey($secId)) {
-    Write-Host "  [FAIL] Duplicate <b:section id='$secId'> found (Blogger requires unique section IDs)." -ForegroundColor Red
-    $errors++
-  }
-  else {
-    $seenSectionIds[$secId] = $true
-  }
-}
-
-$seenWidgetIds = @{}
-$widgetNodes = $xmlDoc.SelectNodes("//b:widget", $nsMgr)
-foreach ($wid in $widgetNodes) {
-  $widId = $wid.GetAttribute("id")
-  $widType = $wid.GetAttribute("type")
-
-  if ([string]::IsNullOrWhiteSpace($widId)) {
-    Write-Host "  [FAIL] Found a <b:widget> missing a required 'id' attribute." -ForegroundColor Red
-    $errors++
-  }
-  elseif ($seenWidgetIds.ContainsKey($widId)) {
-    Write-Host "  [FAIL] Duplicate <b:widget id='$widId'> found (Blogger rejects duplicate widget IDs)." -ForegroundColor Red
-    $errors++
-  }
-  else {
-    $seenWidgetIds[$widId] = $true
-  }
-
-  if ([string]::IsNullOrWhiteSpace($widType)) {
-    Write-Host "  [FAIL] <b:widget id='$widId'> is missing a required 'type' attribute." -ForegroundColor Red
-    $errors++
-  }
-}
-
-Write-Host "  [OK] Audited $($sectionNodes.Count) <b:section> and $($widgetNodes.Count) <b:widget> elements." -ForegroundColor Green
-
-$allScripts = $xmlDoc.GetElementsByTagName("script")
-$unwrappedScripts = 0
-$ldBlocksChecked = 0
-
-foreach ($scr in $allScripts) {
-  $srcAttr = $scr.GetAttribute("src")
-  $typeAttr = $scr.GetAttribute("type").Trim().ToLowerInvariant()
-  $innerRaw = $scr.InnerText.Trim()
-
-  if (-not [string]::IsNullOrWhiteSpace($srcAttr) -or [string]::IsNullOrWhiteSpace($innerRaw)) {
-    continue
-  }
-
-  if ($typeAttr -eq "application/ld+json") {
-    $ldBlocksChecked++
-    if ($scr.InnerXml -notmatch '<(b|data|expr):') {
-      try {
-        $null = $innerRaw | ConvertFrom-Json -ErrorAction Stop
-      }
-      catch {
-        Write-Host "  [FAIL] Invalid JSON-LD syntax inside theme <script type='application/ld+json'>: $($_.Exception.Message)" -ForegroundColor Red
-        $errors++
-      }
-    }
-    continue
-  }
-
-  $scriptHasCdata = $false
-  foreach ($c in $scr.ChildNodes) {
-    if ($c.NodeType -eq [System.Xml.XmlNodeType]::CDATA) {
-      $scriptHasCdata = $true
-      break
-    }
-  }
-
-  if (-not $scriptHasCdata -and $innerRaw.Length -gt 20) {
-    $unwrappedScripts++
-  }
-}
-
-if ($unwrappedScripts -gt 0) {
-  Write-Host "  [WARN] Found $unwrappedScripts inline <script> block(s) without //<![CDATA[ ... //]]> wrappers." -ForegroundColor Yellow
-  Write-Host "         Future edits containing '&&' or '<' inside those blocks will break Blogger XML parsing." -ForegroundColor DarkYellow
-  $warnings++
-}
-else {
-  Write-Host "  [OK] Inline <script> CDATA safety and $ldBlocksChecked JSON-LD block(s) verified." -ForegroundColor Green
-}
-
-if ($rawXml -notmatch "all-head-content") {
-  Write-Host "  [WARN] Could not find <b:include data='blog' name='all-head-content'/> in theme." -ForegroundColor Yellow
-  $warnings++
-}
-else {
-  Write-Host "  [OK] Verified Blogger 'all-head-content' head include." -ForegroundColor Green
-}
-
-Write-Host ("-" * 70) -ForegroundColor DarkGray
-if ($errors -gt 0) {
-  Write-Host "FAILED: Found $errors error(s) and $warnings warning(s). Fix [FAIL] items before uploading.`n" -ForegroundColor Red
-  exit 1
-}
-else {
-  Write-Host "PASS: Blogger XML theme is valid ($warnings warning(s)) and safe to upload to Blogger.`n" -ForegroundColor Green
-  exit 0
+# Summary
+Write-Host ""
+if ($failCount -gt 0) {
+    Write-Host "Validation finished with $failCount failure(s) and $warnCount warning(s)." -ForegroundColor Red
+    exit 1
+} elseif ($warnCount -gt 0) {
+    Write-Host "Validation passed with $warnCount warning(s)." -ForegroundColor Yellow
+} else {
+    Write-Host "Validation passed with 0 errors and 0 warnings." -ForegroundColor Green
 }
