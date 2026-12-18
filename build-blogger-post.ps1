@@ -27,236 +27,6 @@ param (
 )
 
 $ErrorActionPreference = "Stop"
-# ==============================================================================
-# OPTIONAL AUTO-FIX (-Fix) BEFORE SLUG/URL DERIVATION & AUDIT
-# ==============================================================================
-# ==============================================================================
-# STEP 0: RESOLVE draftPicker MENU SELECTIONS ("", "__PICK__", OR FILE PATH)
-# ==============================================================================
-if ($HtmlFilePath -eq "__PICK__") {
-    $postsDir = Join-Path $PSScriptRoot "posts"
-    $searchRoot = if (Test-Path -LiteralPath $postsDir) { $postsDir } else { $PSScriptRoot }
-
-    $candidates = @(
-        Get-ChildItem -Path $searchRoot -Recurse -Filter "*.html" -ErrorAction SilentlyContinue |
-        Where-Object { $_.Name -notmatch 'preview|template|index|glossary-data|-compiled|-blogger|\.built\.|\.schema\.' } |
-        Sort-Object LastWriteTime -Descending
-    )
-
-    if ($candidates.Count -eq 0) {
-        Write-Host "`nERROR: No .html draft files found in $searchRoot`n" -ForegroundColor Red
-        exit 1
-    }
-
-    $selected = $candidates |
-    Select-Object @{Name = "Draft File"; Expression = { $_.Name } },
-    @{Name = "Last Modified"; Expression = { $_.LastWriteTime.ToString("yyyy-MM-dd HH:mm") } },
-    FullName |
-    Out-GridView -Title "Select a Draft HTML File to Build for Blogger" -OutputMode Single
-
-    if (-not $selected) {
-        Write-Host "`nBuild cancelled.`n" -ForegroundColor Yellow
-        exit 0
-    }
-
-    $HtmlFilePath = $selected.FullName
-}
-elseif ([string]::IsNullOrWhiteSpace($HtmlFilePath)) {
-    $postsDir = Join-Path $PSScriptRoot "posts"
-    $searchRoot = if (Test-Path -LiteralPath $postsDir) { $postsDir } else { $PSScriptRoot }
-
-    $latestDraft = Get-ChildItem -Path $searchRoot -Recurse -Filter "*.html" -ErrorAction SilentlyContinue |
-    Where-Object { $_.Name -notmatch 'preview|template|index|glossary-data|-compiled|-blogger|\.built\.|\.schema\.' } |
-    Sort-Object LastWriteTime -Descending |
-    Select-Object -First 1
-
-    if (-not $latestDraft) {
-        Write-Host "`nERROR: No .html draft files found in $searchRoot`n" -ForegroundColor Red
-        exit 1
-    }
-
-    $HtmlFilePath = $latestDraft.FullName
-}
-elseif (-not (Test-Path -LiteralPath $HtmlFilePath)) {
-    $candidatePath = Join-Path $PSScriptRoot $HtmlFilePath
-    if (Test-Path -LiteralPath $candidatePath) {
-        $HtmlFilePath = $candidatePath
-    }
-}
-
-# ==============================================================================
-# PRE-FLIGHT FILE, EXTENSION & SLUG GUARDS
-# ==============================================================================
-if ([string]::IsNullOrWhiteSpace($HtmlFilePath) -or -not (Test-Path -LiteralPath $HtmlFilePath -PathType Leaf)) {
-    Write-Host "`nError: File not found at '$HtmlFilePath'`n" -ForegroundColor Red
-    exit 1
-}
-
-$fileExt = [System.IO.Path]::GetExtension($HtmlFilePath).ToLowerInvariant()
-$fileName = [System.IO.Path]::GetFileName($HtmlFilePath).ToLowerInvariant()
-
-if ($fileExt -notin @('.html', '.htm')) {
-    Write-Host "`nABORTED: Expected an .html or .htm file, got '$fileExt' ($fileName).`n" -ForegroundColor Red
-    exit 1
-}
-
-if ($fileName -like "*ah-preview*" -or $fileName -like "*-blogger-ready.html") {
-    Write-Host "`nSkipped: '$fileName' is a generated preview or output file, not a source draft.`n" -ForegroundColor Yellow
-    exit 0
-}
-
-if ([string]::IsNullOrWhiteSpace($PostSlug)) {
-    $PostSlug = [System.IO.Path]::GetFileNameWithoutExtension($HtmlFilePath)
-}
-
-Write-Host "`nTarget Draft: $HtmlFilePath" -ForegroundColor DarkGray
-$html = Get-Content -LiteralPath $HtmlFilePath -Raw -Encoding UTF8
-
-if ($Fix) {
-    $backupDir = Join-Path $PSScriptRoot "backups"
-    if (-not (Test-Path -LiteralPath $backupDir -PathType Container)) {
-        New-Item -ItemType Directory -Path $backupDir -Force | Out-Null
-    }
-    $timestamp = Get-Date -Format "yyyyMMdd-HHmmss"
-    $draftLeaf = [System.IO.Path]::GetFileName($HtmlFilePath)
-    $backupPath = Join-Path $backupDir "$draftLeaf.$timestamp.bak"
-    Copy-Item -LiteralPath $HtmlFilePath -Destination $backupPath -Force
-}
-if ($Fix) {
-    $backupDir = Join-Path $PSScriptRoot "backups"
-    if (-not (Test-Path -LiteralPath $backupDir -PathType Container)) {
-        New-Item -ItemType Directory -Path $backupDir -Force | Out-Null
-    }
-    $timestamp = Get-Date -Format "yyyyMMdd-HHmmss"
-    $draftLeaf = [System.IO.Path]::GetFileName($HtmlFilePath)
-    $backupPath = Join-Path $backupDir "$draftLeaf.$timestamp.bak"
-}
-
-if ($Fix) {
-    $backupDir = Join-Path $PSScriptRoot "backups"
-    if (-not (Test-Path -LiteralPath $backupDir -PathType Container)) {
-        New-Item -ItemType Directory -Path $backupDir -Force | Out-Null
-    }
-
-    $timestamp = Get-Date -Format "yyyyMMdd-HHmmss"
-    $draftLeaf = [System.IO.Path]::GetFileName($HtmlFilePath)
-    $backupPath = Join-Path $backupDir "$draftLeaf.$timestamp.bak"
-
-    $fixedHtml = $html
-    $fixedHtml = [regex]::Replace($fixedHtml, '<meta\b(?![^>]*\bitemprop\s*=)[^>]*>', '', 'IgnoreCase')
-    $fixedHtml = $fixedHtml -replace '<!--more-->', ''
-    $fixedHtml = [regex]::Replace($fixedHtml, '<h1(\b[^>]*)>', '<h2$1>', 'IgnoreCase')
-    $fixedHtml = [regex]::Replace($fixedHtml, '</h1>', '</h2>', 'IgnoreCase')
-    $fixedHtml = [regex]::Replace($fixedHtml, '<(h2|h3|p|span)\b[^>]*>\s*</\1>', '', 'IgnoreCase')
-    $fixedHtml = [regex]::Replace($fixedHtml, '&(?!(?:amp|lt|gt|quot|apos|#\d+|#x[0-9a-fA-F]+);)', '&amp;')
-    $fixedHtml = [regex]::Replace(
-        $fixedHtml,
-        '<a\b([^>]*target="_blank"[^>]*)(?<!rel="noopener noreferrer")>',
-        '<a$1 rel="noopener noreferrer">',
-        'IgnoreCase'
-    )
-
-# Hoisted before first call so Invoke-GlossaryAnchorCheck is always defined
-function Invoke-GlossaryAnchorCheck {
-    param (
-        [Parameter(Mandatory = $true)]
-        [string]$Html,
-        [Parameter(Mandatory = $true)]
-        [string]$FilePath,
-        [switch]$AutoRepair
-    )
-
-    $glossaryMatch = [regex]::Match(
-        $Html,
-        '<section\b[^>]*class="[^"]*\bah-article-glossary\b[^"]*"[^>]*>.*?</section>',
-        [System.Text.RegularExpressions.RegexOptions]::Singleline -bor [System.Text.RegularExpressions.RegexOptions]::IgnoreCase
-    )
-
-    if (-not $glossaryMatch.Success) {
-        Write-Warning "[WARNING] ${FilePath}:1: Missing <section class=\"ah-article-glossary\"> block for #term- anchor verification."
-        return $Html
-    }
-
-    $glossaryBlock = $glossaryMatch.Value
-
-    # Collect defined glossary entries (normalized ID + source line number)
-    $definedEntries = @()
-    $seenIds = @{}
-    foreach ($m in [regex]::Matches($glossaryBlock, '\bid="(term-[^"]+)"', 'IgnoreCase')) {
-        $rawId = $m.Groups[1].Value
-        $normId = ($rawId.ToLowerInvariant() -replace '_', '-')
-        if (-not $seenIds.ContainsKey($normId)) {
-            $seenIds[$normId] = $true
-            $absIndex = $glossaryMatch.Index + $m.Index
-            $defLine = ($Html.Substring(0, $absIndex) -split "`n").Count
-            $definedEntries += [PSCustomObject]@{
-                RawId        = $rawId
-                NormalizedId = $normId
-                Line         = $defLine
-            }
-        }
-    }
-
-    $definedIds = @($definedEntries | ForEach-Object { $_.NormalizedId })
-    $updatedHtml = $Html
-    $referencedIds = @{}
-
-    # Forward check: verify every href="#term-..." in the post
-    $hrefMatches = [regex]::Matches($updatedHtml, 'href="#(term-[^"]+)"', 'IgnoreCase')
-
-    foreach ($hm in $hrefMatches) {
-        $rawHrefId = $hm.Groups[1].Value
-        $normalizedId = ($rawHrefId.ToLowerInvariant() -replace '_', '-')
-
-        if ($definedIds -contains $normalizedId) {
-            if ($rawHrefId -cne $normalizedId -and $AutoRepair) {
-                $updatedHtml = $updatedHtml.Replace("href=`"#$rawHrefId`"", "href=`"#$normalizedId`"")
-                Write-Host "[AUTO-FIX] Normalized glossary anchor #$rawHrefId -> #$normalizedId" -ForegroundColor Cyan
-            }
-            $referencedIds[$normalizedId] = $true
-            continue
-        }
-
-        $candidate = $definedIds | Where-Object {
-            ($_ -replace '-', '') -eq ($normalizedId -replace '-', '') -or
-            ($_ -like "$normalizedId*") -or
-            ($normalizedId -like "$_*" -and $_.Length -ge 8)
-        } | Select-Object -First 1
-
-        if ($candidate -and $AutoRepair) {
-            $updatedHtml = $updatedHtml.Replace("href=`"#$rawHrefId`"", "href=`"#$candidate`"")
-            $referencedIds[$candidate] = $true
-            Write-Host "[AUTO-FIX] Remapped glossary anchor #$rawHrefId -> #$candidate" -ForegroundColor Cyan
-        }
-        else {
-            $prefix = $updatedHtml.Substring(0, $hm.Index)
-            $lineNum = ($prefix -split "`n").Count
-            Write-Warning "[WARNING] ${FilePath}:${lineNum}: Unmatched glossary anchor '#$rawHrefId' (not found in glossary IDs: $($definedIds -join ', '))."
-        }
-    }
-
-    # Reverse check: flag defined glossary terms with no in-text #term- link
-    foreach ($entry in $definedEntries) {
-        if (-not $referencedIds.ContainsKey($entry.NormalizedId)) {
-            Write-Warning "[WARNING] ${FilePath}:$($entry.Line): Unused glossary term '#$($entry.NormalizedId)' has no matching in-text href=\"#...\" link."
-        }
-    }
-
-    return $updatedHtml
-}
-
-    $fixedHtml = Invoke-GlossaryAnchorCheck -Html $fixedHtml -FilePath $HtmlFilePath -AutoRepair
-
-    if ($fixedHtml -ne $html) {
-        [System.IO.File]::WriteAllText($HtmlFilePath, $fixedHtml, [System.Text.UTF8Encoding]::new($false))
-        Write-Host "[AUTO-FIX] Applied cleanup rules to $HtmlFilePath (backup saved at $backupPath)." -ForegroundColor Cyan
-        $html = $fixedHtml
-    }
-    else {
-        Remove-Item -LiteralPath $backupPath -Force -ErrorAction SilentlyContinue
-        Write-Host "[AUTO-FIX] No auto-fixable issues found." -ForegroundColor Green
-    }
-}
 
 # ==============================================================================
 # HELPER FUNCTIONS
@@ -382,54 +152,173 @@ function Get-ScholarlyCitationCalls {
     return $results
 }
 
-
-# ==============================================================================
-# OPTIONAL AUTO-FIX (-Fix) BEFORE SLUG/URL DERIVATION & AUDIT
-# ==============================================================================
-if ($Fix) {
-    $backupPath = "$HtmlFilePath.bak"
-    Copy-Item -LiteralPath $HtmlFilePath -Destination $backupPath -Force
-
-    $fixedHtml = $html
-    $fixedHtml = [regex]::Replace($fixedHtml, '<meta\b(?![^>]*\bitemprop\s*=)[^>]*>', '', 'IgnoreCase')
-    $fixedHtml = $fixedHtml -replace '<!--more-->', ''
-    $fixedHtml = [regex]::Replace($fixedHtml, '<h1(\b[^>]*)>', '<h2$1>', 'IgnoreCase')
-    $fixedHtml = [regex]::Replace($fixedHtml, '</h1>', '</h2>', 'IgnoreCase')
-    $fixedHtml = [regex]::Replace($fixedHtml, '<(h2|h3|p|span)\b[^>]*>\s*</\1>', '', 'IgnoreCase')
-    $fixedHtml = [regex]::Replace($fixedHtml, '&(?!(?:amp|lt|gt|quot|apos|#\d+|#x[0-9a-fA-F]+);)', '&amp;')
-    $fixedHtml = [regex]::Replace(
-        $fixedHtml,
-        '<a\b([^>]*target="_blank"[^>]*)(?<!rel="noopener noreferrer")>',
-        '<a$1 rel="noopener noreferrer">',
-        'IgnoreCase'
+function Invoke-GlossaryAnchorCheck {
+    param (
+        [Parameter(Mandatory = $true)]
+        [string]$Html,
+        [Parameter(Mandatory = $true)]
+        [string]$FilePath,
+        [switch]$AutoRepair
     )
-    $fixedHtml = Invoke-GlossaryAnchorCheck -Html $fixedHtml -FilePath $HtmlFilePath -AutoRepair
 
-    if ($fixedHtml -ne $html) {
-        [System.IO.File]::WriteAllText($HtmlFilePath, $fixedHtml, [System.Text.UTF8Encoding]::new($false))
-        Write-Host "[AUTO-FIX] Applied cleanup rules to $HtmlFilePath (backup saved at $backupPath)." -ForegroundColor Cyan
-        $html = $fixedHtml
+    $glossaryMatch = [regex]::Match(
+        $Html,
+        '<section\b[^>]*class="[^"]*\bah-article-glossary\b[^"]*"[^>]*>.*?</section>',
+        [System.Text.RegularExpressions.RegexOptions]::Singleline -bor [System.Text.RegularExpressions.RegexOptions]::IgnoreCase
+    )
+
+    if (-not $glossaryMatch.Success) {
+        Write-Warning "[WARNING] ${FilePath}:1: Missing <section class=\"ah-article-glossary\"> block for #term- anchor verification."
+        return $Html
     }
-    else {
-        Write-Host "[AUTO-FIX] No auto-fixable issues found." -ForegroundColor Green
+
+    $glossaryBlock = $glossaryMatch.Value
+
+    $definedEntries = @()
+    $seenIds = @{}
+    foreach ($m in [regex]::Matches($glossaryBlock, '\bid="(term-[^"]+)"', 'IgnoreCase')) {
+        $rawId = $m.Groups[1].Value
+        $normId = ($rawId.ToLowerInvariant() -replace '_', '-')
+        if (-not $seenIds.ContainsKey($normId)) {
+            $seenIds[$normId] = $true
+            $absIndex = $glossaryMatch.Index + $m.Index
+            $defLine = ($Html.Substring(0, $absIndex) -split "`n").Count
+            $definedEntries += [PSCustomObject]@{
+                RawId        = $rawId
+                NormalizedId = $normId
+                Line         = $defLine
+            }
+        }
+    }
+
+    $definedIds = @($definedEntries | ForEach-Object { $_.NormalizedId })
+    $updatedHtml = $Html
+    $referencedIds = @{}
+
+    $hrefMatches = [regex]::Matches($updatedHtml, 'href="#(term-[^"]+)"', 'IgnoreCase')
+
+    foreach ($hm in $hrefMatches) {
+        $rawHrefId = $hm.Groups[1].Value
+        $normalizedId = ($rawHrefId.ToLowerInvariant() -replace '_', '-')
+
+        if ($definedIds -contains $normalizedId) {
+            if ($rawHrefId -cne $normalizedId -and $AutoRepair) {
+                $updatedHtml = $updatedHtml.Replace("href=`"#$rawHrefId`"", "href=`"#$normalizedId`"")
+                Write-Host "[AUTO-FIX] Normalized glossary anchor #$rawHrefId -> #$normalizedId" -ForegroundColor Cyan
+            }
+            $referencedIds[$normalizedId] = $true
+            continue
+        }
+
+        $candidate = $definedIds | Where-Object {
+            ($_ -replace '-', '') -eq ($normalizedId -replace '-', '') -or
+            ($_ -like "$normalizedId*") -or
+            ($normalizedId -like "$_*" -and $_.Length -ge 8)
+        } | Select-Object -First 1
+
+        if ($candidate -and $AutoRepair) {
+            $updatedHtml = $updatedHtml.Replace("href=`"#$rawHrefId`"", "href=`"#$candidate`"")
+            $referencedIds[$candidate] = $true
+            Write-Host "[AUTO-FIX] Remapped glossary anchor #$rawHrefId -> #$candidate" -ForegroundColor Cyan
+        }
+        else {
+            $prefix = $updatedHtml.Substring(0, $hm.Index)
+            $lineNum = ($prefix -split "`n").Count
+            Write-Warning "[WARNING] ${FilePath}:${lineNum}: Unmatched glossary anchor '#$rawHrefId' (not found in glossary IDs: $($definedIds -join ', '))."
+        }
+    }
+
+    foreach ($entry in $definedEntries) {
+        if (-not $referencedIds.ContainsKey($entry.NormalizedId)) {
+            Write-Warning "[WARNING] ${FilePath}:$($entry.Line): Unused glossary term '#$($entry.NormalizedId)' has no matching in-text href=\"#...\" link."
+        }
+    }
+
+    return $updatedHtml
+}
+
+# ==============================================================================
+# STEP 0: RESOLVE draftPicker MENU SELECTIONS ("", "__PICK__", OR FILE PATH)
+# ==============================================================================
+if ($HtmlFilePath -eq "__PICK__") {
+    $postsDir = Join-Path $PSScriptRoot "posts"
+    $searchRoot = if (Test-Path -LiteralPath $postsDir) { $postsDir } else { $PSScriptRoot }
+
+    $candidates = @(
+        Get-ChildItem -Path $searchRoot -Recurse -Filter "*.html" -ErrorAction SilentlyContinue |
+        Where-Object { $_.Name -notmatch 'preview|template|index|glossary-data|-compiled|-blogger|\.built\.|\.schema\.' } |
+        Sort-Object LastWriteTime -Descending
+    )
+
+    if ($candidates.Count -eq 0) {
+        Write-Host "`nERROR: No .html draft files found in $searchRoot`n" -ForegroundColor Red
+        exit 1
+    }
+
+    $selected = $candidates |
+    Select-Object @{Name = "Draft File"; Expression = { $_.Name } },
+    @{Name = "Last Modified"; Expression = { $_.LastWriteTime.ToString("yyyy-MM-dd HH:mm") } },
+    FullName |
+    Out-GridView -Title "Select a Draft HTML File to Build for Blogger" -OutputMode Single
+
+    if (-not $selected) {
+        Write-Host "`nBuild cancelled.`n" -ForegroundColor Yellow
+        exit 0
+    }
+
+    $HtmlFilePath = $selected.FullName
+}
+elseif ([string]::IsNullOrWhiteSpace($HtmlFilePath)) {
+    $postsDir = Join-Path $PSScriptRoot "posts"
+    $searchRoot = if (Test-Path -LiteralPath $postsDir) { $postsDir } else { $PSScriptRoot }
+
+    $latestDraft = Get-ChildItem -Path $searchRoot -Recurse -Filter "*.html" -ErrorAction SilentlyContinue |
+    Where-Object { $_.Name -notmatch 'preview|template|index|glossary-data|-compiled|-blogger|\.built\.|\.schema\.' } |
+    Sort-Object LastWriteTime -Descending |
+    Select-Object -First 1
+
+    if (-not $latestDraft) {
+        Write-Host "`nERROR: No .html draft files found in $searchRoot`n" -ForegroundColor Red
+        exit 1
+    }
+
+    $HtmlFilePath = $latestDraft.FullName
+}
+elseif (-not (Test-Path -LiteralPath $HtmlFilePath)) {
+    $candidatePath = Join-Path $PSScriptRoot $HtmlFilePath
+    if (Test-Path -LiteralPath $candidatePath) {
+        $HtmlFilePath = $candidatePath
     }
 }
 
-$cleanSlug = $PostSlug -replace '\.html$', ''
-if ($cleanSlug -notmatch '^\d{4}/\d{2}/') {
-    $dateMatch = [regex]::Match($html, '20\d{2}[-/](0[1-9]|1[0-2])')
-    if ($dateMatch.Success) {
-        $ym = $dateMatch.Value -replace '-', '/'
-        $cleanSlug = "$ym/$cleanSlug"
-    }
+# ==============================================================================
+# PRE-FLIGHT FILE, EXTENSION & SLUG GUARDS
+# ==============================================================================
+if ([string]::IsNullOrWhiteSpace($HtmlFilePath) -or -not (Test-Path -LiteralPath $HtmlFilePath -PathType Leaf)) {
+    Write-Host "`nError: File not found at '$HtmlFilePath'`n" -ForegroundColor Red
+    exit 1
 }
-$baseUrl = "https://www.aginghealth.website/$cleanSlug.html"
 
-if ([string]::IsNullOrWhiteSpace($TopicName)) {
-    $textInfo = (Get-Culture).TextInfo
-    $leafSlug = ($cleanSlug -split '/')[-1]
-    $TopicName = $textInfo.ToTitleCase(($leafSlug -replace '-', ' '))
+$fileExt = [System.IO.Path]::GetExtension($HtmlFilePath).ToLowerInvariant()
+$fileName = [System.IO.Path]::GetFileName($HtmlFilePath).ToLowerInvariant()
+
+if ($fileExt -notin @('.html', '.htm')) {
+    Write-Host "`nABORTED: Expected an .html or .htm file, got '$fileExt' ($fileName).`n" -ForegroundColor Red
+    exit 1
 }
+
+if ($fileName -like "*ah-preview*" -or $fileName -like "*-blogger-ready.html") {
+    Write-Host "`nSkipped: '$fileName' is a generated preview or output file, not a source draft.`n" -ForegroundColor Yellow
+    exit 0
+}
+
+if ([string]::IsNullOrWhiteSpace($PostSlug)) {
+    $PostSlug = [System.IO.Path]::GetFileNameWithoutExtension($HtmlFilePath)
+}
+
+Write-Host "`nTarget Draft: $HtmlFilePath" -ForegroundColor DarkGray
+$html = Get-Content -LiteralPath $HtmlFilePath -Raw -Encoding UTF8
+
 # ==============================================================================
 # OPTIONAL AUTO-FIX (-Fix) BEFORE SLUG/URL DERIVATION & AUDIT
 # ==============================================================================
@@ -439,7 +328,6 @@ if ($Fix) {
         New-Item -ItemType Directory -Path $backupDir -Force | Out-Null
     }
 
-    # Prune .bak snapshots older than 30 days
     $retentionCutoff = (Get-Date).AddDays(-30)
     $expiredBackups = @(
         Get-ChildItem -LiteralPath $backupDir -Filter "*.bak" -File -ErrorAction SilentlyContinue |
@@ -480,6 +368,23 @@ if ($Fix) {
         Write-Host "[AUTO-FIX] No auto-fixable issues found." -ForegroundColor Green
     }
 }
+
+$cleanSlug = $PostSlug -replace '\.html$', ''
+if ($cleanSlug -notmatch '^\d{4}/\d{2}/') {
+    $dateMatch = [regex]::Match($html, '20\d{2}[-/](0[1-9]|1[0-2])')
+    if ($dateMatch.Success) {
+        $ym = $dateMatch.Value -replace '-', '/'
+        $cleanSlug = "$ym/$cleanSlug"
+    }
+}
+$baseUrl = "https://www.aginghealth.website/$cleanSlug.html"
+
+if ([string]::IsNullOrWhiteSpace($TopicName)) {
+    $textInfo = (Get-Culture).TextInfo
+    $leafSlug = ($cleanSlug -split '/')[-1]
+    $TopicName = $textInfo.ToTitleCase(($leafSlug -replace '-', ' '))
+}
+
 # ==============================================================================
 # STEP 1: EXTRACT INNER BODY CONTENT & STRIP LOCAL PREVIEW UI
 # ==============================================================================
@@ -1026,6 +931,7 @@ $postContent = $scriptRegex.Replace($postContent, {
         param($match)
         if ($script:manualJsonError) { return $match.Value }
         $rawJson = $match.Groups[1].Value.Trim()
+        if ([string]::IsNullOrWhiteSpace($rawJson)) { return $match.Value }
         if ($rawJson -match 'Can''t find substitution|\[post\.|<!--|-->') {
             $script:manualJsonError = "Unresolved Blogger substitution tag or HTML comment inside JSON-LD."
             return $match.Value
@@ -1096,14 +1002,16 @@ for ($i = 1; $i -le 5; $i++) {
         $finalBloggerHtml | Set-Clipboard -ErrorAction Stop
         $copied = $true
         break
-    } catch {
+    }
+    catch {
         Start-Sleep -Milliseconds 150
     }
 }
 
 if ($copied) {
     Write-Host "  [OK] Copied final Blogger HTML to clipboard." -ForegroundColor Green
-} else {
+}
+else {
     Write-Warning "Could not copy to clipboard (locked by another app). Open the generated output file directly."
 }
 
@@ -1117,4 +1025,3 @@ if (Test-Path -LiteralPath $validateScript -PathType Leaf) {
 Write-Host ("-" * 65) -ForegroundColor DarkGray
 Write-Host "READY FOR BLOGGER ($auditWarnings warning(s)): Built '$builtHtmlPath' and copied to clipboard!" -ForegroundColor Green
 Write-Host "Open Blogger -> Post -> HTML View -> Select All (Ctrl+A) -> Paste (Ctrl+V)." -ForegroundColor Cyan
-

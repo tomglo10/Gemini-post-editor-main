@@ -339,6 +339,15 @@
         "panel": "shared",
         "focus": true
       }
+    },
+    {
+      "label": "AgingHealth: Validate Scripts, JSON & Schema",
+      "type": "shell",
+      "command": "pwsh -NoProfile -Command \"$approvedVerbs = Get-Verb | Select-Object -ExpandProperty Verb\n$results = [System.Collections.Generic.List[object]]::new()\n\nGet-ChildItem -Path . -Filter '*.ps1' -Recurse | Where-Object { $_.FullName -notmatch '\\\\(\\.git|node_modules|backups)\\\\' } | ForEach-Object {\n  $scriptPath = $_.FullName\n  $scriptName = $_.Name\n  $tokens = $null; $errors = $null\n  $ast = [System.Management.Automation.Language.Parser]::ParseFile($scriptPath, [ref]$tokens, [ref]$errors)\n  foreach ($err in $errors) {\n    $results.Add([PSCustomObject]@{ Kind = 'PsSyntaxError'; Target = $scriptName; Detail = $err.Message; Line = $err.Extent.StartLineNumber })\n  }\n  $ast.FindAll({ param($n) $n -is [System.Management.Automation.Language.FunctionDefinitionAst] }, $true) | ForEach-Object {\n    $parts = $_.Name -split '-', 2\n    if ($parts.Count -lt 2 -or $approvedVerbs -notcontains $parts[0]) {\n      $results.Add([PSCustomObject]@{ Kind = 'VerbCheck'; Target = $scriptName; Detail = $_.Name; Line = $_.Extent.StartLineNumber })\n    }\n  }\n}\n\nGet-ChildItem -Path . -Filter '*.json' -Recurse | Where-Object { $_.FullName -notmatch '\\\\(\\.git|node_modules|backups)\\\\' } | ForEach-Object {\n  $fileName = $_.Name\n  try {\n    $null = Get-Content -Path $_.FullName -Raw -Encoding UTF8 | ConvertFrom-Json -ErrorAction Stop\n  } catch {\n    $results.Add([PSCustomObject]@{ Kind = 'JsonError'; Target = $fileName; Detail = $_.Exception.Message; Line = 0 })\n  }\n}\n\nGet-ChildItem -Path . -Filter '*.schema.html' -Recurse | Where-Object { $_.FullName -notmatch '\\\\(\\.git|node_modules|backups)\\\\' } | ForEach-Object {\n  $schemaFile = $_.Name\n  $rawHtml = Get-Content -Path $_.FullName -Raw -Encoding UTF8\n  $matches = [regex]::Matches($rawHtml, '(?is)<script[^>]*type=[\\\"'']application/ld\\+json[\\\"''][^>]*>(.*?)</script>')\n  $idx = 0\n  foreach ($m in $matches) {\n    $idx++\n    $jsonPayload = $m.Groups[1].Value.Trim()\n    try {\n      $null = $jsonPayload | ConvertFrom-Json -ErrorAction Stop\n    } catch {\n      $results.Add([PSCustomObject]@{ Kind = 'SchemaJsonError'; Target = $schemaFile; Detail = \\\"Block #$idx`: $($_.Exception.Message)\\\"; Line = 0 })\n    }\n  }\n}\n\nif ($results.Count -eq 0) {\n  Write-Host 'All PS1 AST/verb, JSON, and *.schema.html JSON-LD checks passed.' -ForegroundColor Green\n  exit 0\n} else {\n  $results | Format-Table -AutoSize\n  exit 1\n}\"",
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "problemMatcher": []
     }
   ],
   "inputs": [

@@ -42,3 +42,5 @@ token.json
 .vscode/client_secret.json
 client_secret*.json
 token.json
+*client_secret*.json
+.env

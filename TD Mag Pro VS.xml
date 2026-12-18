@@ -1,97 +1,145 @@
-<?xml version="1.0" encoding="UTF-8" ?>
+<?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE html>
-<html b:css='false' b:defaultwidgetversion='2' b:layoutsversion='3' expr:dir='data:blog.languageDirection' expr:lang='data:blog.locale' xmlns='http://www.w3.org/1999/xhtml' xmlns:b='http://www.google.com/2005/gml/b' xmlns:data='http://www.google.com/2005/gml/data' xmlns:expr='http://www.google.com/2005/gml/expr'>
-<head>
-  <meta charset='UTF-8'/>
-  <meta content='width=device-width,initial-scale=1' name='viewport'/>
+<html b:css='false' b:defaultwidgetversion='2' b:layoutsversion='3'
+  expr:dir='data:blog.languageDirection' expr:lang='data:blog.locale'
+  xmlns='http://www.w3.org/1999/xhtml' xmlns:b='http://www.google.com/2005/gml/b'
+  xmlns:data='http://www.google.com/2005/gml/data' xmlns:expr='http://www.google.com/2005/gml/expr'>
+  <head>
+    <!-- Google Tag Manager -->
+    <script type='text/javascript'>
+//<![CDATA[
+(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-XXXXXXX');
+//]]>
+    </script>
+    <!-- End Google Tag Manager -->
+    <meta charset='UTF-8' />
+    <meta content='width=device-width,initial-scale=1' name='viewport' />
 
-  <!-- Prevent Dark Mode Flash (FOUC) -->
-  <script type='text/javascript'>
+    <!-- Prevent Dark Mode Flash (FOUC) -->
+    <script type='text/javascript'>
   //<![CDATA[
   (function(){try{var t=localStorage.getItem('theme');if(t==='dark'){document.documentElement.setAttribute('data-theme','dark');}}catch(e){}})();
   //]]>
   </script>
 
-  <!-- Dynamic Page Title -->
-  <b:if cond='data:view.isPost or data:view.isPage'>
-    <title><data:blog.pageName/> - Aging Health</title>
-  <b:else/>
-    <title><data:blog.pageTitle/></title>
-  </b:if>
+    <!-- Dynamic Page Title -->
+    <b:if cond='data:view.isPost or data:view.isPage'>
+      <title><data:blog.pageName /> - Aging Health</title>
+      <b:else />
+      <title>
+        <data:blog.pageTitle />
+      </title>
+    </b:if>
 
-  <!-- Canonical, Sitemap, Feeds, Favicon & Meta Description -->
-  <link expr:href='data:view.url.canonical' rel='canonical'/>
-  <link expr:href='data:blog.blogspotFaviconUrl' rel='icon' type='image/x-icon'/>
-  <link expr:href='data:blog.homepageUrl + &quot;sitemap.xml&quot;' rel='sitemap' title='Sitemap' type='application/xml'/>
-  <link expr:href='data:blog.homepageUrl + &quot;feeds/posts/default&quot;' rel='alternate' title='Aging Health - Atom' type='application/atom+xml'/>
-  <b:if cond='data:view.description or data:blog.metaDescription'>
-    <meta expr:content='data:view.description ?: data:blog.metaDescription' name='description'/>
-  </b:if>
+    <!-- Canonical, Sitemap, Feeds & Favicon -->
+    <link expr:href='data:view.url.canonical' rel='canonical' />
+    <link expr:href='data:blog.blogspotFaviconUrl' rel='icon' type='image/x-icon' />
+    <link expr:href='data:blog.homepageUrl + &quot;sitemap.xml&quot;' rel='sitemap' title='Sitemap'
+      type='application/xml' />
+    <link expr:href='data:blog.homepageUrl + &quot;feeds/posts/default&quot;' rel='alternate'
+      title='Aging Health - Atom' type='application/atom+xml' />
 
-  <!-- Resource Preconnects -->
-  <link crossorigin='anonymous' href='https://blogger.googleusercontent.com' rel='preconnect'/>
-  <link crossorigin='anonymous' href='https://cdn.jsdelivr.net' rel='preconnect'/>
-  <link href='https://www.clarity.ms' rel='dns-prefetch'/>
+    <!-- Meta Description (Prevents Duplicate Descriptions in Bing & GSC) -->
+    <b:if cond='data:view.description'>
+      <meta expr:content='data:view.description' name='description' />
+      <b:elseif cond='data:view.isHomepage and data:blog.metaDescription' />
+      <meta expr:content='data:blog.metaDescription' name='description' />
+    </b:if>
 
-  <!-- Robots Directives (Search Engines & AI Agents) -->
-  <b:if cond='data:view.isPost or data:view.isPage or data:view.isHomepage'>
-    <meta content='index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1' name='robots'/>
-    <meta content='index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1' name='googlebot'/>
-    <meta content='index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1' name='bingbot'/>
-  <b:else/>
-    <meta content='noindex,follow' name='robots'/>
-  </b:if>
+    <!-- Resource Preconnects -->
+    <link crossorigin='anonymous' href='https://blogger.googleusercontent.com' rel='preconnect' />
+    <link crossorigin='anonymous' href='https://cdn.jsdelivr.net' rel='preconnect' />
+    <link href='https://www.clarity.ms' rel='dns-prefetch' />
 
-  <!-- Open Graph Meta Tags -->
-  <meta expr:content='data:view.title ?: data:blog.pageTitle' property='og:title'/>
-  <meta expr:content='data:view.description ?: data:blog.metaDescription' property='og:description'/>
-  <meta expr:content='data:view.url.canonical' property='og:url'/>
-  <meta content='Aging Health' property='og:site_name'/>
-  <meta expr:content='data:blog.locale' property='og:locale'/>
-  <b:if cond='data:view.isPost'>
-    <meta content='article' property='og:type'/>
-  <b:else/>
-    <meta content='website' property='og:type'/>
-  </b:if>
-  <b:if cond='data:view.featuredImage'>
-    <meta expr:content='data:view.featuredImage' property='og:image'/>
-  <b:else/>
-    <meta content='https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgvY8Imc66FDeadyDRadkjNm2XtbAQt-SoAN1e0QxhHGoxrOamPe4HxpT_iosFoYdtiWjcgFcvVT2F7Og5pD2zVw_7sr1FmOOiJ1bmCvS2p2srqCaWKu6hlpTqcWJMZuOZI-k0dF2FmClZxaEbk4WmoLj0Zpu6T2eHxK6WWoXtTayMo5ioPmlxFT-vhTV7Y/s1600/og-featured.jpg' property='og:image'/>
-  </b:if>
-  <meta content='1200' property='og:image:width'/>
-  <meta content='630' property='og:image:height'/>
-  <meta expr:content='data:view.title ?: &quot;Aging Health&quot;' property='og:image:alt'/>
+    <!-- Robots Directives (Search Engines & AI Agents) -->
+    <b:if cond='data:view.isPost or data:view.isPage or data:view.isHomepage'>
+      <meta content='index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1'
+        name='robots' />
+      <b:else />
+      <meta content='noindex,follow' name='robots' />
+    </b:if>
 
-  <!-- Twitter Card Meta Tags -->
-  <meta content='summary_large_image' name='twitter:card'/>
-  <meta expr:content='data:view.title ?: data:blog.pageTitle' name='twitter:title'/>
-  <meta expr:content='data:view.description ?: data:blog.metaDescription' name='twitter:description'/>
-  <b:if cond='data:view.featuredImage'>
-    <meta expr:content='data:view.featuredImage' name='twitter:image'/>
-  <b:else/>
-    <meta content='https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgvY8Imc66FDeadyDRadkjNm2XtbAQt-SoAN1e0QxhHGoxrOamPe4HxpT_iosFoYdtiWjcgFcvVT2F7Og5pD2zVw_7sr1FmOOiJ1bmCvS2p2srqCaWKu6hlpTqcWJMZuOZI-k0dF2FmClZxaEbk4WmoLj0Zpu6T2eHxK6WWoXtTayMo5ioPmlxFT-vhTV7Y/s1600/og-featured.jpg' name='twitter:image'/>
-  </b:if>
+    <!-- Open Graph Meta Tags -->
+    <meta expr:content='data:view.title ?: data:blog.pageTitle' property='og:title' />
+    <meta expr:content='data:view.description ?: data:blog.metaDescription'
+      property='og:description' />
+    <meta expr:content='data:view.url.canonical' property='og:url' />
+    <meta content='Aging Health' property='og:site_name' />
+    <meta expr:content='data:blog.locale' property='og:locale' />
+    <b:if cond='data:view.isPost'>
+      <meta content='article' property='og:type' />
+      <b:else />
+      <meta content='website' property='og:type' />
+    </b:if>
+    <b:if cond='data:view.featuredImage'>
+      <meta expr:content='data:view.featuredImage' property='og:image' />
+      <b:else />
+      <meta
+        content='https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgvY8Imc66FDeadyDRadkjNm2XtbAQt-SoAN1e0QxhHGoxrOamPe4HxpT_iosFoYdtiWjcgFcvVT2F7Og5pD2zVw_7sr1FmOOiJ1bmCvS2p2srqCaWKu6hlpTqcWJMZuOZI-k0dF2FmClZxaEbk4WmoLj0Zpu6T2eHxK6WWoXtTayMo5ioPmlxFT-vhTV7Y/s1600/og-featured.jpg'
+        property='og:image' />
+      <meta content='1200' property='og:image:width' />
+      <meta content='630' property='og:image:height' />
+    </b:if>
+    <meta expr:content='data:view.title ?: &quot;Aging Health&quot;' property='og:image:alt' />
 
-  <!-- Search Engine Verifications -->
-  <meta content='99D1CC9FBB6EC688A3D0FCCE6E9829EB' name='msvalidate.01'/>
-  <meta content='8jNPrMc_j1AKuq9gHKgW1NIQ_smBfBprWRZRyT5kgZM' name='google-site-verification'/>
+    <!-- Twitter Card Meta Tags -->
+    <meta content='summary_large_image' name='twitter:card' />
+    <meta expr:content='data:view.title ?: data:blog.pageTitle' name='twitter:title' />
+    <meta expr:content='data:view.description ?: data:blog.metaDescription'
+      name='twitter:description' />
+    <b:if cond='data:view.featuredImage'>
+      <meta expr:content='data:view.featuredImage' name='twitter:image' />
+      <b:else />
+      <meta
+        content='https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgvY8Imc66FDeadyDRadkjNm2XtbAQt-SoAN1e0QxhHGoxrOamPe4HxpT_iosFoYdtiWjcgFcvVT2F7Og5pD2zVw_7sr1FmOOiJ1bmCvS2p2srqCaWKu6hlpTqcWJMZuOZI-k0dF2FmClZxaEbk4WmoLj0Zpu6T2eHxK6WWoXtTayMo5ioPmlxFT-vhTV7Y/s1600/og-featured.jpg'
+        name='twitter:image' />
+    </b:if>
 
-  <b:skin><![CDATA[
+    <!-- Search Engine Verifications -->
+    <meta content='99D1CC9FBB6EC688A3D0FCCE6E9829EB' name='msvalidate.01' />
+    <meta content='8jNPrMc_j1AKuq9gHKgW1NIQ_smBfBprWRZRyT5kgZM' name='google-site-verification' />
+    <!-- Microsoft Clarity -->
+    <script type='text/javascript'>
+//<![CDATA[
+  (function(c,l,a,r,i,t,y){
+      c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+      t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+      y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+  })(window, document, "clarity", "script", "xcdzu05713");
+//]]>
+    </script>
+    <b:skin><![CDATA[
 *, *::before, *::after { box-sizing: border-box; }
 :root {
   --bg: #ffffff;
   --text: #1e293b;
-  --primary: #014a69;
+  --text-muted: #64748b;
+  --primary: #2d7993;
   --surface: #f8fafc;
   --border: #dbe3ea;
   --nav-height: 64px;
   --nav-background: #014a69;
   --font-sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, "Helvetica Neue", sans-serif;
   --font-serif: Georgia, Cambria, "Times New Roman", Times, serif;
-  --footer-link-color: #ffffff;}
+  --footer-link-color: #ffffff;
+}
+html[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #0f172a;
+  --text: #e2e8f0;
+  --text-muted: #94a3b8;
+  --primary: #38bdf8;
+  --surface: #1e293b;
+  --border: #334155;
+  --nav-background: #020617;
+}
 body { margin: 0; text-align: center; font-family: var(--font-sans); font-size: clamp(1.15rem, 1.3vw, 1.35rem); background-color: var(--bg); color: var(--text); -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
 body a { color: var(--primary); text-decoration: none; }
-.entry-content a { font-size: inherit; line-height: inherit; }
+.entry-content a { font-size: inherit; line-height: inherit; color: var(--primary); }
 .skip-link { position: absolute; top: -100px; left: 16px; background: var(--primary); color: #fff; padding: 10px 16px; border-radius: 6px; z-index: 10002; font-weight: 600; }
 .skip-link:focus { top: 12px; }
 .site-header { background: linear-gradient(to right, #ffffff, #f8fafc); padding: 18px 20px; border-bottom: 2px solid #0f766e; box-shadow: 0 2px 8px rgba(0, 0, 0, .05); }
@@ -103,46 +151,68 @@ nav.primary-nav a { color: #ffffff; text-decoration: none; font-style: italic; f
 nav.primary-nav a:hover { opacity: 0.9; text-decoration: underline; }
 .theme-toggle { background: rgba(255,255,255,0.15); border: 1px solid rgba(255,255,255,0.35); color: #fff; border-radius: 8px; padding: 6px 10px; font-size: 1.1rem; cursor: pointer; }
 .container { max-width: 1600px; margin: 0 auto; padding: 15px; }
-.layout { display: flex; flex-direction: column; gap: 20px; width: 100%; max-width: 1500px; margin: 0 auto; }
+.layout { display: flex; flex-direction: column; gap: 20px; width: 100%; max-width: 1600px; margin: 0 auto; }
 main { flex: 1; min-width: 0; }
 aside, .sidebar { width: 100%; max-width: 425px; margin: 0 auto; }
-.home-title { font-size: clamp(1.75rem, 2.8vw, 2.35rem); color: #082f6b; margin: 1.25rem 0 1rem; text-align: left; }
-.post-title, h1.post-title { font-size: clamp(1.75rem, 3.2vw, 2.5rem); font-family: var(--font-sans); font-weight: 700; text-align: left; color: #082f6b; letter-spacing: -0.02em; line-height: 1.25; }
-.post-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; font-size: 0.95rem; color: #475569; text-align: left; margin-bottom: 12px; }
-.post-meta a { font-weight: 600; color: var(--primary); }
-.post-tags { display: flex; flex-wrap: wrap; gap: 8px; margin: 1.5rem 0; text-align: left; }
-.post-tags a { background: #e0f2fe; color: #0369a1; padding: 4px 10px; border-radius: 999px; font-size: 0.88rem; font-weight: 600; }
-.post-body { max-width: 990px; margin: 0 auto; padding: 10px 0; font-size: 1.25rem; line-height: 1.8; text-align: left; letter-spacing: 0.01em; }
-.post-body p span { font-size: inherit; line-height: inherit; }
-.post-body a { color: #035096; font-weight: 500; font-style: italic; border-bottom: 1px solid #add8e6; font-size: inherit; line-height: inherit; }
-.post-body a:hover { color: #002f57; border-bottom-color: #004c8c; }
-.post-body img, .post-body table, .post-body figure { display: block; max-width: 100%; height: auto; border-radius: 12px; background-color: #e5edf1; }
-.post-body h2, .post-body h3, .post-body h4 { margin: 1.5em 0 0.75em; font-family: var(--font-sans); font-weight: 600; line-height: 1.4; }
-.post-body h2 { color: #3e2a8f; font-size: 1.9rem; }
-.post-body h3 { color: #402017; font-size: 1.55rem; }
-.post-body h4 { color: #1f2e42; font-size: 1.3rem; }
-@media print{header,nav,aside,footer,.header-wrapper,#header-wrapper,.sidebar-wrapper,#sidebar-wrapper,.footer-wrapper,#footer-wrapper,.post-share-buttons,.blog-pager,#comments,.cookie-choices-info,#back-to-top,button[onclick*="print"]{display:none!important}body,.main-wrapper,#main-wrapper,.post-outer,.post-body{width:100%!important;max-width:100%!important;margin:0!important;padding:0!important;float:none!important;background:#ffffff!important;color:#000000!important;box-shadow:none!important}[id$="-checklist"],table{border-color:#000000!important;background:#ffffff!important;color:#000000!important;break-inside:avoid;page-break-inside:avoid}a{color:#000000!important;text-decoration:none!important}}
+.home-title { font-size: clamp(1.75rem, 2.8vw, 2.35rem); color: #014a69; margin: 1.25rem 0 1rem; text-align: left; }
+#Blog1-title .post-title, h1.post-title { font-size: clamp(1.75rem, 3.2vw, 2.5rem); font-family: var(--font-sans); font-weight: 700; text-align: left; color: #082f6b; letter-spacing: -0.02em; line-height: 1.25; }
+#Blog1-meta, .post-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; font-size: 0.95rem; color: #475569; text-align: left; margin-bottom: 12px; }
+#Blog1-meta a, .post-meta a { font-weight: 600; color: var(--primary); }
+#Blog1-tags, .post-tags { display: flex; flex-wrap: wrap; gap: 8px; margin: 1.5rem 0; text-align: left; }
+#Blog1 .post-tags a, .post-tags a { background: #e0f2fe; color: #0369a1; padding: 4px 10px; border-radius: 999px; font-size: 0.88rem; font-weight: 600; border-bottom: none; }
+#Blog1 { color: var(--text); background-color: var(--bg); }
+#Blog1 .post-body, .post-body { max-width: 1025px; margin: 0 auto; padding: 10px 0; font-size: 1.25rem; line-height: 1.8; text-align: left; letter-spacing: 0.01em; color: var(--text); }
+#Blog1-p, .post-body p span { font-size: inherit; line-height: inherit; }
+#Blog1 a, .post-body a { color: var(--primary); font-weight: 500; font-style: italic; border-bottom: 1px solid #add8e6; font-size: inherit; line-height: inherit; }
+#Blog1 a:hover, .post-body a:hover { color: #002f57; border-bottom-color: #004c8c; }
+#Blog1-image, .post-image { margin: auto; text-align: center; max-width: 925px; }
+#Blog1-image img, .post-image img { display: block; width: 100%; height: auto; border-radius: 12px; box-shadow: 0 4px 16px rgba(0,0,0,.12); }
+#Blog1-image figcaption, .post-image figcaption { margin-top: 0.75rem; font-size: 1rem; line-height: 1.6; color: var(--text-muted); font-style: italic; }
+#Blog1 h2, #Blog1 h3, #Blog1 h4, #Blog1 .post-body h2, #Blog1 .post-body h3, #Blog1 .post-body h4 { margin: 1.5em 0 0.75em; font-family: var(--font-sans); font-weight: 600; line-height: 1.4; font-style: italic; }
+#Blog1 h2, #Blog1 .post-body h2 { color: #014a69; font-size: 1.9rem; }
+#Blog1 h3, #Blog1 .post-body h3 { color: #27697f; font-size: 1.55rem; }
+#Blog1 h4, #Blog1 .post-body h4 { color: #836953; font-size: 1.3rem; }
+td.tr-caption { color: #014a69; background-color: #e2e8f0; max-width: 100%; border-radius: 12px; padding: 8px; }
+td.tr-caption span { display: inline-block; padding: 7px; background-color: transparent; color: inherit; max-width: 100%; }
+td img { max-width: 100%; width: auto; height: auto; text-align: left; border-radius: 12px; background-color: #f0f9ff; }
+.image-card { max-width: 940px; margin: auto; text-align: center; font-family: var(--font-sans); }
+.image-card a { display: block; overflow: hidden; border-radius: 12px; box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08); transition: transform 0.2s ease, box-shadow 0.2s ease; }
+.image-card a:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12); }
+.image-card img { display: block; width: 100%; height: auto; aspect-ratio: 940 / 529; object-fit: cover; }
+.image-card figcaption { margin-top: 0.75rem; font-size: 1rem; line-height: 1.5; color: #4b5563; padding: 7px; }
+.ah-hero-figure, .featured-image { max-width: 1000px; margin: 5px auto; text-align: center; }
+.ah-hero-figure img, .featured-image img { display: block; width: 100%; height: auto; border-radius: 12px; box-shadow: 0 8px 25px rgba(0,0,0,.12); }
+.ah-hero-figure figcaption, .featured-image figcaption { margin-top: .9rem; padding: .5rem; font-size: 1rem; line-height: 1.6; color: var(--text-muted); font-style: italic; }
+@media print {
+  header, nav, aside, footer:not(.ah-printable-checklist footer):not(.ah-printable-log footer), .header, .navbar, .sidebar, .widget, .comments, .post-footer, .blog-pager, .ah-no-print { display: none !important; }
+  html, body, .content-outer, .content-cap-top, .content-cap-bottom, .main-outer, .main-inner, .post, .post-body, .entry-content { width: 100% !important; max-width: 100% !important; margin: 0 !important; padding: 0 !important; background: #ffffff !important; color: #000000 !important; box-shadow: none !important; border: none !important; }
+  .ah-printable-checklist, .ah-printable-log { max-width: 100% !important; width: 100% !important; margin: 0 !important; padding: 12px !important; border: 1px solid #4a5568 !important; border-radius: 0 !important; font-size: 10.5pt !important; line-height: 1.35 !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .ah-printable-checklist h2, .ah-printable-log h2 { font-size: 14pt !important; margin-bottom: 4px !important; }
+  .ah-printable-checklist h3 { font-size: 11.5pt !important; margin-bottom: 6px !important; break-after: avoid; page-break-after: avoid; }
+  .ah-printable-checklist section, .ah-printable-log table, .ah-printable-log tr { break-inside: avoid; page-break-inside: avoid; }
+  .ah-printable-log table th, .ah-printable-log table td { padding: 5px 6px !important; font-size: 9pt !important; }
+  a[href]::after { content: "" !important; }
+  @page { size: letter portrait; margin: 0.4in; }
+}
 .medical-disclaimer-short { margin: 2rem 0; padding: 1rem 1.25rem; background: #fff8e1; border-left: 5px solid #d35400; border-radius: 8px; font-size: .95rem; line-height: 1.6; }
 article ul li, article ol li { font-family: var(--font-sans); font-weight: 400; color: var(--text); margin: 0.9rem 0; }
-.post-figure { max-width: 950px; margin: 2rem auto; text-align: center; }
-.figure-img { display: block; width: 100%; height: auto; border-radius: 6px; }
-td.tr-caption, .figcaption { margin-top: 0.75rem; font-size: 1.15rem; color:  #011f14; line-height: 1.5; padding:10px;}
 .section-title { margin-top: 2rem; color: var(--text); font-size: 1.8rem; font-weight: 600; }
 .post-section p { color: var(--text); font-size: 1.2rem; line-height: 1.7; }
 h2.clinical-title a { color: var(--primary); font-family: var(--font-sans); text-decoration: none; }
-.post-card, .related-card, .clinical-featured-card { background: #f8f8f8; border: 1px solid var(--border); border-radius: 12px; box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08); transition: transform 0.2s cubic-bezier(0.4, 0, 0.2, 1), box-shadow 0.2s ease; text-align: left; overflow: hidden; }
+.post-card, .related-card, .clinical-featured-card { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08); transition: transform 0.2s cubic-bezier(0.4, 0, 0.2, 1), box-shadow 0.2s ease; text-align: left; overflow: hidden; }
 .post-card:hover, .related-card:hover { transform: translateY(-4px); box-shadow: 0 8px 22px rgba(0, 0, 0, 0.12); }
 .post-card img, .related-card img { width: 100%; height: 180px; object-fit: cover; aspect-ratio: 16 / 10; display: block; border-radius: 12px 12px 0 0; }
 .post-card h3, .related-card .related-card-title { display: block; padding: 12px 14px 6px; margin: 0; color: var(--primary); font-size: 1.15rem; font-family: var(--font-sans); font-weight: 600; line-height: 1.35; }
 .post-card p { padding: 0 14px 14px; margin: 0; font-size: 0.95rem; line-height: 1.55; color: #475569; }
 .post-grid, #related-grid { display: grid; grid-template-columns: 1fr; gap: 20px; }
-.clinical-featured-card { padding: 24px; margin-bottom: 25px; border-left: 5px solid var(--primary); }
+.clinical-featured-card { padding: 24px; margin-bottom: 25px; border-left: 5px solid var(--primary); background-color: #e8f4f8; }
 .clinical-meta-header { display: flex; justify-content: space-between; margin-bottom: 12px; color: #64748b; font-size: 0.85rem; }
+.clinical-date { background-color: #3d484d; color: #ffffff; padding: 2px 6px; border-radius: 5px; }
 .clinical-tag { background: #e0f2fe; color: #0369a1; padding: 4px 8px; border-radius: 4px; font-weight: 600; }
 .clinical-footer { display: flex; justify-content: space-between; align-items: center; margin-top: 14px; font-size: 0.95rem; }
 .clinical-link { font-weight: 700; color: var(--primary); }
 .card-row.vitamin-compare { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.5rem; margin: 2rem 0; }
-.compare-card { background-color: #ffffff; border: 1px solid var(--border); border-radius: 12px; padding: 1.25rem 1.5rem; box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08); transition: transform 0.2s ease, box-shadow 0.2s ease; }
+.compare-card { background-color: var(--bg); border: 1px solid var(--border); border-radius: 12px; padding: 1.25rem 1.5rem; box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08); transition: transform 0.2s ease, box-shadow 0.2s ease; }
 .compare-card .card-title { margin-top: 0; margin-bottom: 0.75rem; font-size: 1.3rem; color: #001747; }
 .card-points { list-style: none; padding: 0; margin: 0; }
 .card-points li { margin-bottom: 0.5rem; color: var(--text); line-height: 1.6; }
@@ -158,7 +228,7 @@ h2.clinical-title a { color: var(--primary); font-family: var(--font-sans); text
 .bottom-line-box h3 { margin: 0 0 .75rem; color: #075985; font-size: 1.35rem; font-weight: 700; line-height: 1.3; display: flex; align-items: center; gap: .5rem; }
 .bottom-line-box h3::before { content: "✓"; display: inline-flex; align-items: center; justify-content: center; width: 28px; height: 28px; border-radius: 50%; background: #0284c7; color: #fff; font-size: 1.15rem; font-weight: 700; flex-shrink: 0; }
 .bottom-line-box p { margin: 0; color: #374151; font-size: 1.15rem; line-height: 1.8; }
-.info-box { background: #f8fafc; border-left: 5px solid #2563eb; padding: 20px; margin: 20px 0; border-radius: 8px; box-shadow: 0 2px 6px rgba(0, 0, 0, .08); }
+.info-box { background: var(--surface); border-left: 5px solid #2563eb; padding: 20px; margin: 20px 0; border-radius: 8px; box-shadow: 0 2px 6px rgba(0, 0, 0, .08); }
 .info-box h3 { margin: 0 0 12px; color: #1e3a8a; font-size: 1.5rem; }
 .table-wrap { width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; border-radius: 12px; }
 table.lab-table { width: 100%; min-width: 650px; border-collapse: collapse; background: var(--surface); border: 1px solid var(--border); font-size: 1.15rem; }
@@ -166,60 +236,62 @@ table.lab-table th, table.lab-table td { border: 1px solid var(--border); paddin
 table.lab-table thead th { background: #eef3f8; color: #0f172a; font-weight: 600; font-size: 1.25rem; }
 table.lab-table tr:nth-child(even) { background: #f8fafc; }
 div.widget { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 15px; margin-bottom: 15px; box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08); }
-.widget.Blog { background-color: #fafafa; font-size: 1.2rem; max-width: 990px; }
+.widget.Blog { background-color: var(--bg); font-size: 1.2rem; max-width: 990px; }
 .widget-content p, div.widget-content ul li, aside p { text-align: left; }
 #sidebar h2, #sidebar h3.title { background-color: #014a69; color: #ffffff; text-align: left; padding: 10px 0 10px 16px; font: 600 1.25rem var(--font-sans); border-radius: 6px; margin-top: 0; }
 #sidebar ul { margin: 0; padding: 0; list-style: none; }
-#sidebar ul li a { display: inline-block; margin: 8px 0; text-decoration: none; font-family: var(--font-sans); font-size: 1.05rem; color: #014a69; text-align: left; }
+#sidebar ul li a { display: inline-block; margin: 8px 0; text-decoration: none; font-family: var(--font-sans); font-size: 1.05rem; color: var(--primary); text-align: left; }
 #sidebar ul li a:hover { text-decoration: underline; }
-#Label1 select.dd-focus { width: 100%; max-width: 320px; height: 45px; font: 1.05rem var(--font-sans); border-radius: 8px; padding: 0 10px; border: 1px solid var(--border); }
-.author-disclaimer-box { background-color: #f9f9f9; border-left: 4px solid #0284c7; padding: 16px 20px; font-family: var(--font-sans); font-size: 0.95rem; line-height: 1.55; color: #334155; border-radius: 8px; margin: 10px 0; text-align: left; }
+#Label1 select.dd-focus { width: 100%; max-width: 320px; height: 45px; font: 1.05rem var(--font-sans); border-radius: 8px; padding: 0 10px; border: 1px solid var(--border); background: var(--bg); color: var(--text); }
+.author-disclaimer-box { background-color: var(--surface); border-left: 4px solid #0284c7; padding: 16px 20px; font-family: var(--font-sans); font-size: 0.95rem; line-height: 1.55; color: #334155; border-radius: 8px; margin: 10px 0; text-align: left; }
 .author-disclaimer-box h3 { margin: 0 0 8px; font-size: 1.15rem; color: #0f172a; }
 .author-disclaimer-box p { margin: 0 0 10px; }
 .author-disclaimer-box p:last-child { margin-bottom: 0; }
-.search-form { display: flex; align-items: center; gap: 10px; width: 100%; max-width: 350px; margin: 12px auto; padding: 8px 12px; border: 1px solid var(--border); border-radius: 12px; background: #ffffff; box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06); }
-.search-input { flex: 1; border: 0; outline: 0; padding: 8px; background: transparent; color: #1b3a36; border-radius: 8px; font-size: 1rem; }
+.search-form { display: flex; align-items: center; gap: 10px; width: 100%; max-width: 350px; margin: 12px auto; padding: 8px 12px; border: 1px solid var(--border); border-radius: 12px; background: var(--bg); box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06); }
+.search-input { flex: 1; border: 0; outline: 0; padding: 8px; background: transparent; color: var(--text); border-radius: 8px; font-size: 1rem; }
 .search-action { color: #ffffff; border: 1px solid #356791; padding: 8px 14px; border-radius: 8px; cursor: pointer; background: var(--primary); font-weight: 600; font-size: 0.95rem; }
 nav.breadcrumb { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; margin: 0.5rem 0 1.25rem; padding: 0.75rem 1rem; background: #eef7fb; border: 1px solid #cbd5e1; border-radius: 10px; font-size: 0.9rem; line-height: 1.5; text-align: left; }
 nav.breadcrumb a { display: inline-flex; align-items: center; padding: 0.2rem 0.5rem; color: #035096; background: #ffffff; border: 1px solid #bfd4e6; border-radius: 6px; text-decoration: none; font-weight: 600; }
 nav.breadcrumb a:hover, nav.breadcrumb a:focus { background: #035096; color: #ffffff; border-color: #035096; }
 nav.breadcrumb .crumb-separator { color: #64748b; font-weight: 700; user-select: none; }
 nav.breadcrumb .current-crumbs-title { color: #1e293b; font-weight: 600; }
-.key-takeaways { margin: 2rem 0; padding: 0; background: #fff; border: 1px solid #dbe7f3; border-radius: 16px; overflow: hidden; box-shadow: 0 4px 12px rgba(0, 0, 0, .05); }
-.key-takeaways h2 { margin: 0; padding: 1rem; font-size: 1.4rem; line-height: 1.6; color: #ffffff !important; background: linear-gradient(135deg, #0f4c81, #1b6ca8); display: flex; align-items: center; gap: .6rem; justify-content: center; }
-.key-takeaways ul { list-style: none; margin: 0; padding: 1.25rem 1.5rem; }
-.key-takeaways li { position: relative; padding: .75rem 0 .75rem 2rem; margin: 0; color: #2d3748; line-height: 1.7; border-bottom: 1px solid #eef3f8; }
-.key-takeaways li:last-child { border-bottom: none; }
-.key-takeaways li::before { content: "✓"; position: absolute; left: 0; top: .8rem; color: #16a34a; font-weight: 700; }
-.faq-section, .faq-container { max-width: 900px; margin: 30px auto; font-family: var(--font-sans); color: #2c3e50; }
-.faq-item { background-color: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px; margin-bottom: 12px; overflow: hidden; }
-.faq-item summary, .faq-question { position: relative; padding: 14px 48px 14px 18px; font-size: 1.05em; font-weight: 600; color: #1e293b; cursor: pointer; list-style: none; display: flex; justify-content: space-between; align-items: center; }
+.key-takeaways, .ah-key-takeaways { margin: 2rem 0; padding: 0; background: var(--surface); border: 1px solid var(--border); border-radius: 16px; overflow: hidden; box-shadow: 0 4px 12px rgba(0, 0, 0, .05); }
+.key-takeaways h2, .ah-key-takeaways h2 { margin: 0; padding: 1rem; font-size: 1.4rem; line-height: 1.6; color: #ffffff !important; background: linear-gradient(135deg, #0f4c81, #1b6ca8); display: flex; align-items: center; gap: .6rem; justify-content: center; }
+.key-takeaways ul, .ah-key-takeaways ul { list-style: none; margin: 0; padding: 1.25rem 1.5rem; }
+.key-takeaways li, .ah-key-takeaways li { position: relative; padding: .75rem 0 .75rem 2rem; margin: 0; color: var(--text); line-height: 1.7; border-bottom: 1px solid var(--border); }
+.key-takeaways li:last-child, .ah-key-takeaways li:last-child { border-bottom: none; }
+.key-takeaways li::before, .ah-key-takeaways li::before { content: "✓"; position: absolute; left: 0; top: .8rem; color: #16a34a; font-weight: 700; }
+.ah-article-wrapper { background-color: var(--bg); color: var(--text); }
+.ah-author-transparency { background-color: var(--surface); color: var(--text); }
+.faq-section, .faq-container, .ah-faq-section { max-width: 900px; margin: 30px auto; font-family: var(--font-sans); color: var(--text); }
+.faq-item { background-color: var(--surface); border: 1px solid var(--border); border-radius: 8px; margin-bottom: 12px; overflow: hidden; }
+.faq-item summary, .faq-question { position: relative; padding: 14px 48px 14px 18px; font-size: 1.05em; font-weight: 600; color: var(--text); cursor: pointer; list-style: none; display: flex; justify-content: space-between; align-items: center; }
 .faq-item summary::-webkit-details-marker { display: none; }
 .faq-item summary::after, .faq-question::after { content: "+"; position: absolute; right: 18px; top: 50%; transform: translateY(-50%); width: 26px; height: 26px; line-height: 26px; text-align: center; border-radius: 50%; background: #0f766e; color: #fff; font-size: 18px; font-weight: 700; }
 .faq-item[open] summary::after { content: "−"; background: #0891b2; }
-.faq-answer, .faq-content { padding: 0 18px 16px 18px; background-color: #ffffff; border-top: 1px solid #edf2f7; line-height: 1.7; color: #334155; }
-.blog-pager { display: flex; justify-content: center; align-items: center; gap: 16px; flex-wrap: wrap; margin: 32px 0; }
+.faq-answer, .faq-content { padding: 0 18px 16px 18px; background-color: var(--bg); border-top: 1px solid var(--border); line-height: 1.7; color: var(--text); }
+.blog-pager { display: flex; justify-content: center; align-items: center; gap: 16px; flex-wrap: wrap; margin: 32px 0; background: transparent; }
 .blog-pager a { padding: 10px 18px; border: 1px solid var(--border); border-radius: 8px; text-decoration: none; color: var(--text); background: var(--surface); font-weight: 600; }
 .blog-pager a:hover { color: #ffffff; background: var(--primary); }
-.floating-edit-btn { position: fixed; bottom: 84px; left: 20px; z-index: 10001; width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; color: #000; background: var(--surface); border-radius: 50%; text-decoration: none; box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15); }
-.eeat-box { background: var(--surface); border: 1px solid #dbe4ee; border-left: 5px solid #2a7de1; border-radius: 14px; padding: 1.4rem; margin: 2rem 0; box-shadow: 0 4px 18px rgba(0, 0, 0, 0.06); max-width: 990px; }
+.floating-edit-btn { position: fixed; bottom: 84px; left: 20px; z-index: 10001; width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; color: var(--text); background: var(--surface); border-radius: 50%; text-decoration: none; box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15); }
+.eeat-box { background: var(--surface); border: 1px solid var(--border); border-left: 5px solid #2a7de1; border-radius: 14px; padding: 1.4rem; margin: 2rem 0; box-shadow: 0 4px 18px rgba(0, 0, 0, 0.06); max-width: 990px; }
 .eeat-author { display: flex; align-items: flex-start; gap: 1.25rem; }
 .eeat-author-img { width: 100px; height: 100px; border-radius: 50%; object-fit: cover; border: 4px solid #ffffff; box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12); flex-shrink: 0; }
-.eeat-author-content h3 { margin: 0 0 0.4rem; color: #0f172a; font-size: 1.2rem; font-weight: 700; text-align: left; }
+.eeat-author-content h3 { margin: 0 0 0.4rem; color: var(--text); font-size: 1.2rem; font-weight: 700; text-align: left; }
 .eeat-name { margin: 0.2rem 0 0.6rem; color: #2563eb; font-size: 1.05rem; text-align: left; }
-.eeat-author-content p { margin: 0.6rem 0; color: #334155; line-height: 1.7; text-align: left; font-size: 1rem; }
+.eeat-author-content p { margin: 0.6rem 0; color: var(--text); line-height: 1.7; text-align: left; font-size: 1rem; }
 .sources-box { position: relative; margin: 2.5rem 0; padding: 1.5rem 1.75rem; background: var(--surface); border: 1px solid var(--border); border-left: 6px solid #2563eb; border-radius: 14px; box-shadow: 0 4px 12px rgba(15, 23, 42, 0.06); text-align: left; }
-.sources-box h2, .sources-box h3 { margin: 0 0 1rem; color: #0f172a; font-size: 1.4rem; font-weight: 700; }
+.sources-box h2, .sources-box h3 { margin: 0 0 1rem; color: var(--text); font-size: 1.4rem; font-weight: 700; }
 .sources-list { margin: 0; padding-left: 1.4rem; }
-.sources-list li { margin: 0 0 0.9rem; color: #334155; line-height: 1.7; font-size: 0.95rem; }
+.sources-list li { margin: 0 0 0.9rem; color: var(--text); line-height: 1.7; font-size: 0.95rem; }
 .sources-box a { color: #035096; font-weight: 600; border-bottom: 2px solid #93c5fd; overflow-wrap: break-word; }
-.ah-glossary-wrapper { max-width: 935px; margin: 0 auto; font-family: var(--font-sans); color: #1e293b; }
+.ah-glossary-wrapper { max-width: 935px; margin: 0 auto; font-family: var(--font-sans); color: var(--text); }
 .auto-glossary-link { color: #008000; font-size: inherit; line-height: inherit; border-bottom: 1px solid #008000; text-decoration: none; }
 .auto-glossary-link::before { content: "*"; padding: 0 1px; color: #008000; font-weight: 600; }
 .auto-glossary-link:hover, .auto-glossary-link:focus-visible { background-color: rgba(26, 104, 155, 0.08); color: #d35400; }
-#glossary-tooltip { position: absolute; z-index: 9999; max-width: min(280px, calc(100vw - 24px)); padding: 10px 14px; border-radius: 8px; background: #fff; color: #2c3e50; box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15); pointer-events: none; visibility: hidden; opacity: 0; transition: opacity 0.2s ease; }
+#glossary-tooltip { position: absolute; z-index: 9999; max-width: min(280px, calc(100vw - 24px)); padding: 10px 14px; border-radius: 8px; background: var(--bg); color: var(--text); box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15); pointer-events: none; visibility: hidden; opacity: 0; transition: opacity 0.2s ease; }
 #glossary-tooltip.visible { visibility: visible; opacity: 1; }
-.custom-share-bar { position: fixed; left: 15px; top: 30%; z-index: 9998; display: flex; flex-direction: column; gap: 10px; background: #ffffff; padding: 8px; border-radius: 30px; box-shadow: 0 4px 15px rgba(0, 0, 0, 0.15); }
+.custom-share-bar { position: fixed; left: 15px; top: 30%; z-index: 9998; display: flex; flex-direction: column; gap: 10px; background: var(--bg); padding: 8px; border-radius: 30px; box-shadow: 0 4px 15px rgba(0, 0, 0, 0.15); }
 .share-btn { width: 40px; height: 40px; border-radius: 50%; display: flex; align-items: center; justify-content: center; transition: transform 0.2s; cursor: pointer; }
 .share-btn svg { width: 20px; height: 20px; fill: #ffffff; }
 .share-btn:hover { transform: scale(1.1); }
@@ -228,43 +300,148 @@ nav.breadcrumb .current-crumbs-title { color: #1e293b; font-weight: 600; }
 .share-btn.pinterest { background-color: #E60023; }
 .share-btn.linkedin { background-color: #0077B5; }
 .share-btn.print { background-color: #607D8B; }
-#back-to-top { position: fixed; right: 20px; bottom: 24px; z-index: 9998; display: none; align-items: center; justify-content: center; width: 46px; height: 46px; border-radius: 50%; background: #ffffff; color: #0284c7; border: 1px solid #cbd5e1; box-shadow: 0 4px 14px rgba(0, 0, 0, 0.15); cursor: pointer; }
+#back-to-top { position: fixed; right: 20px; bottom: 24px; z-index: 9998; display: none; align-items: center; justify-content: center; width: 46px; height: 46px; border-radius: 50%; background: var(--bg); color: #0284c7; border: 1px solid var(--border); box-shadow: 0 4px 14px rgba(0, 0, 0, 0.15); cursor: pointer; }
 #back-to-top.is-visible { display: flex; }
 .cookie-banner { position: fixed; bottom: 20px; left: 20px; right: 20px; max-width: 500px; z-index: 10000; background: var(--surface); color: var(--text); border: 1px solid var(--border); border-left: 5px solid #0284c7; border-radius: 12px; padding: 16px 20px; box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15); display: none; text-align: left; }
 .cookie-banner.is-visible { display: block; }
 .cookie-content p { margin: 0 0 12px; font-size: 0.95rem; line-height: 1.5; }
 .cookie-actions { display: flex; justify-content: flex-end; }
 .cookie-btn { background: #0284c7; color: #ffffff; border: none; padding: 8px 18px; border-radius: 6px; font-weight: 600; font-size: 0.9rem; cursor: pointer; }
+.comment-form { background-color: var(--bg); color: var(--text); }
 footer.site-footer { background: #0f172a; color: #f1f5f9; text-align: center; padding: 2rem 1rem; margin-top: 50px; }
 nav.footer-links { margin: 1rem 0; display: flex; justify-content: center; flex-wrap: wrap; gap: 1.25rem; background: transparent; padding: 0; }
 nav.footer-links a { color: #ffffff; text-decoration: none; font-size: 1.05rem; }
 nav.footer-links a:hover { color: #cbd5e1; text-decoration: underline; }
-[data-theme="dark"], body.dark-mode { --bg: #0f172a; --text: #f1f5f9; --primary: #38bdf8; --surface: #1e293b; --border: #334155; }
-[data-theme="dark"] body, body.dark-mode { background-color: var(--bg); color: var(--text); }
-[data-theme="dark"] .site-header { background: #0f172a; border-bottom-color: #334155; }
-[data-theme="dark"] nav.primary-nav { background: #020617; border-bottom: 1px solid #334155; }
-[data-theme="dark"] .widget.Blog, [data-theme="dark"] .post-card, [data-theme="dark"] .related-card, [data-theme="dark"] .clinical-featured-card, [data-theme="dark"] .eeat-box, [data-theme="dark"] .sources-box, [data-theme="dark"] .author-disclaimer-box, [data-theme="dark"] .custom-share-bar { background-color: #1e293b; border-color: #334155; color: #e2e8f0; }
-[data-theme="dark"] .post-title, [data-theme="dark"] .home-title, [data-theme="dark"] .post-body h2 { color: #38bdf8; }
-[data-theme="dark"] .post-body h3 { color: #60a5fa; }
-[data-theme="dark"] .post-body h4 { color: #4ade80; }
-[data-theme="dark"] .post-body p, [data-theme="dark"] .post-card p, [data-theme="dark"] .eeat-author-content p, [data-theme="dark"] .sources-list li, [data-theme="dark"] .post-meta { color: #cbd5e1; }
-[data-theme="dark"] .post-body a, [data-theme="dark"] #sidebar ul li a, [data-theme="dark"] .sources-box a { color: #38bdf8; }
-[data-theme="dark"] nav.breadcrumb { background-color: #1e293b; border-color: #334155; }
-[data-theme="dark"] nav.breadcrumb a { background-color: #0f172a; color: #38bdf8; border-color: #334155; }
-[data-theme="dark"] nav.breadcrumb .current-crumbs-title { color: #f8fafc; }
-[data-theme="dark"] .search-form { background: #0f172a; border-color: #334155; }
-[data-theme="dark"] .search-input { color: #f8fafc; }
-[data-theme="dark"] .author-disclaimer-box h3, [data-theme="dark"] .eeat-author-content h3, [data-theme="dark"] .sources-box h2 { color: #f8fafc; }
-[data-theme="dark"] #back-to-top { background: #1e293b; border-color: #334155; color: #38bdf8; }
-@media (max-width: 980px){.custom-share-bar{flex-direction:row;left:0; bottom:0;top:auto;width:100%;justify-content:space-around;border-radius:0;padding:8px 0;}#back-to-top{bottom:72px;right:14px;}.cookie-banner { bottom: 68px; }}
-@media (max-width: 640px) {.eeat-author { flex-direction: column; align-items: center; text-align: center; }.eeat-author-content h3, .eeat-name { text-align: center; }}
-@media (min-width: 768px) { .post-grid, #related-grid { grid-template-columns: repeat(2, 1fr); }}
-@media (min-width: 1024px) {.layout { flex-direction: row; align-items: flex-start;}main { flex: 3; } aside, .sidebar { flex: 1; min-width: 300px; max-width: 380px; position: sticky; top: 20px; }.post-grid, #related-grid { grid-template-columns: repeat(3, 1fr); }  .container { padding: 25px; }}
-@media (min-width: 1280px) {.post-grid, #related-grid { grid-template-columns: repeat(4, 1fr); }}
-@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none!important; transition: none !important; scroll-behavior: auto !important; }}
-a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible, summary:focus-visible { outline: 3px solid #f59e0b; outline-offset: 2px; border-radius: 4px; }    ]]></b:skin>
-  <!-- Global Structured Data Graph: WebSite, Organization & Author -->
-  <script type='application/ld+json'>  {
+
+/* Dark Mode Component Overrides */
+html[data-theme="dark"] .site-header { background: #0f172a; border-bottom-color: #334155; }
+html[data-theme="dark"] nav.primary-nav { background-color: #020617; border-bottom: 1px solid #334155; }
+html[data-theme="dark"] #Blog1-title .post-title, html[data-theme="dark"] h1.post-title, html[data-theme="dark"] .home-title, html[data-theme="dark"] #Blog1 h2, html[data-theme="dark"] #Blog1 .post-body h2 { color: #38bdf8; }
+html[data-theme="dark"] #Blog1 h3, html[data-theme="dark"] #Blog1 .post-body h3 { color: #60a5fa; }
+html[data-theme="dark"] #Blog1 h4, html[data-theme="dark"] #Blog1 .post-body h4 { color: #4ade80; }
+html[data-theme="dark"] .post-card p, html[data-theme="dark"] .post-meta, html[data-theme="dark"] .clinical-meta-header { color: #cbd5e1; }
+html[data-theme="dark"] #Blog1 a, html[data-theme="dark"] .post-body a, html[data-theme="dark"] #sidebar ul li a, html[data-theme="dark"] .sources-box a { color: #38bdf8; border-bottom-color: #0284c7; }
+html[data-theme="dark"] #Blog1 a:hover, html[data-theme="dark"] .post-body a:hover { color: #7dd3fc; border-bottom-color: #38bdf8; }
+html[data-theme="dark"] .post-card, html[data-theme="dark"] .related-card, html[data-theme="dark"] .clinical-featured-card, html[data-theme="dark"] .compare-card { background-color: #1e293b; border-color: #334155; }
+html[data-theme="dark"] .compare-card .card-title { color: #f1f5f9; }
+html[data-theme="dark"] .clinical-tag, html[data-theme="dark"] #Blog1 .post-tags a, html[data-theme="dark"] .post-tags a { background-color: #164e63; color: #bae6fd; }
+html[data-theme="dark"] .article-conclusion { background: linear-gradient(180deg, #1e293b 0%, #0f172a 100%); border-color: #334155; border-left-color: #38bdf8; }
+html[data-theme="dark"] .article-conclusion h2 { color: #f1f5f9; }
+html[data-theme="dark"] .article-conclusion p { color: #cbd5e1; }
+html[data-theme="dark"] .conclusion-takeaway { background-color: #0f172a; border-color: #334155; color: #f1f5f9; }
+html[data-theme="dark"] .conclusion-takeaway strong { color: #38bdf8; }
+html[data-theme="dark"] .bottom-line-box { background-color: #17283d; border-left-color: #38bdf8; }
+html[data-theme="dark"] .bottom-line-box h3 { color: #7dd3fc; }
+html[data-theme="dark"] .bottom-line-box p { color: #e2e8f0; }
+html[data-theme="dark"] .info-box { background-color: #1e293b; border-left-color: #60a5fa; }
+html[data-theme="dark"] .info-box h3 { color: #93c5fd; }
+html[data-theme="dark"] .medical-disclaimer-short { background-color: #422818; color: #fef3c7; border-left-color: #fb923c; }
+html[data-theme="dark"] table.lab-table { background-color: #1e293b; border-color: #334155; color: #f1f5f9; }
+html[data-theme="dark"] table.lab-table th, html[data-theme="dark"] table.lab-table td { border-color: #334155; color: #e2e8f0; }
+html[data-theme="dark"] table.lab-table thead th { background-color: #334155; color: #f8fafc; }
+html[data-theme="dark"] table.lab-table tr:nth-child(even) { background-color: #172033; }
+html[data-theme="dark"] .author-disclaimer-box h3 { color: #f8fafc; }
+html[data-theme="dark"] .author-disclaimer-box p { color: #cbd5e1; }
+html[data-theme="dark"] .eeat-name { color: #60a5fa; }
+html[data-theme="dark"] nav.breadcrumb { background-color: #1e293b; border-color: #334155; }
+html[data-theme="dark"] nav.breadcrumb a { background-color: #0f172a; color: #38bdf8; border-color: #334155; }
+html[data-theme="dark"] nav.breadcrumb .current-crumbs-title { color: #f8fafc; }
+html[data-theme="dark"] nav.breadcrumb .crumb-separator { color: #94a3b8; }
+html[data-theme="dark"] #sidebar h2, html[data-theme="dark"] #sidebar h3.title { background-color: #0c4a6e; color: #ffffff; }
+html[data-theme="dark"] #sidebar ul li a { color: #7dd3fc; }
+html[data-theme="dark"] .search-input::placeholder { color: #94a3b8; }
+html[data-theme="dark"] .auto-glossary-link { color: #4ade80; border-bottom-color: #4ade80; }
+html[data-theme="dark"] .auto-glossary-link::before { color: #4ade80; }
+html[data-theme="dark"] #glossary-tooltip { border: 1px solid #475569; }
+html[data-theme="dark"] td.tr-caption { background-color: #1e293b; color: #cbd5e1; }
+html[data-theme="dark"] .image-card figcaption { color: #cbd5e1; }
+html[data-theme="dark"] .blog-pager a:hover { background-color: #0369a1; color: #ffffff; }
+/* Dark Mode Overrides for Inline-Styled Article Boxes */
+html[data-theme="dark"] .ah-author-transparency {
+  background-color: #1e293b !important;
+  border-left-color: #38bdf8 !important;
+  color: #e2e8f0 !important;
+}
+html[data-theme="dark"] .ah-author-transparency p,
+html[data-theme="dark"] .ah-author-transparency strong {
+  color: #f1f5f9 !important;
+}
+
+html[data-theme="dark"] .ah-definition-callout {
+  background-color: #132a1e !important;
+  border-left-color: #4ade80 !important;
+  color: #dcfce7 !important;
+}
+html[data-theme="dark"] .ah-definition-callout p {
+  color: #dcfce7 !important;
+}
+html[data-theme="dark"] .ah-definition-callout strong {
+  color: #86efac !important;
+}
+
+html[data-theme="dark"] .ah-warning-box {
+  background-color: #2c1518 !important;
+  border-left-color: #f87171 !important;
+  color: #fee2e2 !important;
+}
+html[data-theme="dark"] .ah-warning-box p,
+html[data-theme="dark"] .ah-warning-box li {
+  color: #fee2e2 !important;
+}
+html[data-theme="dark"] .ah-warning-box strong {
+  color: #fca5a5 !important;
+}
+
+html[data-theme="dark"] .ah-case-scenario {
+  background-color: #231932 !important;
+  border-color: #6b21a8 !important;
+  color: #f3e8ff !important;
+}
+html[data-theme="dark"] .ah-case-scenario h2,
+html[data-theme="dark"] .ah-case-scenario h3,
+html[data-theme="dark"] .ah-case-scenario strong {
+  color: #d8b4fe !important;
+}
+html[data-theme="dark"] .ah-case-scenario p,
+html[data-theme="dark"] .ah-case-scenario li {
+  color: #f3e8ff !important;
+}
+
+html[data-theme="dark"] .ah-medical-disclaimer {
+  background-color: #1e293b !important;
+  border-color: #334155 !important;
+  color: #cbd5e1 !important;
+}
+html[data-theme="dark"] .ah-medical-disclaimer p {
+  color: #cbd5e1 !important;
+}
+html[data-theme="dark"] .ah-medical-disclaimer strong {
+  color: #f8fafc !important;
+}
+@media (max-width: 980px) {
+  .custom-share-bar { flex-direction: row; left: 0; bottom: 0; top: auto; width: 100%; justify-content: space-around; border-radius: 0; padding: 8px 0; }
+  #back-to-top { bottom: 72px; right: 14px; }
+  .cookie-banner { bottom: 68px; }
+}
+@media (max-width: 640px) {
+  .eeat-author { flex-direction: column; align-items: center; text-align: center; }
+  .eeat-author-content h3, .eeat-name { text-align: center; }
+}
+@media (min-width: 768px) { .post-grid, #related-grid { grid-template-columns: repeat(2, 1fr); } }
+@media (min-width: 1024px) {
+  .layout { flex-direction: row; align-items: flex-start; }
+  main { flex: 3; }
+  aside, .sidebar { flex: 1; min-width: 300px; max-width: 380px; position: sticky; top: 20px; }
+  .post-grid, #related-grid { grid-template-columns: repeat(3, 1fr); }
+  .container { padding: 25px; }
+}
+@media (min-width: 1280px) { .post-grid, #related-grid { grid-template-columns: repeat(4, 1fr); } }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; } }
+a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible, summary:focus-visible { outline: 3px solid #f59e0b; outline-offset: 2px; border-radius: 4px; }
+h1, h2, h3, .post-title, .home-title { text-wrap: balance; }
+]]></b:skin>
+    <!-- Global Structured Data Graph: WebSite, Organization & Author -->
+    <script type='application/ld+json'>  {
     &quot;@context&quot;: &quot;https://schema.org&quot;,
     &quot;@graph&quot;: [
       {
@@ -314,8 +491,8 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
     ]
   }
   </script>
-  <!-- Helper for Post-Level ScholarlyArticle Citations -->
-  <script type='text/javascript'>
+    <!-- Helper for Post-Level ScholarlyArticle Citations -->
+    <script type='text/javascript'>
   //<![CDATA[
   function createScholarlyArticleSchema({ title, authors = [], year, journal, pmid, pmcid, doi }) {
     const formattedPmcid = pmcid ? (pmcid.toUpperCase().startsWith('PMC') ? pmcid.toUpperCase() : 'PMC' + pmcid) : null;
@@ -333,129 +510,149 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
   }
   //]]>
   </script>
-  <script defer='defer' src='https://cdn.jsdelivr.net/gh/tomglo10/Gemini-post-editor-main@main/js/glossary-engine.js'/>
-<script async='async' data-foglift-brand='10b2474c-3964-4b5f-af0c-826f1748bef4' src='https://foglift.io/pixel.js'/>  
-</head>
-<body>
-<a class='skip-link' href='#main-content'>Skip to main content</a>
-<header class='site-header'>
-  <div class='header-inner'>
-    <a class='site-logo' expr:href='data:blog.homepageUrl'>
-      <img alt='Aging Health Logo' fetchpriority='high' height='120' src='https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgO990wXlUF4MRxq3JkrNX33rZYTp1cYmdcbAeWMbCvqrnz88oKepdSUdzGQigo2sO3VduYwP_VPcBTJJ9a-v9by-VYHG8Pkq6_JaGQz_tdNtMnjMvwe_esqZECT36UR-UTqK76Czc7kF88_UsG9vJuhikZYjjYSn3sGPqC-gHJwDBNbWNNzHx19E50PloL/s1600/aging-health-logo-large.webp' width='480'/>
-    </a>
-  </div>
-</header>
+    <script defer='defer'
+      src='https://cdn.jsdelivr.net/gh/tomglo10/Gemini-post-editor-main@main/js/glossary-engine.js' />
+    <script async='async' data-foglift-brand='10b2474c-3964-4b5f-af0c-826f1748bef4'
+      src='https://foglift.io/pixel.js' />
+  </head>
+  <body>
+    <a class='skip-link' href='#main-content'>Skip to main content</a>
+    <header class='site-header'>
+      <div class='header-inner'>
+        <a class='site-logo' expr:href='data:blog.homepageUrl'>
+          <img alt='Aging Health Logo' fetchpriority='high' height='120'
+            src='https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgO990wXlUF4MRxq3JkrNX33rZYTp1cYmdcbAeWMbCvqrnz88oKepdSUdzGQigo2sO3VduYwP_VPcBTJJ9a-v9by-VYHG8Pkq6_JaGQz_tdNtMnjMvwe_esqZECT36UR-UTqK76Czc7kF88_UsG9vJuhikZYjjYSn3sGPqC-gHJwDBNbWNNzHx19E50PloL/s1600/aging-health-logo-large.webp'
+            width='480' />
+        </a>
+      </div>
+    </header>
 
-<nav aria-label='Primary Navigation' class='primary-nav'>
-  <div class='nav-links'>
-    <a expr:href='data:blog.homepageUrl'>Home</a>
-    <a href='/search/label/Cognitive%20Health'>Cognitive Health</a>
-    <a href='/search/label/Healthspan'>Healthspan</a>
-    <a href='/search/label/Inflammation'>Inflammation</a>
-    <a href='/search/label/Longevity'>Longevity</a>
-    <a href='/search/label/Mental%20Health'>Mental Health</a>
-    <a href='/search/label/Metabolic%20Health'>Metabolic Health</a>
-    <a href='/search/label/Nutrition'>Nutrition</a>
-  </div>
-  <button aria-label='Toggle dark mode' class='theme-toggle' id='theme-toggle' onclick='toggleTheme()' type='button'>🌙</button>
-</nav>
+    <nav aria-label='Primary Navigation' class='primary-nav'>
+      <div class='nav-links'>
+        <a expr:href='data:blog.homepageUrl'>Home</a>
+        <a href='/search/label/Cognitive%20Health'>Cognitive Health</a>
+        <a href='/search/label/Healthspan'>Healthspan</a>
+        <a href='/search/label/Inflammation'>Inflammation</a>
+        <a href='/search/label/Longevity'>Longevity</a>
+        <a href='/search/label/Mental%20Health'>Mental Health</a>
+        <a href='/search/label/Metabolic%20Health'>Metabolic Health</a>
+        <a href='/search/label/Nutrition'>Nutrition</a>
+      </div>
+      <button aria-label='Toggle dark mode' class='theme-toggle' id='theme-toggle'
+        onclick='toggleTheme()' type='button'>🌙
+      </button>
+    </nav>
 
-<div class='container'>
-<div class='layout'>
-<!-- MAIN CONTENT -->
-<main id='main-content'>
-<b:section id='main' name='Main'>
-  <b:widget id='Blog1' locked='false' title='Blog Posts' type='Blog' version='2' visible='true'>
-    <b:widget-settings>
-      <b:widget-setting name='showDateHeader'>false</b:widget-setting>
-      <b:widget-setting name='commentLabel'>$type={blogger}</b:widget-setting>
-      <b:widget-setting name='showShareButtons'>false</b:widget-setting>
-      <b:widget-setting name='authorLabel'>by</b:widget-setting>
-      <b:widget-setting name='showCommentLink'>true</b:widget-setting>
-      <b:widget-setting name='showAuthor'>true</b:widget-setting>
-      <b:widget-setting name='style.unittype'>TextAndImage</b:widget-setting>
-      <b:widget-setting name='timestampLabel'>-</b:widget-setting>
-      <b:widget-setting name='reactionsLabel'/>
-      <b:widget-setting name='showAuthorProfile'>true</b:widget-setting>
-      <b:widget-setting name='style.layout'>1x1</b:widget-setting>
-      <b:widget-setting name='showLabels'>true</b:widget-setting>
-      <b:widget-setting name='showLocation'>false</b:widget-setting>
-      <b:widget-setting name='postLabelsLabel'>Tags</b:widget-setting>
-      <b:widget-setting name='showTimestamp'>true</b:widget-setting>
-      <b:widget-setting name='postsPerAd'>1</b:widget-setting>
-      <b:widget-setting name='showBacklinks'>false</b:widget-setting>
-      <b:widget-setting name='showInlineAds'>false</b:widget-setting>
-      <b:widget-setting name='showReactions'>false</b:widget-setting>
-    </b:widget-settings>
-    <b:includable id='main' var='top'>
-      <b:if cond='data:view.isMultipleItems'>
-        <!-- HOMEPAGE / ARCHIVE VIEW -->
-        <b:if cond='data:view.isHomepage'>
-          <div class='clinical-featured-card'>
-            <div class='clinical-meta-header'>
-              <span class='clinical-tag'>Featured Briefing</span>
-              <span class='clinical-date'>Updated: June 2026</span>
-            </div>
-            <h2 class='clinical-title'>
-              <a href='https://www.aginghealth.website/2025/04/liver-cirrhosis-varices-banding-recovery.html'>
-                Liver Cirrhosis and Varices: Symptoms, Risks, Treatments
-              </a>
-            </h2>
-            <p class='clinical-excerpt'>
-              Comprehensive guide to liver cirrhosis and varices&#8212;learn causes, symptoms, portal hypertension, bleeding risks, and treatments like banding, TIPS, and transplant.
-            </p>
-            <div class='clinical-footer'>
-              <span class='read-time'>Est. Read Time: 6 mins</span>
-              <a class='clinical-link' href='https://www.aginghealth.website/2025/04/liver-cirrhosis-varices-banding-recovery.html'>Access Full Report &#8594;</a>
-            </div>
-          </div>
-        </b:if>
-
-        <section class='home-section'>
-          <h1 class='home-title'>
-            <b:if cond='data:view.isLabelSearch'>
-              Category: <data:view.search.label/>
-            <b:elseif cond='data:view.isSearch'/>
-              Search Results for: <data:view.search.query/>
-            <b:else/>
-              Aging Health Articles
-            </b:if>
-          </h1>
-          <div class='post-grid'>
-            <b:loop values='data:posts' var='post'>
-              <article class='post-card'>
-                <a expr:href='data:post.url'>
-                  <b:if cond='data:post.featuredImage'>
-                    <img expr:alt='data:post.title' expr:src='resizeImage(data:post.featuredImage, 400, &quot;400:250&quot;)' height='250' loading='lazy' width='400'/>
+    <div class='container'>
+      <div class='layout'>
+        <!-- MAIN CONTENT -->
+        <main id='main-content'>
+          <b:section id='main' name='Main'>
+            <b:widget id='Blog1' locked='false' title='Blog Posts' type='Blog' version='2'
+              visible='true'>
+              <b:widget-settings>
+                <b:widget-setting name='showDateHeader'>false</b:widget-setting>
+                <b:widget-setting name='commentLabel'>$type={blogger}</b:widget-setting>
+                <b:widget-setting name='showShareButtons'>false</b:widget-setting>
+                <b:widget-setting name='authorLabel'>by</b:widget-setting>
+                <b:widget-setting name='showCommentLink'>true</b:widget-setting>
+                <b:widget-setting name='showAuthor'>true</b:widget-setting>
+                <b:widget-setting name='style.unittype'>TextAndImage</b:widget-setting>
+                <b:widget-setting name='timestampLabel'>-</b:widget-setting>
+                <b:widget-setting name='reactionsLabel' />
+                <b:widget-setting name='showAuthorProfile'>true</b:widget-setting>
+                <b:widget-setting name='style.layout'>1x1</b:widget-setting>
+                <b:widget-setting name='showLabels'>true</b:widget-setting>
+                <b:widget-setting name='showLocation'>false</b:widget-setting>
+                <b:widget-setting name='postLabelsLabel'>Tags</b:widget-setting>
+                <b:widget-setting name='showTimestamp'>true</b:widget-setting>
+                <b:widget-setting name='postsPerAd'>1</b:widget-setting>
+                <b:widget-setting name='showBacklinks'>false</b:widget-setting>
+                <b:widget-setting name='showInlineAds'>false</b:widget-setting>
+                <b:widget-setting name='showReactions'>false</b:widget-setting>
+              </b:widget-settings>
+              <b:includable id='main' var='top'>
+                <b:if cond='data:view.isMultipleItems'>
+                  <!-- HOMEPAGE / ARCHIVE VIEW -->
+                  <b:if cond='data:view.isHomepage'>
+                    <div class='clinical-featured-card'>
+                      <div class='clinical-meta-header'>
+                        <span class='clinical-tag'>Featured Briefing</span>
+                        <span class='clinical-date'>Updated: June 2026</span>
+                      </div>
+                      <h2 class='clinical-title'>
+                        <a
+                          href='https://www.aginghealth.website/2025/04/liver-cirrhosis-varices-banding-recovery.html'>
+                          Liver Cirrhosis and Varices: Symptoms, Risks, Treatments
+                        </a>
+                      </h2>
+                      <p class='clinical-excerpt'>
+                        Comprehensive guide to liver cirrhosis and varices&#8212;learn causes,
+                        symptoms, portal hypertension, bleeding risks, and treatments like banding,
+                        TIPS, and transplant.
+                      </p>
+                      <div class='clinical-footer'>
+                        <span class='read-time'>Est. Read Time: 6 mins</span>
+                        <a class='clinical-link'
+                          href='https://www.aginghealth.website/2025/04/liver-cirrhosis-varices-banding-recovery.html'>Access
+                          Full Report &#8594;
+                        </a>
+                      </div>
+                    </div>
                   </b:if>
-                  <h3><data:post.title/></h3>
-                  <p><data:post.snippet/></p>
-                </a>
-              </article>
-            </b:loop>
-          </div>
-        </section>
-        <b:include name='nextprev'/>
-      <b:else/>
-        <!-- SINGLE POST / PAGE VIEW -->
-        <b:loop values='data:posts' var='post'>
-          <article>
-            <!-- Breadcrumb Navigation -->
-            <nav aria-label='Breadcrumb' class='breadcrumb'>
-              <a expr:href='data:blog.homepageUrl'>Home</a>
-              <b:if cond='data:post.labels'>
-                <b:loop values='data:post.labels' var='label'>
-                  <span aria-hidden='true' class='crumb-separator'>&gt;</span>
-                  <a class='crumb-label' expr:href='data:label.url'><data:label.name/></a>
-                </b:loop>
-              </b:if>
-              <span aria-hidden='true' class='crumb-separator'>&gt;</span>
-              <span aria-current='page' class='current-crumbs-title'><data:post.title/></span>
-            </nav>
 
-            <!-- Server-Rendered Article, MedicalWebPage & Breadcrumb JSON-LD for Search & AI Agents -->
-            <b:if cond='data:view.isPost'>
-              <script type='application/ld+json'>
+                  <section class='home-section'>
+                    <h1 class='home-title'>
+                      <b:if cond='data:view.isLabelSearch'> Category: <data:view.search.label />
+                        <b:elseif cond='data:view.isSearch' /> Search Results for: <data:view.search.query />
+                        <b:else /> Aging Health Articles </b:if>
+                    </h1>
+                    <div class='post-grid'>
+                      <b:loop values='data:posts' var='post'>
+                        <article class='post-card'>
+                          <a expr:href='data:post.url'>
+                            <b:if cond='data:post.featuredImage'>
+                              <img expr:alt='data:post.title'
+                                expr:src='resizeImage(data:post.featuredImage, 400, &quot;400:250&quot;)'
+                                height='250' loading='lazy' width='400' />
+                            </b:if>
+                            <h3>
+                              <data:post.title />
+                            </h3>
+                            <p>
+                              <data:post.snippet />
+                            </p>
+                          </a>
+                        </article>
+                      </b:loop>
+                    </div>
+                  </section>
+                  <b:include name='nextprev' />
+                  <b:else />
+                  <!-- SINGLE POST / PAGE VIEW -->
+                  <b:loop values='data:posts' var='post'>
+                    <article>
+                      <!-- Breadcrumb Navigation -->
+                      <nav aria-label='Breadcrumb' class='breadcrumb'>
+                        <a expr:href='data:blog.homepageUrl'>Home</a>
+                        <b:if cond='data:post.labels'>
+                          <b:loop values='data:post.labels' var='label'>
+                            <span aria-hidden='true' class='crumb-separator'>&gt;</span>
+                            <a class='crumb-label' expr:href='data:label.url'>
+                              <data:label.name />
+                            </a>
+                          </b:loop>
+                        </b:if>
+                        <span aria-hidden='true' class='crumb-separator'>&gt;</span>
+                        <span aria-current='page' class='current-crumbs-title'>
+                          <data:post.title />
+                        </span>
+                      </nav>
+
+                      <!-- Server-Rendered Article, MedicalWebPage & Breadcrumb JSON-LD for Search &
+                      AI Agents -->
+                      <b:if cond='data:view.isPost'>
+                        <script type='application/ld+json'>
               {
                 &quot;@context&quot;: &quot;https://schema.org&quot;,
                 &quot;@graph&quot;: [
@@ -519,626 +716,772 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
                 ]
               }
               </script>
-            </b:if>
+                      </b:if>
 
-            <!-- Post Title -->
-            <h1 class='post-title'><data:post.title/></h1>
+                      <!-- Post Title -->
+                      <h1 class='post-title'>
+                        <data:post.title />
+                      </h1>
 
-            <!-- Visible E-E-A-T Meta Bar -->
-            <b:if cond='data:view.isPost'>
-              <div class='post-meta'>
-                <span>By <a href='/p/about-researcher.html' rel='author'>Tommy T. Douglas</a></span>
-                <span aria-hidden='true'>&#8226;</span>
-                <span>Published: <time expr:datetime='data:post.date.iso8601'><data:post.date/></time></span>
-                <span aria-hidden='true'>&#8226;</span>
-                <span class='updated-on'>Updated: <time expr:datetime='data:post.lastUpdatedISO8601'><data:post.lastUpdated/></time></span>
-                <span aria-hidden='true'>&#8226;</span>
-                <span class='reading-time' id='reading-time-output'/>
-              </div>
-            </b:if>
-            <hr class='header-divider'/>
+                      <!-- Visible E-E-A-T Meta Bar -->
+                      <b:if cond='data:view.isPost'>
+                        <div class='post-meta'>
+                          <span>By <a href='/p/about-researcher.html' rel='author'>Tommy T. Douglas</a></span>
+                          <span aria-hidden='true'>&#8226;</span>
+                          <span>Published: <time expr:datetime='data:post.date.iso8601'>
+                              <data:post.date />
+                            </time></span>
+                          <span aria-hidden='true'>&#8226;</span>
+                          <span class='updated-on'>Updated: <time
+                              expr:datetime='data:post.lastUpdatedISO8601'>
+                              <data:post.lastUpdated />
+                            </time></span>
+                          <span aria-hidden='true'>&#8226;</span>
+                          <span class='reading-time' id='reading-time-output' />
+                        </div>
+                      </b:if>
+                      <hr class='header-divider' />
 
-            <!-- Post Body -->
-            <div class='post-body entry-content' id='post-body'>
-              <data:post.body/>
-            </div>
+                      <!-- Post Body -->
+                      <div class='post-body entry-content' id='post-body'>
+                        <data:post.body />
+                      </div>
 
-            <!-- Visible Topic Tags for Users & Crawlers -->
-            <b:if cond='data:post.labels'>
-              <div aria-label='Article Topics' class='post-tags'>
-                <b:loop values='data:post.labels' var='label'>
-                  <a expr:href='data:label.url' rel='tag'><data:label.name/></a>
+                      <!-- Visible Topic Tags for Users & Crawlers -->
+                      <b:if cond='data:post.labels'>
+                        <div aria-label='Article Topics' class='post-tags'>
+                          <b:loop values='data:post.labels' var='label'>
+                            <a expr:href='data:label.url' rel='tag'>
+                              <data:label.name />
+                            </a>
+                          </b:loop>
+                        </div>
+                      </b:if>
+
+                      <p style='text-align:left; margin:1rem 0;'>
+                        <a href='/p/glossary_36.html'>
+                          <strong>Explore the Medical &amp; Senior Health Glossary &#8594;</strong>
+                        </a>
+                      </p>
+                    </article>
+
+                    <!-- Author E-E-A-T Box -->
+                    <section aria-label='About the Author' class='eeat-box'>
+                      <div class='eeat-author'>
+                        <img
+                          alt='Tommy T. Douglas, Independent Health Researcher and Publisher of Aging Health'
+                          class='eeat-author-img' height='100' loading='lazy'
+                          src='https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhyOA367EHbz_CXKbdtsY9f4Cz5VDErVfj_BtgTRpL7VxZzVbPZfU5ECi3KwlHC73HHx_nNHEzf8hmcbBc4HYPu58dOvzvlcvvIvO_SxfTo2AwWAxdo1omuksm_fjPM54z1UwDu3uwE-zKFGJgrgz_XLw8dlDGxsI9KfFZ_axAHjHR2roIs5q0XjukAdEJs/w200-h200/avatar.jpg'
+                          width='100' />
+                        <div class='eeat-author-content'>
+                          <h3>About the Author</h3>
+                          <p class='eeat-name'>
+                            <a href='/p/about-researcher.html' rel='author'>
+                              <strong>Tommy T. Douglas</strong>
+                            </a>
+                          </p>
+                          <p> Tommy T. Douglas is an independent health researcher and publisher of
+                            <strong>Aging Health</strong>, a resource dedicated to evidence-based
+                            healthy aging, longevity, metabolic health, cognitive wellness, and
+                            disease prevention. </p>
+                          <p>
+                            Research and educational content is developed from peer-reviewed
+                            studies,
+                            NIH publications, medical society guidelines, and other authoritative
+                            scientific sources to help readers better understand complex health
+                            topics.
+                          </p>
+                        </div>
+                      </div>
+                    </section>
+
+                    <!-- Related Articles -->
+                    <section aria-label='Related Articles' id='related'>
+                      <h3>Related Articles</h3>
+                      <div id='related-grid' />
+                    </section>
+
+                    <!-- Admin-Only Quick Edit Button -->
+                    <b:if cond='data:view.isSingleItem'>
+                      <span class='item-control blog-admin'>
+                        <a aria-label='Edit this post' class='floating-edit-btn'
+                          expr:href='&quot;https://www.blogger.com/blog/post/edit/&quot; + data:blog.blogId + &quot;/&quot; + data:post.id'
+                          rel='nofollow noopener' target='_blank' title='Edit post'>
+                          &#9998;
+                        </a>
+                      </span>
+                    </b:if>
+
+                    <!-- Pagination -->
+                    <b:include name='postPagination' />
+
+                    <!-- Comments -->
+                    <b:if cond='data:post.allowComments'>
+                      <div class='comments-section'>
+                        <b:include data='post' name='commentPicker' />
+                      </div>
+                    </b:if>
+                  </b:loop>
+                </b:if>
+              </b:includable>
+              <b:includable id='aboutPostAuthor'>
+                <div class='author-name'>
+                  <a class='g-profile' expr:href='data:post.author.profileUrl' rel='author'
+                    title='author profile'>
+                    <span>
+                      <data:post.author.name />
+                    </span>
+                  </a>
+                </div>
+                <div>
+                  <span class='author-desc'>
+                    <data:post.author.aboutMe />
+                  </span>
+                </div>
+              </b:includable>
+              <b:includable id='addComments'>
+                <a expr:href='data:post.commentsUrl' expr:onclick='data:post.commentsUrlOnclick'>
+                  <b:message name='messages.postAComment' />
+                </a>
+              </b:includable>
+              <b:includable id='blogThisShare'>
+                <b:with
+                  value='&quot;window.open(this.href, \&quot;_blank\&quot;, \&quot;height=270,width=475\&quot;); return false;&quot;'
+                  var='onclick'>
+                  <b:include name='platformShare' />
+                </b:with>
+              </b:includable>
+              <b:includable id='bylineByName' var='byline'>
+                <b:switch var='data:byline.name'>
+                  <b:case value='share' />
+                  <b:include cond='data:post.shareUrl' name='postShareButtons' />
+                  <b:case value='comments' />
+                  <b:include cond='data:post.allowComments' name='postCommentsLink' />
+                  <b:case value='location' />
+                  <b:include cond='data:post.location' name='postLocation' />
+                  <b:case value='timestamp' />
+                  <b:include cond='not data:view.isPage' name='postTimestamp' />
+                  <b:case value='author' />
+                  <b:include name='postAuthor' />
+                  <b:case value='labels' />
+                  <b:include cond='data:post.labels' name='postLabels' />
+                  <b:case value='icons' />
+                  <b:include cond='data:post.emailPostUrl' name='emailPostIcon' />
+                </b:switch>
+              </b:includable>
+              <b:includable id='bylineRegion' var='regionItems'>
+                <b:loop values='data:regionItems' var='byline'>
+                  <b:include data='byline' name='bylineByName' />
                 </b:loop>
-              </div>
-            </b:if>
-
-            <p style='text-align:left; margin:1rem 0;'>
-              <a href='/p/glossary_36.html'><strong>Explore the Medical &amp; Senior Health Glossary &#8594;</strong></a>
-            </p>
-          </article>
-
-          <!-- Author E-E-A-T Box -->
-          <section aria-label='About the Author' class='eeat-box'>
-            <div class='eeat-author'>
-              <img alt='Tommy T. Douglas, Independent Health Researcher and Publisher of Aging Health' class='eeat-author-img' height='100' loading='lazy' src='https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhyOA367EHbz_CXKbdtsY9f4Cz5VDErVfj_BtgTRpL7VxZzVbPZfU5ECi3KwlHC73HHx_nNHEzf8hmcbBc4HYPu58dOvzvlcvvIvO_SxfTo2AwWAxdo1omuksm_fjPM54z1UwDu3uwE-zKFGJgrgz_XLw8dlDGxsI9KfFZ_axAHjHR2roIs5q0XjukAdEJs/w200-h200/avatar.jpg' width='100'/>
-              <div class='eeat-author-content'>
-                <h3>About the Author</h3>
-                <p class='eeat-name'><a href='/p/about-researcher.html' rel='author'><strong>Tommy T. Douglas</strong></a></p>
-                <p>
-                  Tommy T. Douglas is an independent health researcher and publisher of
-                  <strong>Aging Health</strong>, a resource dedicated to evidence-based
-                  healthy aging, longevity, metabolic health, cognitive wellness, and
-                  disease prevention.
-                </p>
-                <p>
-                  Research and educational content is developed from peer-reviewed studies,
-                  NIH publications, medical society guidelines, and other authoritative
-                  scientific sources to help readers better understand complex health topics.
-                </p>
-              </div>
-            </div>
-          </section>
-
-          <!-- Related Articles -->
-          <section aria-label='Related Articles' id='related'>
-            <h3>Related Articles</h3>
-            <div id='related-grid'/>
-          </section>
-
-          <!-- Admin-Only Quick Edit Button -->
-          <b:if cond='data:view.isSingleItem'>
-            <span class='item-control blog-admin'>
-              <a aria-label='Edit this post' class='floating-edit-btn' expr:href='&quot;https://www.blogger.com/blog/post/edit/&quot; + data:blog.blogId + &quot;/&quot; + data:post.id' rel='nofollow noopener' target='_blank' title='Edit post'>
-                &#9998;
-              </a>
-            </span>
-          </b:if>
-
-          <!-- Pagination -->
-          <b:include name='postPagination'/>
-
-          <!-- Comments -->
-          <b:if cond='data:post.allowComments'>
-            <div class='comments-section'>
-              <b:include data='post' name='commentPicker'/>
-            </div>
-          </b:if>
-        </b:loop>
-      </b:if>
-    </b:includable>
-    <b:includable id='aboutPostAuthor'>
-  <div class='author-name'>
-    <a class='g-profile' expr:href='data:post.author.profileUrl' rel='author' title='author profile'>
-      <span>
-        <data:post.author.name/>
-      </span>
-    </a>
-  </div>
-  <div>
-    <span class='author-desc'>
-      <data:post.author.aboutMe/>
-    </span>
-  </div>
-</b:includable>
-    <b:includable id='addComments'>
-      <a expr:href='data:post.commentsUrl' expr:onclick='data:post.commentsUrlOnclick'><b:message name='messages.postAComment'/></a>
-    </b:includable>
-    <b:includable id='blogThisShare'>
-  <b:with value='&quot;window.open(this.href, \&quot;_blank\&quot;, \&quot;height=270,width=475\&quot;); return false;&quot;' var='onclick'>
-    <b:include name='platformShare'/>
-  </b:with>
-</b:includable>
-    <b:includable id='bylineByName' var='byline'>
-  <b:switch var='data:byline.name'>
-  <b:case value='share'/>
-    <b:include cond='data:post.shareUrl' name='postShareButtons'/>
-  <b:case value='comments'/>
-    <b:include cond='data:post.allowComments' name='postCommentsLink'/>
-  <b:case value='location'/>
-    <b:include cond='data:post.location' name='postLocation'/>
-  <b:case value='timestamp'/>
-    <b:include cond='not data:view.isPage' name='postTimestamp'/>
-  <b:case value='author'/>
-    <b:include name='postAuthor'/>
-  <b:case value='labels'/>
-    <b:include cond='data:post.labels' name='postLabels'/>
-  <b:case value='icons'/>
-    <b:include cond='data:post.emailPostUrl' name='emailPostIcon'/>
-  </b:switch>
-</b:includable>
-    <b:includable id='bylineRegion' var='regionItems'>
-  <b:loop values='data:regionItems' var='byline'>
-    <b:include data='byline' name='bylineByName'/>
-  </b:loop>
-</b:includable>
-    <b:includable id='commentAuthorAvatar'>
-      <div class='avatar-image-container'>
-        <img alt='Commenter avatar' class='author-avatar' expr:src='data:comment.authorAvatarSrc' height='35' loading='lazy' width='35'/>
-      </div>
-    </b:includable>
-    <b:includable id='commentDeleteIcon' var='comment'>
-      <span expr:class='&quot;item-control &quot; + data:comment.adminClass'>
-        <a class='comment-delete' expr:href='data:comment.deleteUrl' expr:title='data:messages.deleteComment'>Delete</a>
-      </span>
-    </b:includable>
-    <b:includable id='commentForm' var='post'>
-      <div class='comment-form'>
-        <a name='comment-form'/>
-        <h4 id='comment-post-message'><data:messages.postAComment/></h4>
-        <b:if cond='data:this.messages.blogComment != &quot;&quot;'><p><data:this.messages.blogComment/></p></b:if>
-        <b:include data='post' name='commentFormIframeSrc'/>
-        <iframe allowtransparency='allowtransparency' class='blogger-iframe-colorize blogger-comment-from-post' expr:height='data:cmtIframeInitialHeight ?: &quot;90px&quot;' frameborder='0' id='comment-editor' name='comment-editor' src='' width='100%'/>
-        <data:post.cmtfpIframe/>
-        <script type='text/javascript'>//<![CDATA[BLOG_CMT_createIframe(']]><data:post.appRpcRelayPath/><![CDATA[');//]]></script>
-      </div>
-    </b:includable>
-    <b:includable id='commentFormIframeSrc' var='post'>
-      <a expr:href='data:post.commentFormIframeSrc' id='comment-editor-src'/>
-    </b:includable>
-    <b:includable id='commentItem' var='comment'>
-      <div class='comment' expr:id='&quot;c&quot; + data:comment.id'>
-        <b:include cond='data:blog.enabledCommentProfileImages' name='commentAuthorAvatar'/>
-        <div class='comment-block'>
-          <div class='comment-author'>
-            <b:if cond='data:comment.authorUrl'>
-              <b:message name='messages.authorSaidWithLink'>
-                <b:param expr:value='data:comment.author' name='authorName'/>
-                <b:param expr:value='data:comment.authorUrl' name='authorUrl'/>
-              </b:message>
-            <b:else/>
-              <b:message name='messages.authorSaid'>
-                <b:param expr:value='data:comment.author' name='authorName'/>
-              </b:message>
-            </b:if>
-          </div>
-          <div expr:class='&quot;comment-body&quot; + (data:comment.isDeleted ? &quot; deleted&quot; : &quot;&quot;)'><data:comment.body/></div>
-          <div class='comment-footer'>
-            <span class='comment-timestamp'>
-              <a expr:href='data:comment.url' title='comment permalink'><data:comment.timestamp/></a>
-              <b:include data='comment' name='commentDeleteIcon'/>
-            </span>
-          </div>
-        </div>
-      </div>
-    </b:includable>
-    <b:includable id='commentList' var='comments'>
-      <div id='comments-block'>
-        <b:loop values='data:comments' var='comment'>
-          <b:include data='comment' name='commentItem'/>
-        </b:loop>
-      </div>
-    </b:includable>
-    <b:includable id='commentPicker' var='post'>
-      <b:if cond='data:post.showThreadedComments'>
-        <b:include data='post' name='threadedComments'/>
-      <b:else/>
-        <b:include data='post' name='comments'/>
-      </b:if>
-    </b:includable>
-    <b:includable id='comments' var='post'>
-      <section expr:class='&quot;comments&quot; + (data:post.embedCommentForm ? &quot; embed&quot; : &quot;&quot;)' expr:data-num-comments='data:post.numberOfComments' id='comments'>
-        <a name='comments'/>
-        <b:if cond='data:post.allowComments'>
-          <b:include name='commentsTitle'/>
-          <div expr:id='data:widget.instanceId + &quot;_comments-block-wrapper&quot;'>
-            <b:include cond='data:post.comments' data='post.comments' name='commentList'/>
-          </div>
-          <div class='footer'>
-            <b:if cond='data:post.embedCommentForm'>
-              <b:if cond='data:post.allowNewComments'>
-                <b:include data='post' name='commentForm'/>
-              <b:else/>
-                <data:post.noNewCommentsText/>
-              </b:if>
-            <b:else/>
-              <b:include data='post' name='addComments'/>
-            </b:if>
-          </div>
-        </b:if>
-      </section>
-    </b:includable>
-    <b:includable id='commentsLink'>
-  <a class='comment-link' expr:href='data:post.commentsUrl' expr:onclick='data:post.commentsUrlOnclick'>
-    <b:if cond='data:post.numberOfComments &gt; 0'>
-      <b:message name='messages.numberOfComments'>
-        <b:param expr:value='data:post.numberOfComments' name='numComments'/>
-      </b:message>
-    <b:else/>
-      <data:messages.postAComment/>
-    </b:if>
-  </a>
-</b:includable>
-    <b:includable id='commentsLinkIframe'>
-  <!-- G+ comments, no longer available. The includable is retained for backwards-compatibility. -->
-</b:includable>
-    <b:includable id='commentsTitle'>
-      <h3 class='title'><data:messages.comments/></h3>
-    </b:includable>
-    <b:includable id='defaultAdUnit'>
-  <ins class='adsbygoogle' data-ad-format='auto' expr:data-ad-client='data:adClientId ?: data:blog.adsenseClientId' expr:data-ad-host='data:blog.adsenseHostId' expr:style='data:style ?: &quot;display: block;&quot;'>
-    <b:attr cond='not data:blog.analytics4' expr:value='data:blog.analyticsAccountNumber' name='data-analytics-uacct'/>
-  </ins>
-  <script>
+              </b:includable>
+              <b:includable id='comment-form' var='post'>
+                <div class='comment-form'>
+                  <a name='comment-form' />
+                  <h4 id='comment-post-message'>
+                    <data:postCommentMsg />
+                  </h4>
+                  <p>
+                    <data:blogCommentMessage />
+                  </p>
+                  <data:blogTeamBlogMessage />
+                  <a expr:href='data:post.commentFormIframeSrc' id='comment-editor-src' />
+                  <iframe allowtransparency='true'
+                    class='blogger-iframe-colorize blogger-comment-from-post'
+                    expr:height='data:cmtIframeInitialHeight' frameborder='0' id='comment-editor'
+                    name='comment-editor' src='' width='100%' />
+                  <data:post.cmtfpIframe />
+                  <script type='text/javascript'>
+      BLOG_CMT_createIframe(&#39;<data:post.appRpcRelayPath/>&#39;);
+    </script>
+                </div>
+              </b:includable>
+              <b:includable id='commentAuthorAvatar'>
+                <div class='avatar-image-container'>
+                  <img alt='Commenter avatar' class='author-avatar'
+                    expr:src='data:comment.authorAvatarSrc' height='35' loading='lazy' width='35' />
+                </div>
+              </b:includable>
+              <b:includable id='commentDeleteIcon' var='comment'>
+                <span expr:class='&quot;item-control &quot; + data:comment.adminClass'>
+                  <a class='comment-delete' expr:href='data:comment.deleteUrl'
+                    expr:title='data:messages.deleteComment'>Delete
+                  </a>
+                </span>
+              </b:includable>
+              <b:includable id='commentForm' var='post'>
+                <div class='comment-form'>
+                  <a name='comment-form' />
+                  <h4 id='comment-post-message'>
+                    <data:messages.postAComment />
+                  </h4>
+                  <b:if cond='data:this.messages.blogComment != &quot;&quot;'>
+                    <p>
+                      <data:this.messages.blogComment />
+                    </p>
+                  </b:if>
+                  <b:include data='post' name='commentFormIframeSrc' />
+                  <iframe allowtransparency='allowtransparency'
+                    class='blogger-iframe-colorize blogger-comment-from-post'
+                    expr:height='data:cmtIframeInitialHeight ?: &quot;90px&quot;' frameborder='0'
+                    id='comment-editor' name='comment-editor' src='' width='100%' />
+                  <data:post.cmtfpIframe />
+                  <script type='text/javascript'>
+      BLOG_CMT_createIframe(&#39;<data:post.appRpcRelayPath/>&#39;);
+    </script>
+                </div>
+              </b:includable>
+              <b:includable id='commentFormIframeSrc' var='post'>
+                <a expr:href='data:post.commentFormIframeSrc' id='comment-editor-src' />
+              </b:includable>
+              <b:includable id='commentItem' var='comment'>
+                <div class='comment' expr:id='&quot;c&quot; + data:comment.id'>
+                  <b:include cond='data:blog.enabledCommentProfileImages' name='commentAuthorAvatar' />
+                  <div class='comment-block'>
+                    <div class='comment-author'>
+                      <b:if cond='data:comment.authorUrl'>
+                        <b:message name='messages.authorSaidWithLink'>
+                          <b:param expr:value='data:comment.author' name='authorName' />
+                          <b:param expr:value='data:comment.authorUrl' name='authorUrl' />
+                        </b:message>
+                        <b:else />
+                        <b:message name='messages.authorSaid'>
+                          <b:param expr:value='data:comment.author' name='authorName' />
+                        </b:message>
+                      </b:if>
+                    </div>
+                    <div
+                      expr:class='&quot;comment-body&quot; + (data:comment.isDeleted ? &quot; deleted&quot; : &quot;&quot;)'>
+                      <data:comment.body />
+                    </div>
+                    <div class='comment-footer'>
+                      <span class='comment-timestamp'>
+                        <a expr:href='data:comment.url' title='comment permalink'>
+                          <data:comment.timestamp />
+                        </a>
+                        <b:include data='comment' name='commentDeleteIcon' />
+                      </span>
+                    </div>
+                  </div>
+                </div>
+              </b:includable>
+              <b:includable id='commentList' var='comments'>
+                <div id='comments-block'>
+                  <b:loop values='data:comments' var='comment'>
+                    <b:include data='comment' name='commentItem' />
+                  </b:loop>
+                </div>
+              </b:includable>
+              <b:includable id='commentPicker' var='post'>
+                <b:if cond='data:post.showThreadedComments'>
+                  <b:include data='post' name='threadedComments' />
+                  <b:else />
+                  <b:include data='post' name='comments' />
+                </b:if>
+              </b:includable>
+              <b:includable id='comments' var='post'>
+                <section
+                  expr:class='&quot;comments&quot; + (data:post.embedCommentForm ? &quot; embed&quot; : &quot;&quot;)'
+                  expr:data-num-comments='data:post.numberOfComments' id='comments'>
+                  <a name='comments' />
+                  <b:if cond='data:post.allowComments'>
+                    <b:include name='commentsTitle' />
+                    <div expr:id='data:widget.instanceId + &quot;_comments-block-wrapper&quot;'>
+                      <b:include cond='data:post.comments' data='post.comments' name='commentList' />
+                    </div>
+                    <div class='footer'>
+                      <b:if cond='data:post.embedCommentForm'>
+                        <b:if cond='data:post.allowNewComments'>
+                          <b:include data='post' name='commentForm' />
+                          <b:else />
+                          <data:post.noNewCommentsText />
+                        </b:if>
+                        <b:else />
+                        <b:include data='post' name='addComments' />
+                      </b:if>
+                    </div>
+                  </b:if>
+                </section>
+              </b:includable>
+              <b:includable id='commentsLink'>
+                <a class='comment-link' expr:href='data:post.commentsUrl'
+                  expr:onclick='data:post.commentsUrlOnclick'>
+                  <b:if cond='data:post.numberOfComments &gt; 0'>
+                    <b:message name='messages.numberOfComments'>
+                      <b:param expr:value='data:post.numberOfComments' name='numComments' />
+                    </b:message>
+                    <b:else />
+                    <data:messages.postAComment />
+                  </b:if>
+                </a>
+              </b:includable>
+              <b:includable id='commentsLinkIframe'>
+                <!-- G+ comments, no longer available. The includable is retained for
+                backwards-compatibility. -->
+              </b:includable>
+              <b:includable id='commentsTitle'>
+                <h3 class='title'>
+                  <data:messages.comments />
+                </h3>
+              </b:includable>
+              <b:includable id='defaultAdUnit'>
+                <ins class='adsbygoogle' data-ad-format='auto'
+                  expr:data-ad-client='data:adClientId ?: data:blog.adsenseClientId'
+                  expr:data-ad-host='data:blog.adsenseHostId'
+                  expr:style='data:style ?: &quot;display: block;&quot;'>
+                  <b:attr cond='not data:blog.analytics4'
+                    expr:value='data:blog.analyticsAccountNumber' name='data-analytics-uacct' />
+                </ins>
+                <script>
    (adsbygoogle = window.adsbygoogle || []).push({});
   </script>
-</b:includable>
-    <b:includable id='emailPostIcon'>
-  <span class='byline post-icons'>
-    <!-- email post links -->
-    <span class='item-action'>
-      <a expr:href='data:post.emailPostUrl' expr:title='data:messages.emailPost'>
-        <b:include data='{ iconClass: &quot;touch-icon sharing-icon&quot; }' name='emailIcon'/>
-      </a>
-    </span>
-  </span>
-</b:includable>
-    <b:includable id='facebookShare'>
-  <b:with value='&quot;window.open(this.href, \&quot;_blank\&quot;, \&quot;height=430,width=640\&quot;); return false;&quot;' var='onclick'>
-    <b:include name='platformShare'/>
-  </b:with>
-</b:includable>
-    <b:includable id='feedLinks'>
-  <b:if cond='!data:view.isPost'> <!-- Blog feed links -->
-    <b:if cond='data:feedLinks'>
-      <div class='blog-feeds'>
-        <b:include data='feedLinks' name='feedLinksBody'/>
-      </div>
-    </b:if>
-  <b:else/> <!--Post feed links -->
-    <div class='post-feeds'>
-      <b:loop values='data:posts' var='post'>
-        <b:if cond='data:post.allowComments and data:post.feedLinks'>
-          <b:include data='post.feedLinks' name='feedLinksBody'/>
-        </b:if>
-      </b:loop>
-    </div>
-  </b:if>
-</b:includable>
-    <b:includable id='feedLinksBody' var='links'>
-  <div class='feed-links'>
-  <data:messages.subscribeTo/>
-  <b:loop values='data:links' var='f'>
-     <a class='feed-link' expr:href='data:f.url' expr:type='data:f.mimeType' target='_blank'><data:f.name/> (<data:f.feedType/>)</a>
-  </b:loop>
-  </div>
-</b:includable>
-    <b:includable id='footerBylines'>
-  <b:if cond='data:widgets.Blog.first.footerBylines'>
-    <b:loop index='i' values='data:widgets.Blog.first.footerBylines' var='region'>
-      <b:if cond='not data:region.items.empty'>
-        <div expr:class='&quot;post-footer-line post-footer-line-&quot; + (data:i + 1)'>
-          <b:with value='&quot;footer-&quot; + (data:i + 1)' var='regionName'>
-            <b:include data='region.items' name='bylineRegion'/>
-          </b:with>
-        </div>
-      </b:if>
-    </b:loop>
-  </b:if>
-</b:includable>
-    <b:includable id='googlePlusShare'>
-</b:includable>
-    <b:includable id='headerByline'>
-  <b:if cond='data:widgets.Blog.first.headerByline'>
-    <div class='post-header'>
-      <div class='post-header-line-1'>
-        <b:with value='&quot;header-1&quot;' var='regionName'>
-          <b:include data='data:widgets.Blog.first.headerByline.items' name='bylineRegion'/>
-        </b:with>
-      </div>
-    </div>
-  </b:if>
-</b:includable>
-    <b:includable id='homePageLink'>
-      <a class='home-link' expr:href='data:blog.homepageUrl'><data:messages.home/></a>
-    </b:includable>
-    <b:includable id='iframeComments' var='post'>
-  <!-- G+ comments, no longer available. The includable is retained for backwards-compatibility. -->
-</b:includable>
-    <b:includable id='inlineAd' var='post'>
-  <b:if cond='!data:view.isPreview'>
-    <b:if cond='data:this.adCode or data:this.adClientId or data:blog.adsenseClientId'>
-      <!-- Ad -->
-      <div class='inline-ad'>
-        <b:if cond='data:this.adCode != &quot;&quot;'>
-          <data:this.adCode/>
-        <b:else/>
-          <b:include cond='data:this.adClientId or data:blog.adsenseClientId' name='defaultAdUnit'/>
-        </b:if>
-      </div>
-    </b:if>
-  <b:else/>
-    <div class='inline-ad'>
-      <div class='inline-ad-placeholder'>
-        <span><b:message name='messages.adsGoHere'/></span>
-      </div>
-    </div>
-  </b:if>
-</b:includable>
-    <b:includable id='linkShare'>
-  <b:with value='&quot;window.prompt(\&quot;Copy to clipboard: Ctrl+C, Enter\&quot;, \&quot;&quot; + data:originalUrl + &quot;\&quot;); return false;&quot;' var='onclick'>
-    <b:include name='platformShare'/>
-  </b:with>
-</b:includable>
-    <b:includable id='nextPageLink'>
-      <a class='blog-pager-older-link' expr:href='data:olderPageUrl' expr:id='data:widget.instanceId + &quot;_blog-pager-older-link&quot;' expr:title='data:messages.olderPosts'>
-        <data:messages.olderPosts/>
-      </a>
-    </b:includable>
-    <b:includable id='nextprev'>
-      <div class='blog-pager' id='blog-pager'>
-        <b:if cond='data:newerPageUrl'>
-          <a class='blog-pager-newer-link' expr:href='data:newerPageUrl'>&#8592; Newer Articles</a>
-        </b:if>
-        <b:if cond='data:olderPageUrl'>
-          <a class='blog-pager-older-link' expr:href='data:olderPageUrl'>Older Articles &#8594;</a>
-        </b:if>
-      </div>
-    </b:includable>
-    <b:includable id='otherSharingButton'>
-  <span class='sharing-platform-button sharing-element-other' expr:aria-label='data:messages.shareToOtherApps.escaped' expr:data-url='data:originalUrl' expr:title='data:messages.shareToOtherApps.escaped' role='menuitem' tabindex='-1'>
-    <b:with value='{key: &quot;sharingOther&quot;}' var='platform'>
-      <b:include name='sharingPlatformIcon'/>
-    </b:with>
-    <span class='platform-sharing-text'><data:messages.shareOtherApps.escaped/></span>
-  </span>
-</b:includable>
-    <b:includable id='platformShare'>
-  <a expr:class='&quot;goog-inline-block sharing-&quot; + data:platform.key' expr:data-url='data:originalUrl' expr:href='data:shareUrl + &quot;&amp;target=&quot; + data:platform.target' expr:onclick='data:onclick ? data:onclick : &quot;&quot;' expr:title='data:platform.shareMessage' target='_blank'>
-    <span class='share-button-link-text'>
-      <data:platform.shareMessage/>
-    </span>
-  </a>
-</b:includable>
-    <b:includable id='post' var='post'>
-  <div class='post'>
-    <b:include data='post' name='postMeta'/>
-    <b:include data='post' name='postTitle'/>
-    <b:include name='headerByline'/>
-    <b:if cond='data:view.isSingleItem'>
-      <b:include data='post' name='postBody'/>
-    <b:else/>
-      <b:include data='post' name='postBodySnippet'/>
-      <b:include data='post' name='postJumpLink'/>
-    </b:if>
-    <b:include data='post' name='postFooter'/>
-  </div>
-</b:includable>
-    <b:includable id='postAuthor'>
-  <span class='byline post-author vcard'>
-    <span class='post-author-label'>
-      <data:byline.label/>
-    </span>
-    <span class='fn'>
-      <b:if cond='data:post.author.profileUrl'>
-        <meta expr:content='data:post.author.profileUrl'/>
-        <a class='g-profile' expr:href='data:post.author.profileUrl' rel='author' title='author profile'>
-          <span><data:post.author.name/></span>
-        </a>
-      <b:else/>
-        <span><data:post.author.name/></span>
-      </b:if>
-    </span>
-  </span>
-</b:includable>
-    <b:includable id='postBody' var='post'>
-  <!-- If metaDescription is empty, use the post body as the schema.org description too, for G+/FB snippeting. -->
-  <div class='post-body entry-content float-container' expr:id='&quot;post-body-&quot; + data:post.id'>
-    <data:post.body/>
-  </div>
-</b:includable>
-    <b:includable id='postBodySnippet' var='post'>
-  <b:include data='post' name='postBody'/>
-</b:includable>
-    <b:includable id='postCommentsAndAd' var='post'>
-  <article class='post-outer-container'>
-    <!-- Post title and body -->
-    <div class='post-outer'>
-      <b:include data='post' name='post'/>
-    </div>
+              </b:includable>
+              <b:includable id='emailPostIcon'>
+                <span class='byline post-icons'>
+                  <!-- email post links -->
+                  <span class='item-action'>
+                    <a expr:href='data:post.emailPostUrl' expr:title='data:messages.emailPost'>
+                      <b:include data='{ iconClass: &quot;touch-icon sharing-icon&quot; }'
+                        name='emailIcon' />
+                    </a>
+                  </span>
+                </span>
+              </b:includable>
+              <b:includable id='facebookShare'>
+                <b:with
+                  value='&quot;window.open(this.href, \&quot;_blank\&quot;, \&quot;height=430,width=640\&quot;); return false;&quot;'
+                  var='onclick'>
+                  <b:include name='platformShare' />
+                </b:with>
+              </b:includable>
+              <b:includable id='feedLinks'>
+                <b:if cond='!data:view.isPost'> <!-- Blog feed links -->
+                  <b:if cond='data:feedLinks'>
+                    <div class='blog-feeds'>
+                      <b:include data='feedLinks' name='feedLinksBody' />
+                    </div>
+                  </b:if>
+                  <b:else /> <!--Post feed links -->
+                  <div class='post-feeds'>
+                    <b:loop values='data:posts' var='post'>
+                      <b:if cond='data:post.allowComments and data:post.feedLinks'>
+                        <b:include data='post.feedLinks' name='feedLinksBody' />
+                      </b:if>
+                    </b:loop>
+                  </div>
+                </b:if>
+              </b:includable>
+              <b:includable id='feedLinksBody' var='links'>
+                <div class='feed-links'>
+                  <data:messages.subscribeTo />
+                  <b:loop values='data:links' var='f'>
+                    <a class='feed-link' expr:href='data:f.url' expr:type='data:f.mimeType'
+                      target='_blank'><data:f.name /> (<data:f.feedType />)</a>
+                  </b:loop>
+                </div>
+              </b:includable>
+              <b:includable id='footerBylines'>
+                <b:if cond='data:widgets.Blog.first.footerBylines'>
+                  <b:loop index='i' values='data:widgets.Blog.first.footerBylines' var='region'>
+                    <b:if cond='not data:region.items.empty'>
+                      <div
+                        expr:class='&quot;post-footer-line post-footer-line-&quot; + (data:i + 1)'>
+                        <b:with value='&quot;footer-&quot; + (data:i + 1)' var='regionName'>
+                          <b:include data='region.items' name='bylineRegion' />
+                        </b:with>
+                      </div>
+                    </b:if>
+                  </b:loop>
+                </b:if>
+              </b:includable>
+              <b:includable id='googlePlusShare'>
+              </b:includable>
+              <b:includable id='headerByline'>
+                <b:if cond='data:widgets.Blog.first.headerByline'>
+                  <div class='post-header'>
+                    <div class='post-header-line-1'>
+                      <b:with value='&quot;header-1&quot;' var='regionName'>
+                        <b:include data='data:widgets.Blog.first.headerByline.items'
+                          name='bylineRegion' />
+                      </b:with>
+                    </div>
+                  </div>
+                </b:if>
+              </b:includable>
+              <b:includable id='homePageLink'>
+                <a class='home-link' expr:href='data:blog.homepageUrl'>
+                  <data:messages.home />
+                </a>
+              </b:includable>
+              <b:includable id='iframeComments' var='post'>
+                <!-- G+ comments, no longer available. The includable is retained for
+                backwards-compatibility. -->
+              </b:includable>
+              <b:includable id='inlineAd' var='post'>
+                <b:if cond='!data:view.isPreview'>
+                  <b:if cond='data:this.adCode or data:this.adClientId or data:blog.adsenseClientId'>
+                    <!-- Ad -->
+                    <div class='inline-ad'>
+                      <b:if cond='data:this.adCode != &quot;&quot;'>
+                        <data:this.adCode />
+                        <b:else />
+                        <b:include cond='data:this.adClientId or data:blog.adsenseClientId'
+                          name='defaultAdUnit' />
+                      </b:if>
+                    </div>
+                  </b:if>
+                  <b:else />
+                  <div class='inline-ad'>
+                    <div class='inline-ad-placeholder'>
+                      <span>
+                        <b:message name='messages.adsGoHere' />
+                      </span>
+                    </div>
+                  </div>
+                </b:if>
+              </b:includable>
+              <b:includable id='linkShare'>
+                <b:with
+                  value='&quot;window.prompt(\&quot;Copy to clipboard: Ctrl+C, Enter\&quot;, \&quot;&quot; + data:originalUrl + &quot;\&quot;); return false;&quot;'
+                  var='onclick'>
+                  <b:include name='platformShare' />
+                </b:with>
+              </b:includable>
+              <b:includable id='nextPageLink'>
+                <a class='blog-pager-older-link' expr:href='data:olderPageUrl'
+                  expr:id='data:widget.instanceId + &quot;_blog-pager-older-link&quot;'
+                  expr:title='data:messages.olderPosts'>
+                  <data:messages.olderPosts />
+                </a>
+              </b:includable>
+              <b:includable id='nextprev'>
+                <div class='blog-pager' id='blog-pager'>
+                  <b:if cond='data:newerPageUrl'>
+                    <a class='blog-pager-newer-link' expr:href='data:newerPageUrl'>&#8592; Newer
+                      Articles</a>
+                  </b:if>
+                  <b:if cond='data:olderPageUrl'>
+                    <a class='blog-pager-older-link' expr:href='data:olderPageUrl'>Older Articles
+                      &#8594;</a>
+                  </b:if>
+                </div>
+              </b:includable>
+              <b:includable id='otherSharingButton'>
+                <span class='sharing-platform-button sharing-element-other'
+                  expr:aria-label='data:messages.shareToOtherApps.escaped'
+                  expr:data-url='data:originalUrl'
+                  expr:title='data:messages.shareToOtherApps.escaped' role='menuitem' tabindex='-1'>
+                  <b:with value='{key: &quot;sharingOther&quot;}' var='platform'>
+                    <b:include name='sharingPlatformIcon' />
+                  </b:with>
+                  <span class='platform-sharing-text'>
+                    <data:messages.shareOtherApps.escaped />
+                  </span>
+                </span>
+              </b:includable>
+              <b:includable id='platformShare'>
+                <a expr:class='&quot;goog-inline-block sharing-&quot; + data:platform.key'
+                  expr:data-url='data:originalUrl'
+                  expr:href='data:shareUrl + &quot;&amp;target=&quot; + data:platform.target'
+                  expr:onclick='data:onclick ? data:onclick : &quot;&quot;'
+                  expr:title='data:platform.shareMessage' target='_blank'>
+                  <span class='share-button-link-text'>
+                    <data:platform.shareMessage />
+                  </span>
+                </a>
+              </b:includable>
+              <b:includable id='post' var='post'>
+                <div class='post'>
+                  <b:include data='post' name='postMeta' />
+                  <b:include data='post' name='postTitle' />
+                  <b:include name='headerByline' />
+                  <b:if cond='data:view.isSingleItem'>
+                    <b:include data='post' name='postBody' />
+                    <b:else />
+                    <b:include data='post' name='postBodySnippet' />
+                    <b:include data='post' name='postJumpLink' />
+                  </b:if>
+                  <b:include data='post' name='postFooter' />
+                </div>
+              </b:includable>
+              <b:includable id='postAuthor'>
+                <span class='byline post-author vcard'>
+                  <span class='post-author-label'>
+                    <data:byline.label />
+                  </span>
+                  <span class='fn'>
+                    <b:if cond='data:post.author.profileUrl'>
+                      <meta expr:content='data:post.author.profileUrl' />
+                      <a class='g-profile' expr:href='data:post.author.profileUrl' rel='author'
+                        title='author profile'>
+                        <span>
+                          <data:post.author.name />
+                        </span>
+                      </a>
+                      <b:else />
+                      <span>
+                        <data:post.author.name />
+                      </span>
+                    </b:if>
+                  </span>
+                </span>
+              </b:includable>
+              <b:includable id='postBody' var='post'>
+                <!-- If metaDescription is empty, use the post body as the schema.org description
+                too, for G+/FB snippeting. -->
+                <div class='post-body entry-content float-container'
+                  expr:id='&quot;post-body-&quot; + data:post.id'>
+                  <data:post.body />
+                </div>
+              </b:includable>
+              <b:includable id='postBodySnippet' var='post'>
+                <b:include data='post' name='postBody' />
+              </b:includable>
+              <b:includable id='postCommentsAndAd' var='post'>
+                <article class='post-outer-container'>
+                  <!-- Post title and body -->
+                  <div class='post-outer'>
+                    <b:include data='post' name='post' />
+                  </div>
 
-    <!-- Comments -->
-    <b:include cond='data:view.isSingleItem' data='post' name='commentPicker'/>
+                  <!-- Comments -->
+                  <b:include cond='data:view.isSingleItem' data='post' name='commentPicker' />
 
-    <!-- Show ad inside post container, after comments, if single item. -->
-    <b:include cond='data:view.isSingleItem and data:post.includeAd' data='post' name='inlineAd'/>
-  </article>
+                  <!-- Show ad inside post container, after comments, if single item. -->
+                  <b:include cond='data:view.isSingleItem and data:post.includeAd' data='post'
+                    name='inlineAd' />
+                </article>
 
-  <!-- Show ad outside post container (between posts) for feed pages. -->
-  <b:include cond='data:view.isMultipleItems and data:post.includeAd' data='post' name='inlineAd'/>
-</b:includable>
-    <b:includable id='postCommentsLink'>
-  <b:if cond='data:view.isMultipleItems'>
-    <span class='byline post-comment-link container'>
-      <b:include cond='data:post.commentSource != 1' name='commentsLink'/>
-    </span>
-  </b:if>
-</b:includable>
-    <b:includable id='postFooter' var='post'>
-  <div class='post-footer'>
-    <b:include name='footerBylines'/>
-    <b:include data='post' name='postFooterAuthorProfile'/>
-  </div>
-</b:includable>
-    <b:includable id='postFooterAuthorProfile' var='post'>
-  <b:if cond='data:post.author.aboutMe and data:view.isPost'>
-    <div class='author-profile'>
-      <b:if cond='data:post.author.authorPhoto.url'>
-        <img class='author-image' expr:src='data:post.author.authorPhoto.url' width='50px'/>
-        <div class='author-about'>
-          <b:include data='post' name='aboutPostAuthor'/>
-        </div>
-      <b:else/>
-        <b:include data='post' name='aboutPostAuthor'/>
-      </b:if>
-    </div>
-  </b:if>
-</b:includable>
-    <b:includable id='postHeader' var='post'>
-  <b:include name='headerByline'/>
-</b:includable>
-    <b:includable id='postJumpLink' var='post'>
-  <div class='jump-link flat-button'>
-    <a expr:href='data:post.url fragment &quot;more&quot;' expr:title='data:post.title'>
-      <b:eval expr='data:blog.jumpLinkMessage'/>
-    </a>
-  </div>
-</b:includable>
-    <b:includable id='postLabels'>
-  <span class='byline post-labels'>
-    <span class='byline-label'><data:byline.label/></span>
-    <b:loop index='i' values='data:post.labels' var='label'>
-      <a expr:href='data:label.url' rel='tag'>
-        <data:label.name/>
-      </a>
-    </b:loop>
-  </span>
-</b:includable>
-    <b:includable id='postLocation'>
-  <span class='byline post-location'>
-    <data:byline.label/>
-    <a expr:href='data:post.location.mapsUrl' target='_blank'><data:post.location.name/></a>
-  </span>
-</b:includable>
-    <b:includable id='postMeta' var='post'>
-  <b:include data='post' name='postMetadataJSON'/>
-</b:includable>
-    <b:includable id='postMetadataJSONImage'>
-  &quot;image&quot;: {
-    &quot;@type&quot;: &quot;ImageObject&quot;,
-    <b:if cond='data:post.featuredImage.isResizable'>
-    &quot;url&quot;: &quot;<b:eval expr='resizeImage(data:post.featuredImage, 1200, &quot;1200:630&quot;)'/>&quot;,
-    &quot;height&quot;: 630,
-    &quot;width&quot;: 1200
-    <b:else/>
-    &quot;url&quot;: &quot;https://blogger.googleusercontent.com/img/b/U2hvZWJveA/AVvXsEgfMvYAhAbdHksiBA24JKmb2Tav6K0GviwztID3Cq4VpV96HaJfy0viIu8z1SSw_G9n5FQHZWSRao61M3e58ImahqBtr7LiOUS6m_w59IvDYwjmMcbq3fKW4JSbacqkbxTo8B90dWp0Cese92xfLMPe_tg11g/w1200/&quot;,
-    &quot;height&quot;: 348,
-    &quot;width&quot;: 1200
-    </b:if>
-  },
-</b:includable>
-    <b:includable id='postMetadataJSONPublisher'>
- &quot;publisher&quot;: {
-    &quot;@type&quot;: &quot;Organization&quot;,
-    &quot;name&quot;: &quot;Blogger&quot;,
-    &quot;logo&quot;: {
-      &quot;@type&quot;: &quot;ImageObject&quot;,
-      &quot;url&quot;: &quot;https://blogger.googleusercontent.com/img/b/U2hvZWJveA/AVvXsEgfMvYAhAbdHksiBA24JKmb2Tav6K0GviwztID3Cq4VpV96HaJfy0viIu8z1SSw_G9n5FQHZWSRao61M3e58ImahqBtr7LiOUS6m_w59IvDYwjmMcbq3fKW4JSbacqkbxTo8B90dWp0Cese92xfLMPe_tg11g/h60/&quot;,
-      &quot;width&quot;: 206,
-      &quot;height&quot;: 60
-    }
-  },
-</b:includable>
-    <b:includable id='postPagination'>
-      <div class='blog-pager container' id='blog-pager'>
-        <b:include cond='data:newerPageUrl' name='previousPageLink'/>
-        <b:include cond='data:view.url != data:blog.homepageUrl' name='homePageLink'/>
-        <b:include cond='data:olderPageUrl' name='nextPageLink'/>
-      </div>
-    </b:includable>
-    <b:includable id='postReactions'>
-  <!-- Reaction feature no longer available. The includable is retained for backwards-compatibility. -->
-</b:includable>
-    <b:includable id='postShareButtons'>
-  <div class='byline post-share-buttons goog-inline-block'>
-    <b:with value='data:sharingId ?: ((data:widget.instanceId ?: &quot;sharing&quot;) + &quot;-&quot; + (data:regionName ?: &quot;byline&quot;) + &quot;-&quot; + data:post.id)' var='sharingId'>
-      <!-- Note: 'sharingButtons' includable is from the default Sharing widget markup. -->
-      <b:include data='{                                                sharingId: data:sharingId,                                                originalUrl: data:post.url,                                                platforms: data:this.sharing.platforms,                                                shareUrl: data:post.shareUrl,                                                shareTitle: data:post.title,                                              }' name='sharingButtons'/>
-    </b:with>
-  </div>
-</b:includable>
-    <b:includable id='postTimestamp'>
-  <span class='byline post-timestamp'>
-    <data:byline.label/>
-    <b:if cond='data:post.url'>
-      <meta expr:content='data:post.url.canonical'/>
-      <a class='timestamp-link' expr:href='data:post.url' rel='bookmark' title='permanent link'>
-        <time class='published' expr:datetime='data:post.date.iso8601' expr:title='data:post.date.iso8601'>
-          <data:post.date/>
-        </time>
-      </a>
-    </b:if>
-  </span>
-</b:includable>
-    <b:includable id='postTitle' var='post'>
-  <a expr:name='data:post.id'/>
-  <b:if cond='data:post.title != &quot;&quot;'>
-    <h3 class='post-title entry-title'>
-      <b:if cond='data:post.link or (data:post.url and data:view.url != data:post.url)'>
-        <a expr:href='data:post.link ?: data:post.url'><data:post.title/></a>
-      <b:else/>
-        <data:post.title/>
-      </b:if>
-    </h3>
-  </b:if>
-</b:includable>
-    <b:includable id='previousPageLink'>
-      <a class='blog-pager-newer-link' expr:href='data:newerPageUrl' expr:id='data:widget.instanceId + &quot;_blog-pager-newer-link&quot;' expr:title='data:messages.newerPosts'>
-        <data:messages.newerPosts/>
-      </a>
-    </b:includable>
-    <b:includable id='sharingButton'>
-  <span expr:aria-label='data:platform.shareMessage' expr:class='&quot;sharing-platform-button sharing-element-&quot; + data:platform.key' expr:data-href='data:shareUrl + &quot;&amp;target=&quot; + data:platform.target' expr:data-url='data:originalUrl' expr:title='data:platform.shareMessage' role='menuitem' tabindex='-1'>
-    <b:include name='sharingPlatformIcon'/>
-    <span class='platform-sharing-text'><data:platform.name/></span>
-  </span>
-</b:includable>
-    <b:includable id='sharingButtonContent'>
-  <div class='flat-icon-button ripple'>
-    <b:include name='shareIcon'/>
-  </div>
-</b:includable>
-    <b:includable id='sharingButtons'>
-  <div class='sharing' expr:aria-owns='&quot;sharing-popup-&quot; + data:sharingId' expr:data-title='data:shareTitle'>
-    <button class='sharing-button touch-icon-button' expr:aria-controls='&quot;sharing-popup-&quot; + data:sharingId' expr:aria-label='data:messages.share.escaped' expr:id='&quot;sharing-button-&quot; + data:sharingId' role='button'>
-      <b:include name='sharingButtonContent'/>
-    </button>
-    <b:include name='sharingButtonsMenu'/>
-  </div>
-</b:includable>
-    <b:includable id='sharingButtonsMenu'>
-  <div class='share-buttons-container'>
-    <ul aria-hidden='true' class='share-buttons hidden' expr:aria-label='data:messages.share.escaped' expr:id='&quot;sharing-popup-&quot; + data:sharingId' role='menu'>
-      <b:loop values='(data:platforms ?: data:blog.sharing.platforms) filter (p =&gt; p.key not in {&quot;blogThis&quot;})' var='platform'>
-        <li>
-          <b:include name='sharingButton'/>
-        </li>
-      </b:loop>
-      <li aria-hidden='true' class='hidden'>
-        <b:include name='otherSharingButton'/>
-      </li>
-    </ul>
-  </div>
-</b:includable>
-    <b:includable id='sharingPlatformIcon'>
-  <b:include data='{ iconClass: (&quot;touch-icon sharing-&quot; + data:platform.key) }' expr:name='data:platform.key + &quot;Icon&quot;'/>
-</b:includable>
-    <b:includable id='threadedCommentForm' var='post'>
-      <b:include data='post' name='commentForm'/>
-    </b:includable>
-    <b:includable id='threadedCommentJs' var='post'>
-      <script async='async' expr:src='data:post.commentSrc' type='text/javascript'/>
-      <b:template-script inline='true' name='threaded_comments'/>
-      <script type='text/javascript'>//<![CDATA[blogger.widgets.blog.initThreadedComments(]]><data:post.commentJso/><![CDATA[,]]><data:post.commentMsgs/><![CDATA[,]]><data:post.commentConfig/><![CDATA[);//]]></script>
-    </b:includable>
-    <b:includable id='threadedComments' var='post'>
-      <section class='comments threaded' expr:data-embed='data:post.embedCommentForm' expr:data-num-comments='data:post.numberOfComments' id='comments'>
-        <a name='comments'/>
-        <b:include name='commentsTitle'/>
-        <div class='comments-content'>
-          <b:if cond='data:post.embedCommentForm'><b:include data='post' name='threadedCommentJs'/></b:if>
-          <div id='comment-holder'><data:post.commentHtml/></div>
-        </div>
-        <div class='comment-footer'>
-          <b:if cond='data:post.allowNewComments'>
-            <b:include data='post' name='threadedCommentForm'/>
-          <b:else/>
-            <data:post.noNewCommentsText/>
-          </b:if>
-        </div>
-      </section>
-    </b:includable>
-    <b:includable id='tooltipCss'>
-  <style>
+                <!-- Show ad outside post container (between posts) for feed pages. -->
+                <b:include cond='data:view.isMultipleItems and data:post.includeAd' data='post'
+                  name='inlineAd' />
+              </b:includable>
+              <b:includable id='postCommentsLink'>
+                <b:if cond='data:view.isMultipleItems'>
+                  <span class='byline post-comment-link container'>
+                    <b:include cond='data:post.commentSource != 1' name='commentsLink' />
+                  </span>
+                </b:if>
+              </b:includable>
+              <b:includable id='postFooter' var='post'>
+                <div class='post-footer'>
+                  <b:include name='footerBylines' />
+                  <b:include data='post' name='postFooterAuthorProfile' />
+                </div>
+              </b:includable>
+              <b:includable id='postFooterAuthorProfile' var='post'>
+                <b:if cond='data:post.author.aboutMe and data:view.isPost'>
+                  <div class='author-profile'>
+                    <b:if cond='data:post.author.authorPhoto.url'>
+                      <img class='author-image' expr:src='data:post.author.authorPhoto.url'
+                        width='50px' />
+                      <div class='author-about'>
+                        <b:include data='post' name='aboutPostAuthor' />
+                      </div>
+                      <b:else />
+                      <b:include data='post' name='aboutPostAuthor' />
+                    </b:if>
+                  </div>
+                </b:if>
+              </b:includable>
+              <b:includable id='postHeader' var='post'>
+                <b:include name='headerByline' />
+              </b:includable>
+              <b:includable id='postJumpLink' var='post'>
+                <div class='jump-link flat-button'>
+                  <a expr:href='data:post.url fragment &quot;more&quot;'
+                    expr:title='data:post.title'>
+                    <b:eval expr='data:blog.jumpLinkMessage' />
+                  </a>
+                </div>
+              </b:includable>
+              <b:includable id='postLabels'>
+                <span class='byline post-labels'>
+                  <span class='byline-label'>
+                    <data:byline.label />
+                  </span>
+                  <b:loop index='i' values='data:post.labels' var='label'>
+                    <a expr:href='data:label.url' rel='tag'>
+                      <data:label.name />
+                    </a>
+                  </b:loop>
+                </span>
+              </b:includable>
+              <b:includable id='postLocation'>
+                <span class='byline post-location'>
+                  <data:byline.label />
+                  <a expr:href='data:post.location.mapsUrl' target='_blank'>
+                    <data:post.location.name />
+                  </a>
+                </span>
+              </b:includable>
+              <b:includable id='postMeta' var='post'>
+                <b:include data='post' name='postMetadataJSON' />
+              </b:includable>
+              <b:includable id='postMetadataJSONImage'> &quot;image&quot;: { &quot;@type&quot;:
+                &quot;ImageObject&quot;, <b:if cond='data:post.featuredImage.isResizable'>
+                &quot;url&quot;: &quot;<b:eval
+                    expr='resizeImage(data:post.featuredImage, 1200, &quot;1200:630&quot;)' />&quot;,
+                &quot;height&quot;: 630, &quot;width&quot;: 1200 <b:else /> &quot;url&quot;:
+                &quot;https://blogger.googleusercontent.com/img/b/U2hvZWJveA/AVvXsEgfMvYAhAbdHksiBA24JKmb2Tav6K0GviwztID3Cq4VpV96HaJfy0viIu8z1SSw_G9n5FQHZWSRao61M3e58ImahqBtr7LiOUS6m_w59IvDYwjmMcbq3fKW4JSbacqkbxTo8B90dWp0Cese92xfLMPe_tg11g/w1200/&quot;,
+                &quot;height&quot;: 348, &quot;width&quot;: 1200 </b:if> }, </b:includable>
+              <b:includable id='postMetadataJSONPublisher'>
+                &quot;publisher&quot;: {
+                &quot;@type&quot;: &quot;Organization&quot;,
+                &quot;name&quot;: &quot;Blogger&quot;,
+                &quot;logo&quot;: {
+                &quot;@type&quot;: &quot;ImageObject&quot;,
+                &quot;url&quot;:
+                &quot;https://blogger.googleusercontent.com/img/b/U2hvZWJveA/AVvXsEgfMvYAhAbdHksiBA24JKmb2Tav6K0GviwztID3Cq4VpV96HaJfy0viIu8z1SSw_G9n5FQHZWSRao61M3e58ImahqBtr7LiOUS6m_w59IvDYwjmMcbq3fKW4JSbacqkbxTo8B90dWp0Cese92xfLMPe_tg11g/h60/&quot;,
+                &quot;width&quot;: 206,
+                &quot;height&quot;: 60
+                }
+                },
+              </b:includable>
+              <b:includable id='postPagination'>
+                <div class='blog-pager container' id='blog-pager'>
+                  <b:include cond='data:newerPageUrl' name='previousPageLink' />
+                  <b:include cond='data:view.url != data:blog.homepageUrl' name='homePageLink' />
+                  <b:include cond='data:olderPageUrl' name='nextPageLink' />
+                </div>
+              </b:includable>
+              <b:includable id='postReactions'>
+                <!-- Reaction feature no longer available. The includable is retained for
+                backwards-compatibility. -->
+              </b:includable>
+              <b:includable id='postShareButtons'>
+                <div class='byline post-share-buttons goog-inline-block'>
+                  <b:with
+                    value='data:sharingId ?: ((data:widget.instanceId ?: &quot;sharing&quot;) + &quot;-&quot; + (data:regionName ?: &quot;byline&quot;) + &quot;-&quot; + data:post.id)'
+                    var='sharingId'>
+                    <!-- Note: 'sharingButtons' includable is from the default Sharing widget
+                    markup. -->
+                    <b:include
+                      data='{                                                sharingId: data:sharingId,                                                originalUrl: data:post.url,                                                platforms: data:this.sharing.platforms,                                                shareUrl: data:post.shareUrl,                                                shareTitle: data:post.title,                                              }'
+                      name='sharingButtons' />
+                  </b:with>
+                </div>
+              </b:includable>
+              <b:includable id='postTimestamp'>
+                <span class='byline post-timestamp'>
+                  <data:byline.label />
+                  <b:if cond='data:post.url'>
+                    <meta expr:content='data:post.url.canonical' />
+                    <a class='timestamp-link' expr:href='data:post.url' rel='bookmark'
+                      title='permanent link'>
+                      <time class='published' expr:datetime='data:post.date.iso8601'
+                        expr:title='data:post.date.iso8601'>
+                        <data:post.date />
+                      </time>
+                    </a>
+                  </b:if>
+                </span>
+              </b:includable>
+              <b:includable id='postTitle' var='post'>
+                <a expr:name='data:post.id' />
+                <b:if cond='data:post.title != &quot;&quot;'>
+                  <h3 class='post-title entry-title'>
+                    <b:if
+                      cond='data:post.link or (data:post.url and data:view.url != data:post.url)'>
+                      <a expr:href='data:post.link ?: data:post.url'>
+                        <data:post.title />
+                      </a>
+                      <b:else />
+                      <data:post.title />
+                    </b:if>
+                  </h3>
+                </b:if>
+              </b:includable>
+              <b:includable id='previousPageLink'>
+                <a class='blog-pager-newer-link' expr:href='data:newerPageUrl'
+                  expr:id='data:widget.instanceId + &quot;_blog-pager-newer-link&quot;'
+                  expr:title='data:messages.newerPosts'>
+                  <data:messages.newerPosts />
+                </a>
+              </b:includable>
+              <b:includable id='sharingButton'>
+                <span expr:aria-label='data:platform.shareMessage'
+                  expr:class='&quot;sharing-platform-button sharing-element-&quot; + data:platform.key'
+                  expr:data-href='data:shareUrl + &quot;&amp;target=&quot; + data:platform.target'
+                  expr:data-url='data:originalUrl' expr:title='data:platform.shareMessage'
+                  role='menuitem' tabindex='-1'>
+                  <b:include name='sharingPlatformIcon' />
+                  <span class='platform-sharing-text'>
+                    <data:platform.name />
+                  </span>
+                </span>
+              </b:includable>
+              <b:includable id='sharingButtonContent'>
+                <div class='flat-icon-button ripple'>
+                  <b:include name='shareIcon' />
+                </div>
+              </b:includable>
+              <b:includable id='sharingButtons'>
+                <div class='sharing' expr:aria-owns='&quot;sharing-popup-&quot; + data:sharingId'
+                  expr:data-title='data:shareTitle'>
+                  <button class='sharing-button touch-icon-button'
+                    expr:aria-controls='&quot;sharing-popup-&quot; + data:sharingId'
+                    expr:aria-label='data:messages.share.escaped'
+                    expr:id='&quot;sharing-button-&quot; + data:sharingId' role='button'>
+                    <b:include name='sharingButtonContent' />
+                  </button>
+                  <b:include name='sharingButtonsMenu' />
+                </div>
+              </b:includable>
+              <b:includable id='sharingButtonsMenu'>
+                <div class='share-buttons-container'>
+                  <ul aria-hidden='true' class='share-buttons hidden'
+                    expr:aria-label='data:messages.share.escaped'
+                    expr:id='&quot;sharing-popup-&quot; + data:sharingId' role='menu'>
+                    <b:loop
+                      values='(data:platforms ?: data:blog.sharing.platforms) filter (p =&gt; p.key not in {&quot;blogThis&quot;})'
+                      var='platform'>
+                      <li>
+                        <b:include name='sharingButton' />
+                      </li>
+                    </b:loop>
+                    <li aria-hidden='true' class='hidden'>
+                      <b:include name='otherSharingButton' />
+                    </li>
+                  </ul>
+                </div>
+              </b:includable>
+              <b:includable id='sharingPlatformIcon'>
+                <b:include
+                  data='{ iconClass: (&quot;touch-icon sharing-&quot; + data:platform.key) }'
+                  expr:name='data:platform.key + &quot;Icon&quot;' />
+              </b:includable>
+              <b:includable id='threadedCommentForm' var='post'>
+                <b:include data='post' name='commentForm' />
+              </b:includable>
+              <b:includable id='threadedCommentJs' var='post'>
+                <script async='async' expr:src='data:post.commentSrc' type='text/javascript' />
+                <b:template-script inline='true' name='threaded_comments' />
+                <script type='text/javascript'>//<![CDATA[blogger.widgets.blog.initThreadedComments(]]><data:post.commentJso/><![CDATA[,]]><data:post.commentMsgs/><![CDATA[,]]><data:post.commentConfig/><![CDATA[);//]]></script>
+              </b:includable>
+              <b:includable id='threadedComments' var='post'>
+                <section class='comments threaded' expr:data-embed='data:post.embedCommentForm'
+                  expr:data-num-comments='data:post.numberOfComments' id='comments'>
+                  <a name='comments' />
+                  <b:include name='commentsTitle' />
+                  <div class='comments-content'>
+                    <b:if cond='data:post.embedCommentForm'>
+                      <b:include data='post' name='threadedCommentJs' />
+                    </b:if>
+                    <div id='comment-holder'>
+                      <data:post.commentHtml />
+                    </div>
+                  </div>
+                  <div class='comment-footer'>
+                    <b:if cond='data:post.allowNewComments'>
+                      <b:include data='post' name='threadedCommentForm' />
+                      <b:else />
+                      <data:post.noNewCommentsText />
+                    </b:if>
+                  </div>
+                </section>
+              </b:includable>
+              <b:includable id='tooltipCss'>
+                <style>
     .post-body a.b-tooltip-container {
       position: relative;
       display: inline-block;
@@ -1172,11 +1515,11 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
       }
     }
   </style>
-</b:includable>
-  </b:widget>
-  <b:widget id='HTML4' locked='false' title='' type='HTML' version='2' visible='true'>
-    <b:widget-settings>
-      <b:widget-setting name='content'><![CDATA[<div class="custom-share-bar" aria-label="Share this page">
+              </b:includable>
+            </b:widget>
+            <b:widget id='HTML4' locked='false' title='' type='HTML' version='2' visible='true'>
+              <b:widget-settings>
+                <b:widget-setting name='content'><![CDATA[<div class="custom-share-bar" aria-label="Share this page">
         <a class="share-btn facebook" id="share-fb" href="#" rel="noopener noreferrer" target="_blank" aria-label="Share on Facebook" title="Share on Facebook">
           <svg aria-hidden="true" viewbox="0 0 24 24"><path d="M22 12c0-5.52-4.48-10-10-10S2 6.48 2 12c0 4.84 3.44 8.87 8 9.8V15H8v-3h2V9.5C10 7.57 11.57 6 13.5 6H16v3h-2c-.55 0-1 .45-1 1v2h3v3h-3v6.8c4.56-.93 8-4.96 8-9.8z"/></path></svg>
         </a>
@@ -1193,223 +1536,269 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
           <svg aria-hidden="true" viewbox="0 0 24 24"><path d="M19 8H5c-1.66 0-3 1.34-3 3v6h4v4h12v-4h4v-6c0-1.66-1.34-3-3-3zm-3 11H8v-5h8v5zm3-7c-.55 0-1-.45-1-1s.45-1 1-1 1 .45 1 1-.45 1-1 1zm-1-9H6v4h12V3z"/></path></svg>
         </button>
       </div>]]></b:widget-setting>
-    </b:widget-settings>
-    <b:includable id='main'>
-      <div class='widget-content'><data:content/></div>
-    </b:includable>
-  </b:widget>
-</b:section>
-</main>
+              </b:widget-settings>
+              <b:includable id='main'>
+                <div class='widget-content'>
+                  <data:content />
+                </div>
+              </b:includable>
+            </b:widget>
+          </b:section>
+        </main>
 
-<!-- SIDEBAR -->
-<aside aria-label='Sidebar'>
-<b:section id='sidebar' name='Sidebar'>
-  <b:widget id='BlogSearch2' locked='false' title='Search This Blog' type='BlogSearch' version='2' visible='true'>
-    <b:includable id='main'>
-      <b:include name='widget-title'/>
-      <div class='widget-content' role='search'>
-        <form class='search-form' expr:action='data:blog.searchUrl'>
-          <b:attr cond='not data:view.isPreview' name='target' value='_top'/>
-          <b:include name='urlParamsAsFormInput'/>
-          <input autocomplete='off' class='search-input' expr:aria-label='data:messages.searchThisBlog' expr:placeholder='data:messages.searchThisBlog' expr:value='data:view.isSearch ? data:view.search.query.escaped : &quot;&quot;' name='q' type='search'/>
-          <input class='search-action btn' expr:value='data:messages.search.escaped' type='submit'/>
-        </form>
-      </div>
-    </b:includable>
-    <b:includable id='content'>
-  <div class='widget-content' role='search'>
-    <b:include name='searchForm'/>
-  </div>
-</b:includable>
-    <b:includable id='searchForm'>
-  <form expr:action='data:blog.searchUrl'>
-    <b:attr cond='not data:view.isPreview' name='target' value='_top'/>
-    <b:include name='urlParamsAsFormInput'/>
-    <div class='search-input'>
-      <input autocomplete='off' expr:aria-label='data:messages.searchThisBlog' expr:placeholder='data:messages.searchThisBlog' expr:value='data:view.isSearch ? data:view.search.query.escaped : &quot;&quot;' name='q'/>
-    </div>
-    <b:include name='searchSubmit'/>
-  </form>
-</b:includable>
-    <b:includable id='searchSubmit'>
-  <input class='search-action' expr:value='data:messages.search.escaped' type='submit'/>
-</b:includable>
-  </b:widget>
-  <b:widget id='PageList1' locked='false' title='Legal and Patient Tools' type='PageList' version='2' visible='true'>
-    <b:widget-settings>
-      <b:widget-setting name='pageListJson'><![CDATA[{"6901203912753423126":{"href":"https://www.aginghealth.website/p/senior-emergency-preparednss-checklist.html","position":16,"title":"Senior Emergency Preparedness Checklist"},"7145626932556316323":{"href":"https://www.aginghealth.website/p/patient-tools.html","position":10,"title":"Patient Tools"},"6004781506424110956":{"href":"https://www.aginghealth.website/p/weekly-osteoarthritis-progress-summary.html","position":15,"title":"Weekly Osteoarthritis Progress Summary"},"7507680554962572533":{"href":"https://www.aginghealth.website/p/about-researcher.html","position":1,"title":"About Page Author"},"2860412627677452660":{"href":"https://www.aginghealth.website/p/dmca.html","position":6,"title":"DMCA Policy"},"615234872101967520":{"href":"https://www.aginghealth.website/p/the-clinical-pain-journal.html","position":2,"title":"Clinical Pain Journal"},"6651872660926300658":{"href":"https://www.aginghealth.website/p/the-daily-glucose-medication-tracker.html","position":5,"title":"Daily Glucose and Medication Tracker"},"7440333499426914762":{"href":"https://www.aginghealth.website/p/terms-of-service.html","position":14,"title":"Terms and Conditions"},"5195231642995671933":{"href":"https://www.aginghealth.website/p/glossary_36.html","position":9,"title":"Medical Glossary"},"4644246202302142023":{"href":"https://www.aginghealth.website/p/sitemap2.html","position":11,"title":"Sitemap"},"7779321804371578614":{"href":"https://www.aginghealth.website/p/smoking-cessation-checklist.html","position":12,"title":"Smoking Cessation Checklist"},"9092283828022783253":{"href":"https://www.aginghealth.website/p/editorial-policy.html","position":7,"title":"Editorial Policy"},"link0":{"href":"https://www.aginghealth.website/","position":0,"title":"Home"},"3208250209368707893":{"href":"https://www.aginghealth.website/p/cognitive-decline-warning-signs.html","position":3,"title":"Cognitive Decline Warning Signs"},"4130640329235260353":{"href":"https://www.aginghealth.website/p/daily-mobility-log-exercise-tracker.html","position":4,"title":"Daily Mobility Log & Exercise Tracker"},"4954402508824959445":{"href":"https://www.aginghealth.website/p/medical-disclaimer.html","position":8,"title":"Medical Disclaimer"},"5509888026509405074":{"href":"https://www.aginghealth.website/p/privacy-policy.html","position":13,"title":"Privacy Policy"}}]]></b:widget-setting>
-      <b:widget-setting name='homeTitle'>Home</b:widget-setting>
-    </b:widget-settings>
-    <b:includable id='main'>
-      <b:include name='widget-title'/>
-      <div class='widget-content'>
-        <ul>
-          <b:loop values='data:links' var='link'>
-            <li>
-              <b:class cond='data:link.isCurrentPage' name='selected'/>
-              <a expr:href='data:link.href'><data:link.title/></a>
-            </li>
-          </b:loop>
-        </ul>
-      </div>
-    </b:includable>
-    <b:includable id='content'>
-  <div class='widget-content'>
-    <b:include name='pageList'/>
-  </div>
-</b:includable>
-    <b:includable id='overflowButton'>
-  <b:include name='verticalMoreIcon'/>
-</b:includable>
-    <b:includable id='overflowablePageList'>
-  <div class='overflowable-container'>
-    <div class='overflowable-contents'>
-      <div class='container'>
-        <b:with value='true' var='overflow'>
-        <b:with value='&quot;tabs&quot;' var='pageListClass'>
-          <b:include name='pageList'/>
-        </b:with>
-        </b:with>
-      </div>
-    </div>
-    <div class='overflow-button hidden'>
-      <b:include name='overflowButton'/>
-    </div>
-  </div>
-</b:includable>
-    <b:includable id='pageLink'>
-  <li>
-    <b:class cond='data:overflow' name='overflowable-item'/>
-    <b:class cond='data:link.isCurrentPage' name='selected'/>
+        <!-- SIDEBAR -->
+        <aside aria-label='Sidebar'>
+          <b:section id='sidebar' name='Sidebar'>
+            <b:widget id='BlogSearch2' locked='false' title='Search This Blog' type='BlogSearch'
+              version='2' visible='true'>
+              <b:includable id='main'>
+                <b:include name='widget-title' />
+                <div class='widget-content' role='search'>
+                  <form class='search-form' expr:action='data:blog.searchUrl'>
+                    <b:attr cond='not data:view.isPreview' name='target' value='_top' />
+                    <b:include name='urlParamsAsFormInput' />
+                    <input autocomplete='off' class='search-input'
+                      expr:aria-label='data:messages.searchThisBlog'
+                      expr:placeholder='data:messages.searchThisBlog'
+                      expr:value='data:view.isSearch ? data:view.search.query.escaped : &quot;&quot;'
+                      name='q' type='search' />
+                    <input class='search-action btn' expr:value='data:messages.search.escaped'
+                      type='submit' />
+                  </form>
+                </div>
+              </b:includable>
+              <b:includable id='content'>
+                <div class='widget-content' role='search'>
+                  <b:include name='searchForm' />
+                </div>
+              </b:includable>
+              <b:includable id='searchForm'>
+                <form expr:action='data:blog.searchUrl'>
+                  <b:attr cond='not data:view.isPreview' name='target' value='_top' />
+                  <b:include name='urlParamsAsFormInput' />
+                  <div class='search-input'>
+                    <input autocomplete='off' expr:aria-label='data:messages.searchThisBlog'
+                      expr:placeholder='data:messages.searchThisBlog'
+                      expr:value='data:view.isSearch ? data:view.search.query.escaped : &quot;&quot;'
+                      name='q' />
+                  </div>
+                  <b:include name='searchSubmit' />
+                </form>
+              </b:includable>
+              <b:includable id='searchSubmit'>
+                <input class='search-action' expr:value='data:messages.search.escaped' type='submit' />
+              </b:includable>
+            </b:widget>
+            <b:widget id='PageList1' locked='false' title='Legal and Patient Tools' type='PageList'
+              version='2' visible='true'>
+              <b:widget-settings>
+                <b:widget-setting name='pageListJson'><![CDATA[{"6901203912753423126":{"href":"https://www.aginghealth.website/p/senior-emergency-preparednss-checklist.html","position":16,"title":"Senior Emergency Preparedness Checklist"},"7145626932556316323":{"href":"https://www.aginghealth.website/p/patient-tools.html","position":10,"title":"Patient Tools"},"6004781506424110956":{"href":"https://www.aginghealth.website/p/weekly-osteoarthritis-progress-summary.html","position":15,"title":"Weekly Osteoarthritis Progress Summary"},"7507680554962572533":{"href":"https://www.aginghealth.website/p/about-researcher.html","position":1,"title":"About Page Author"},"2860412627677452660":{"href":"https://www.aginghealth.website/p/dmca.html","position":6,"title":"DMCA Policy"},"615234872101967520":{"href":"https://www.aginghealth.website/p/the-clinical-pain-journal.html","position":2,"title":"Clinical Pain Journal"},"6651872660926300658":{"href":"https://www.aginghealth.website/p/the-daily-glucose-medication-tracker.html","position":5,"title":"Daily Glucose and Medication Tracker"},"7440333499426914762":{"href":"https://www.aginghealth.website/p/terms-of-service.html","position":14,"title":"Terms and Conditions"},"5195231642995671933":{"href":"https://www.aginghealth.website/p/glossary_36.html","position":9,"title":"Medical Glossary"},"4644246202302142023":{"href":"https://www.aginghealth.website/p/sitemap2.html","position":11,"title":"Sitemap"},"7779321804371578614":{"href":"https://www.aginghealth.website/p/smoking-cessation-checklist.html","position":12,"title":"Smoking Cessation Checklist"},"9092283828022783253":{"href":"https://www.aginghealth.website/p/editorial-policy.html","position":7,"title":"Editorial Policy"},"link0":{"href":"https://www.aginghealth.website/","position":0,"title":"Home"},"3208250209368707893":{"href":"https://www.aginghealth.website/p/cognitive-decline-warning-signs.html","position":3,"title":"Cognitive Decline Warning Signs"},"4130640329235260353":{"href":"https://www.aginghealth.website/p/daily-mobility-log-exercise-tracker.html","position":4,"title":"Daily Mobility Log & Exercise Tracker"},"4954402508824959445":{"href":"https://www.aginghealth.website/p/medical-disclaimer.html","position":8,"title":"Medical Disclaimer"},"5509888026509405074":{"href":"https://www.aginghealth.website/p/privacy-policy.html","position":13,"title":"Privacy Policy"}}]]></b:widget-setting>
+                <b:widget-setting name='homeTitle'>Home</b:widget-setting>
+              </b:widget-settings>
+              <b:includable id='main'>
+                <b:include name='widget-title' />
+                <div class='widget-content'>
+                  <ul>
+                    <b:loop values='data:links' var='link'>
+                      <li>
+                        <b:class cond='data:link.isCurrentPage' name='selected' />
+                        <a expr:href='data:link.href'>
+                          <data:link.title />
+                        </a>
+                      </li>
+                    </b:loop>
+                  </ul>
+                </div>
+              </b:includable>
+              <b:includable id='content'>
+                <div class='widget-content'>
+                  <b:include name='pageList' />
+                </div>
+              </b:includable>
+              <b:includable id='overflowButton'>
+                <b:include name='verticalMoreIcon' />
+              </b:includable>
+              <b:includable id='overflowablePageList'>
+                <div class='overflowable-container'>
+                  <div class='overflowable-contents'>
+                    <div class='container'>
+                      <b:with value='true' var='overflow'>
+                        <b:with value='&quot;tabs&quot;' var='pageListClass'>
+                          <b:include name='pageList' />
+                        </b:with>
+                      </b:with>
+                    </div>
+                  </div>
+                  <div class='overflow-button hidden'>
+                    <b:include name='overflowButton' />
+                  </div>
+                </div>
+              </b:includable>
+              <b:includable id='pageLink'>
+                <li>
+                  <b:class cond='data:overflow' name='overflowable-item' />
+                  <b:class cond='data:link.isCurrentPage' name='selected' />
 
-    <a expr:href='data:link.href'><data:link.title/></a>
-  </li>
-</b:includable>
-    <b:includable id='pageList'>
-  <ul>
-    <b:class cond='data:pageListClass' expr:name='data:pageListClass'/>
-    <b:loop values='data:links' var='link'>
-      <b:include name='pageLink'/>
-    </b:loop>
-  </ul>
-</b:includable>
-  </b:widget>
-  <b:widget id='Label1' locked='false' title='Categories' type='Label' version='2' visible='true'>
-    <b:widget-settings>
-      <b:widget-setting name='sorting'>ALPHA</b:widget-setting>
-      <b:widget-setting name='display'>LIST</b:widget-setting>
-      <b:widget-setting name='selectedLabelsList'>Bacteria,Bone Health,Cancer,Clinical Research,Cognitive Health,Community,Enviroment,Eye Health,Fitness,Functional Fitness,Genetics,Gut Health,HRV,Health Literacy,Healthspan,Hearing Loss,Heart Health,Immune Health,Infections,Inflammaging,Inflammation,Kidney,Liver Health,Longevity,Lungs,Medicare,Mental Health,Metabolic Health,Neurological,Nutrition,Obesity,Pain,Patient Advocacy,Prevention,Psoriasis,RNA,Sarcopenia,Senior Longevity,Sepsis,Sleep,Stress,Wisdom</b:widget-setting>
-      <b:widget-setting name='showType'>USER_SELECTED</b:widget-setting>
-      <b:widget-setting name='showFreqNumbers'>false</b:widget-setting>
-    </b:widget-settings>
-    <b:includable id='main'>
-      <b:if cond='data:title'><h2><data:title/></h2></b:if>
-      <div class='widget-content'>
-        <select aria-label='Select a Category' class='dd-focus' onchange='if(this.value)location=this.value;'>
-          <option value=''>Select a Category</option>
-          <b:loop values='data:labels' var='label'>
-            <option expr:value='data:label.url'><data:label.name/></option>
-          </b:loop>
-        </select>
-      </div>
-    </b:includable>
-    <b:includable id='cloud'>
-  <b:loop values='data:labels' var='label'>
-    <span class='label-size'>
-      <b:class expr:name='&quot;label-size-&quot; + data:label.cssSize'/>
-      <a class='label-name' expr:href='data:label.url'>
-        <data:label.name/>
-        <b:if cond='data:this.showFreqNumbers'>
-          <span class='label-count'><data:label.count/></span>
-        </b:if>
-      </a>
-    </span>
-  </b:loop>
-</b:includable>
-    <b:includable id='content'>
-  <div class='widget-content'>
-    <b:class expr:name='data:this.display + &quot;-label-widget-content&quot;'/>
-    <b:include cond='data:this.display == &quot;list&quot;' name='list'/>
-    <b:include cond='data:this.display == &quot;cloud&quot;' name='cloud'/>
-  </div>
-</b:includable>
-    <b:includable id='list'>
-  <ul>
-    <b:loop values='data:labels' var='label'>
-      <li>
-        <a class='label-name' expr:href='data:label.url'>
-          <data:label.name/>
-          <b:if cond='data:this.showFreqNumbers'>
-            <span class='label-count'><data:label.count/></span>
-          </b:if>
-        </a>
-      </li>
-    </b:loop>
-  </ul>
-</b:includable>
-  </b:widget>
-  <b:widget id='HTML3' locked='false' title='The Latest Articles' type='HTML' version='2' visible='true'>
-    <b:widget-settings>
-      <b:widget-setting name='content'><![CDATA[<ul id="recent-posts-list" style="list-style: none; margin: 0; padding: 0;"></ul>]]></b:widget-setting>
-    </b:widget-settings>
-    <b:includable id='main'>
-      <b:include name='widget-title'/>
-      <div class='widget-content'><data:content/></div>
-    </b:includable>
-  </b:widget>
-  <b:widget id='HTML5' locked='false' title='Medical Disclaimer' type='HTML' version='2' visible='true'>
-    <b:widget-settings>
-      <b:widget-setting name='content'><![CDATA[<div class="author-disclaimer-box">
+                  <a expr:href='data:link.href'>
+                    <data:link.title />
+                  </a>
+                </li>
+              </b:includable>
+              <b:includable id='pageList'>
+                <ul>
+                  <b:class cond='data:pageListClass' expr:name='data:pageListClass' />
+                  <b:loop values='data:links' var='link'>
+                    <b:include name='pageLink' />
+                  </b:loop>
+                </ul>
+              </b:includable>
+            </b:widget>
+            <b:widget id='Label1' locked='false' title='Categories' type='Label' version='2'
+              visible='true'>
+              <b:widget-settings>
+                <b:widget-setting name='sorting'>ALPHA</b:widget-setting>
+                <b:widget-setting name='display'>LIST</b:widget-setting>
+                <b:widget-setting name='selectedLabelsList'>Bacteria,Bone Health,Cancer,Clinical
+                  Research,Cognitive Health,Community,Enviroment,Eye Health,Fitness,Functional
+                  Fitness,Genetics,Gut Health,HRV,Health Literacy,Healthspan,Hearing Loss,Heart
+                  Health,Immune Health,Infections,Inflammaging,Inflammation,Kidney,Liver
+                  Health,Longevity,Lungs,Medicare,Mental Health,Metabolic
+                  Health,Neurological,Nutrition,Obesity,Pain,Patient
+                  Advocacy,Prevention,Psoriasis,RNA,Sarcopenia,Senior
+                  Longevity,Sepsis,Sleep,Stress,Wisdom</b:widget-setting>
+                <b:widget-setting name='showType'>USER_SELECTED</b:widget-setting>
+                <b:widget-setting name='showFreqNumbers'>false</b:widget-setting>
+              </b:widget-settings>
+              <b:includable id='main'>
+                <b:if cond='data:title'>
+                  <h2>
+                    <data:title />
+                  </h2>
+                </b:if>
+                <div class='widget-content'>
+                  <select aria-label='Select a Category' class='dd-focus'
+                    onchange='if(this.value)location=this.value;'>
+                    <option value=''>Select a Category</option>
+                    <b:loop values='data:labels' var='label'>
+                      <option expr:value='data:label.url'>
+                        <data:label.name />
+                      </option>
+                    </b:loop>
+                  </select>
+                </div>
+              </b:includable>
+              <b:includable id='cloud'>
+                <b:loop values='data:labels' var='label'>
+                  <span class='label-size'>
+                    <b:class expr:name='&quot;label-size-&quot; + data:label.cssSize' />
+                    <a class='label-name' expr:href='data:label.url'>
+                      <data:label.name />
+                      <b:if cond='data:this.showFreqNumbers'>
+                        <span class='label-count'>
+                          <data:label.count />
+                        </span>
+                      </b:if>
+                    </a>
+                  </span>
+                </b:loop>
+              </b:includable>
+              <b:includable id='content'>
+                <div class='widget-content'>
+                  <b:class expr:name='data:this.display + &quot;-label-widget-content&quot;' />
+                  <b:include cond='data:this.display == &quot;list&quot;' name='list' />
+                  <b:include cond='data:this.display == &quot;cloud&quot;' name='cloud' />
+                </div>
+              </b:includable>
+              <b:includable id='list'>
+                <ul>
+                  <b:loop values='data:labels' var='label'>
+                    <li>
+                      <a class='label-name' expr:href='data:label.url'>
+                        <data:label.name />
+                        <b:if cond='data:this.showFreqNumbers'>
+                          <span class='label-count'>
+                            <data:label.count />
+                          </span>
+                        </b:if>
+                      </a>
+                    </li>
+                  </b:loop>
+                </ul>
+              </b:includable>
+            </b:widget>
+            <b:widget id='HTML3' locked='false' title='The Latest Articles' type='HTML' version='2'
+              visible='true'>
+              <b:widget-settings>
+                <b:widget-setting name='content'><![CDATA[<ul id="recent-posts-list" style="list-style: none; margin: 0; padding: 0;"></ul>]]></b:widget-setting>
+              </b:widget-settings>
+              <b:includable id='main'>
+                <b:include name='widget-title' />
+                <div class='widget-content'>
+                  <data:content />
+                </div>
+              </b:includable>
+            </b:widget>
+            <b:widget id='HTML5' locked='false' title='Medical Disclaimer' type='HTML' version='2'
+              visible='true'>
+              <b:widget-settings>
+                <b:widget-setting name='content'><![CDATA[<div class="author-disclaimer-box">
   <h3>Medical Disclaimer</h3>
   <p style="font-size:0.85rem;"><strong>Last Updated: January 2026</strong></p>
   <p><strong>No Medical Advice:</strong> The information on <strong>Aging Health</strong> (including text, graphics, and images) is for educational and informational purposes only. It is not intended to be a substitute for professional medical advice, diagnosis, or treatment.</p>
   <p><strong>Consult Your Physician:</strong> Always seek the advice of your physician or other qualified health provider with any questions you may have regarding a medical condition or biomarker result.</p>
   <p><strong>Biomarker Interpretation:</strong> Biomarker data and "optimal ranges" discussed on this site are based on current longevity research and clinical synthesis. Biological individuality means that "optimal" varies by person.</p>
 </div>]]></b:widget-setting>
-    </b:widget-settings>
-    <b:includable id='main'>
-      <b:include name='widget-title'/>
-      <div class='widget-content'><data:content/></div>
-    </b:includable>
-  </b:widget>
-</b:section>
-</aside>
-</div>
-</div>
-
-<footer class='site-footer'>
-  <p><strong>Aging Health</strong> &#8212; Evidence-based health education for seniors.</p>
-  <nav aria-label='Footer Navigation' class='footer-links'>
-    <a href='/p/about-researcher.html'>About</a>
-    <a href='/p/contact-us.html'>Contact</a>
-    <a href='/p/privacy-policy.html'>Privacy Policy</a>
-    <a href='/p/medical-disclaimer.html'>Disclaimer</a>
-    <a href='/p/editorial-policy.html'>Editorial Policy</a>
-  </nav>
-  <p>&#169; 2026 Aging Health. All rights reserved. Template design by Tommy T. Douglas</p>
-</footer>
-
-<!-- Back to Top Button -->
-<button aria-label='Back to top' class='rocket-btn' id='back-to-top' title='Back to top' type='button'>
-  <svg aria-hidden='true' class='rocket-icon' height='22' viewBox='0 0 24 24' width='22' xmlns='http://www.w3.org/2000/svg'>
-    <path d='M12 2c3 2 5 6 5 10s-2 8-5 10c-3-2-5-6-5-10s2-8 5-10zm0 4l-1 3h2l-1-3zm0 6a2 2 0 110 4 2 2 0 010-4z'/>
-  </svg>
-</button>
-
-<!-- Cookie Consent Banner -->
-<div aria-label='Cookie Consent' aria-live='polite' class='cookie-banner' id='cookie-banner' role='dialog'>
-  <div class='cookie-content'>
-    <p>
-      <strong>Cookie Notice:</strong> We use essential local storage to remember your preference (such as Dark Mode) and privacy-friendly analytics upon consent. We do not track personal health data. Read our <a href='/p/privacy-policy.html'>Privacy Policy</a>.
-    </p>
-    <div class='cookie-actions'>
-      <button class='cookie-btn' id='accept-cookies' type='button'>Accept</button>
+              </b:widget-settings>
+              <b:includable id='main'>
+                <b:include name='widget-title' />
+                <div class='widget-content'>
+                  <data:content />
+                </div>
+              </b:includable>
+            </b:widget>
+          </b:section>
+        </aside>
+      </div>
     </div>
-  </div>
-</div>
 
-<!-- Consolidated Core UI, Feeds, Theme & Consent-Gated Clarity Script -->
-<script type='text/javascript'>
+    <footer class='site-footer'>
+      <p><strong>Aging Health</strong> &#8212; Evidence-based health education for seniors.</p>
+      <nav aria-label='Footer Navigation' class='footer-links'>
+        <a href='/p/about-researcher.html'>About</a>
+        <a href='/p/contact-us.html'>Contact</a>
+        <a href='/p/privacy-policy.html'>Privacy Policy</a>
+        <a href='/p/medical-disclaimer.html'>Disclaimer</a>
+        <a href='/p/editorial-policy.html'>Editorial Policy</a>
+      </nav>
+      <p>&#169; 2026 Aging Health. All rights reserved. Template design by Tommy T. Douglas</p>
+    </footer>
+
+    <!-- Back to Top Button -->
+    <button aria-label='Back to top' class='rocket-btn' id='back-to-top' title='Back to top'
+      type='button'>
+      <svg aria-hidden='true' class='rocket-icon' height='22' viewBox='0 0 24 24' width='22'
+        xmlns='http://www.w3.org/2000/svg'>
+        <path
+          d='M12 2c3 2 5 6 5 10s-2 8-5 10c-3-2-5-6-5-10s2-8 5-10zm0 4l-1 3h2l-1-3zm0 6a2 2 0 110 4 2 2 0 010-4z' />
+      </svg>
+    </button>
+
+    <!-- Cookie Consent Banner -->
+    <div aria-label='Cookie Consent' aria-live='polite' class='cookie-banner' id='cookie-banner'
+      role='dialog'>
+      <div class='cookie-content'>
+        <p>
+          <strong>Cookie Notice:</strong> We use essential local storage to remember your preference
+          (such as Dark Mode) and privacy-friendly analytics upon consent. We do not track personal
+          health data. Read our <a href='/p/privacy-policy.html'>Privacy Policy</a>. </p>
+        <div class='cookie-actions'>
+          <button class='cookie-btn' id='accept-cookies' type='button'>Accept</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Consolidated Core UI, Feeds, Theme & Consent-Gated Clarity Script -->
+    <script type='text/javascript'>
 //<![CDATA[
 (function() {
   "use strict";
@@ -1590,10 +1979,10 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
   });
 })();
 //]]>
-</script>
+    </script>
 
-<!-- Glossary Auto-Linker (Unified to /p/glossary_36.html) -->
-<script type='text/javascript'>
+    <!-- Glossary Auto-Linker (Unified to /p/glossary_36.html) -->
+    <script type='text/javascript'>
 //<![CDATA[
 (function () {
   "use strict";
@@ -1695,6 +2084,11 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
   else linkGlossary();
 })();
 //]]>
-</script>
-</body>
+    </script><!-- Google Tag Manager (noscript) -->
+    <noscript>
+      <iframe height='0' src='https://www.googletagmanager.com/ns.html?id=GTM-XXXXXXX'
+        style='display:none;visibility:hidden' width='0'></iframe>
+    </noscript>
+    <!-- End Google Tag Manager (noscript) -->
+  </body>
 </html>
