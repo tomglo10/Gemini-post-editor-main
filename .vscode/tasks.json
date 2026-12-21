@@ -199,25 +199,6 @@
       "problemMatcher": []
     },
     {
-      "label": "Ping IndexNow (Live URL)",
-      "type": "process",
-      "command": "powershell",
-      "args": [
-        "-NoProfile",
-        "-ExecutionPolicy",
-        "Bypass",
-        "-File",
-        "${workspaceFolder}/scripts/ping-indexnow.ps1",
-        "-Url",
-        "${input:livePostUrl}"
-      ],
-      "presentation": {
-        "reveal": "always",
-        "panel": "shared"
-      },
-      "problemMatcher": []
-    },
-    {
       "label": "Auto-Ping Recent Blogger Posts (Bing)",
       "type": "process",
       "command": "powershell",
@@ -229,8 +210,6 @@
         "${workspaceFolder}/scripts/ping-recent-posts.ps1",
         "-SiteUrl",
         "https://www.aginghealth.website",
-        "-Mode",
-        "Bing",
         "-HoursBack",
         "24"
       ],
@@ -256,8 +235,6 @@
         "${workspaceFolder}/scripts/ping-recent-posts.ps1",
         "-SiteUrl",
         "https://www.aginghealth.website",
-        "-Mode",
-        "Bing",
         "-HoursBack",
         "72",
         "-DryRun"
@@ -390,11 +367,6 @@
         }
       ],
       "default": ""
-    },
-    {
-      "id": "livePostUrl",
-      "type": "promptString",
-      "description": "Paste the live published URL to ping IndexNow"
     }
   ]
 }
