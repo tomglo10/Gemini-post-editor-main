@@ -1,0 +1,23 @@
+# Aging Health
+
+> Plain-language, evidence-based health and longevity guides for adults 55+, caregivers, and patient advocates, authored by Tommy T. Douglas.
+
+Aging Health is published by Tommy T. Douglas—an independent amateur health and medical researcher, patient advocate, and publisher—and translates peer-reviewed medical research (citing sources such as NIH and PubMed) into accessible Grade 7–9 articles focused on healthy aging, preventive care, and understanding clinical terms. Content is educational only and does not replace individualized medical advice. The publication carries no display advertisements, affiliate links, or sponsored medical recommendations.
+
+## Key Pillar Guides
+
+- [How Diet, Sleep, and Exercise Affect Immunity](https://www.aginghealth.website/2026/12/how-diet-sleep-exercise-affect-immunity.html): Practical overview of everyday lifestyle factors that support immune function as we age.
+- [Genomics and Precision Medicine for Adults 55+](https://www.aginghealth.website/2026/12/genomics-precision-medicine-adults-55-plus.html): Plain-language guide to how genetic insights and precision medicine apply to older adults.
+
+## Medical Glossary
+
+- [Aging Health A–Z Medical Glossary](https://www.aginghealth.website/p/glossary_36.html): Searchable glossary explaining aging science, longevity, and clinical terminology in plain English.
+
+## Editorial Transparency
+
+- [Aging Health Homepage](https://www.aginghealth.website/): Main publication hub, latest guides, and site navigation for author transparency, editorial standards, and medical disclaimer details.
+
+## Optional
+
+- [Aging Health Feed (Atom/RSS)](https://www.aginghealth.website/feeds/posts/default): Machine-readable feed of published articles.
+
