@@ -1,0 +1,6 @@
+{
+  "xml.validation.enabled": false,
+  "xml.validation.noGrammar": "ignore",
+  "xml.validation.schema.enabled": "never",
+  "xml.validation.namespaces.enabled": "never"
+}
