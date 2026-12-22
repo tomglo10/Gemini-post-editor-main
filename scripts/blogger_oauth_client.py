@@ -15,7 +15,8 @@ LOCAL_PORT = 8080
 REDIRECT_URI = f"http://localhost:{LOCAL_PORT}/"
 
 
-def get_blogger_service() -> object: """Authenticates via OAuth 2.0 and returns the Blogger API v3 client."""
+def get_blogger_service() -> object:
+    """Authenticates via OAuth 2.0 and returns the Blogger API v3 client."""
     creds = None
     if os.path.exists("token.json"):
         creds = Credentials.from_authorized_user_file("token.json", SCOPES)
