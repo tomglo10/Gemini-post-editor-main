@@ -303,7 +303,7 @@
       "type": "process",
       "command": "${workspaceFolder}\\.venv\\Scripts\\python.exe",
       "args": [
-        "${workspaceFolder}\\publish_post.py",
+        "${workspaceFolder}\\.vscode\\publish_post.py",
         "--file",
         "${file}"
       ],
