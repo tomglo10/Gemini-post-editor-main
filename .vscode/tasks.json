@@ -301,7 +301,7 @@
     {
       "label": "Blogger: Preview & Upload Active Markdown",
       "type": "process",
-      "command": "${workspaceFolder}\\.venv\\Scripts\\python.exe",
+      "command": "C:\\Users\\tomgl\\venvs\\aginghealth\\Scripts\\python.exe",
       "args": [
         "${workspaceFolder}\\.vscode\\publish_post.py",
         "--file",
